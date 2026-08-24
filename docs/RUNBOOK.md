@@ -55,8 +55,15 @@ Exit code is 1 if any check fails.
 
 ```bash
 make dev      # http://127.0.0.1:5173 — leave it running for the whole session
-make build    # type-check and build into out/static/app
+make build    # type-check and build into out/static/app, ~400 ms
+make preview  # http://127.0.0.1:4173 — serves the built bundle, same API endpoints
 ```
+
+`make preview` exists so the build can be checked for *behaviour*, not just compilation.
+`vite preview` alone would serve the bundle without the `/api/*` bridge; the plugin registers
+the same three endpoints on both servers, so a preview run drives the real CLI exactly as dev
+does. Worth running once in rehearsal — it is the closest thing to the built artefact anyone
+will see.
 
 The dev server exposes three endpoints to the console, and nothing else:
 `GET /api/verification`, `GET /api/verification-plan`, `POST /api/verify` (which shells out

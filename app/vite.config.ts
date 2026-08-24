@@ -19,14 +19,12 @@ function fincon(): Plugin {
     res.setHeader("Cache-Control", "no-store");
     res.end(body);
   };
-  return {
-    name: "fincon-bridge",
-    configureServer(server) {
-      server.middlewares.use("/api/verification", (_req, res) => {
+  const attach = (server: { middlewares: any }) => {
+      server.middlewares.use("/api/verification", (_req: any, res: any) => {
         const path = resolve(ROOT, "out/verification.ndjson");
         send(res, 200, existsSync(path) ? readFileSync(path, "utf8") : "", "text/plain");
       });
-      server.middlewares.use("/api/verification-plan", (_req, res) => {
+      server.middlewares.use("/api/verification-plan", (_req: any, res: any) => {
         const path = resolve(ROOT, "out/verification-plan.json");
         send(res, 200, existsSync(path) ? readFileSync(path, "utf8") : "{}");
       });
@@ -41,7 +39,14 @@ function fincon(): Plugin {
         child.unref();
         send(res, 202, `{"started":true}`);
       });
-    },
+  };
+
+  // The same three endpoints in `vite dev` and `vite preview`, so the break-glass
+  // preview of a built bundle behaves identically to the dev server.
+  return {
+    name: "fincon-bridge",
+    configureServer: attach,
+    configurePreviewServer: attach,
   };
 }
 
