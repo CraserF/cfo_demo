@@ -1,0 +1,36 @@
+#!/bin/sh
+# Rule 3 of AGENTS.md, as a mechanism rather than a promise.
+#
+# fincon.db already refuses a query that names the quarantine at runtime. This catches the
+# earlier version of the same mistake: code that mentions a label column at all, anywhere
+# outside the one module permitted to.
+#
+# Install with `make hooks`. Bypass, if you genuinely must, with `git commit --no-verify`.
+
+set -e
+
+HITS=$(grep -rIn -E "is_fraud|is_anomaly|fraud_type|anomaly_type|data/sealed" \
+        --include="*.py" fincon/ 2>/dev/null \
+        | grep -v "^fincon/validate.py:" \
+        | grep -v "^fincon/config.py:" \
+        | grep -v "^fincon/ingest.py:" \
+        | grep -v "^fincon/db.py:" \
+        | grep -v "^fincon/verify.py:" \
+        | grep -v "^fincon/logging.py:" \
+        | grep -v "Never touches data/sealed" \
+        | grep -v "sealed labels" \
+        || true)
+
+if [ -n "$HITS" ]; then
+    echo "SEAL: label columns referenced outside the modules permitted to name them:"
+    echo "$HITS"
+    echo
+    echo "Only fincon/validate.py may read labels. If this is a docstring, reword it."
+    exit 1
+fi
+
+if [ -x .venv/bin/ruff ]; then
+    .venv/bin/ruff check fincon tests scripts || exit 1
+fi
+
+exit 0

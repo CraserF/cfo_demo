@@ -1,0 +1,22 @@
+# Tooling config only. fincon is run as a module from the repo root, not installed.
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+exclude = [".venv", "app", "data", "out"]
+
+[tool.ruff.lint]
+# Deliberately narrow. The point is catching dead imports and unused names before they are
+# read off a projector — not enforcing a house style during a demo build.
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    "E501",    # line length is handled by the formatter, and SQL strings run long on purpose
+    "B008",    # typer.Option() in a default argument is how typer works
+    "UP037",   # quoted annotations are needed for the forward refs in registry.py
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"

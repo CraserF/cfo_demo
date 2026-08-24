@@ -23,6 +23,7 @@ Pygments==2.21.0
 python-dateutil==2.9.0.post0
 PyYAML==6.0.3
 rich==15.0.0
+ruff==0.16.4
 shellingham==1.5.4
 six==1.17.0
 structlog==26.1.0

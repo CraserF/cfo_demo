@@ -105,6 +105,33 @@ of lines). Worth knowing before Prompt 4: a control set that flags 40,000 lines 
 `is_post_close` (0.8%), of which 832 are both — manual post-close entries are a small, defensible
 population, not a needle in a haystack.
 
+### Found while building on it (Prompt 1, 2026-08-24)
+
+Three things the profile could not have shown, because they only appear when you try to
+produce a statement. All three were verified in code and are logged as decisions.
+
+**8. The extract does not honour normal balance sides.** Over FY2024, revenue accounts net to
+a **debit** of 401.9m (7,905.6m of debits against 7,503.7m of credits) and cogs nets to a
+**credit** of 281.8m. A conventional P&L cannot be presented from this data without inventing
+a sign convention: negate credit-normal categories and the room sees negative revenue.
+Present net movement by statement category instead, and say why on the face of it (D007).
+
+**9. The year is never closed to retained earnings.** Balance sheet accounts net to -473.7m
+local against a P&L result of +473.3m. Until the period result is shown as its own line, the
+balance sheet misses by the whole year's trading. With it shown, all twelve periods foot to
+0.00 and the CTA lands between 2.9% and 14.0% of assets — a plausible translation residual
+rather than a plug hiding an error (D009).
+
+**10. Intercompany elimination is possible, despite the null column.** `trading_partner` is
+99.97% null, which reads as a dead end. But `reference` on `document_type = 'IC'` lines
+carries the `ic_reference` from `intercompany/ic_matched_pairs.json`, and all **158 of 158**
+pairs match — both legs present, two entities each, 860 journal lines, 50.8m USD gross. Do
+not take the "simple sum, record the limitation" path this pack offers; the eliminations are
+real, and they are what proves the shipped consolidation eliminates nothing (D008).
+
+**Also worth knowing:** February 2024 shows negative consolidated assets (-107.6m). That is
+what the postings say, not a tool artefact. Someone will ask.
+
 ### Other artefacts worth knowing about
 
 - `star_schema/fact_je_lines.csv` (45 MB) — pre-built fact table, plus `dim_currency.csv` and
@@ -749,16 +776,24 @@ Build these as views or tables in the warehouse:
 - `fct_trial_balance`: entity × period × account, opening / movement / closing,
                       in both local and group currency.
 
+Two things about this data that will bite you in Part B if you model around them now:
+this extract does not honour normal balance sides (revenue accounts net to a debit), and
+it never closes the year to retained earnings. Keep the signed amount as posted
+(debit - credit) and do not flip signs anywhere in the modelled layer.
+
 Translation policy — implement it explicitly and document it in the code:
   - Balance sheet accounts at period-end closing rate
   - P&L accounts at period average rate
   - Route the residual to a Cumulative Translation Adjustment line so the consolidated
     balance sheet still foots. Show the CTA as its own line — do not bury it.
 
-Intercompany: check whether elimination pairs are identifiable (trading_partner column
-or the intercompany/ artefacts). If they are, build `fct_eliminations`. If they are
-NOT reliably identifiable, do not fake it — build the consolidation as a simple sum
-and record the limitation prominently in CAPABILITY.md. Tell me which path you took.
+Intercompany: elimination pairs ARE identifiable in this extract, but not the way you
+will look first. `trading_partner` is 99.97% null. The link is `reference` on
+document_type = 'IC' lines, which carries the ic_reference from
+intercompany/ic_matched_pairs.json — all 158 pairs match, both legs, two entities each.
+Build `fct_eliminations` from that join. Do not take the "simple sum, record the
+limitation" path; it is available in the pack for datasets where the link is genuinely
+missing, and this is not one of them. Report the match rate you achieved.
 
 ## Part B — Metric layer (fincon/metrics.py)
 
@@ -769,6 +804,15 @@ Pure Python functions, each decorated with @metric and returning a `MetricResult
 The trace_id comes from the logged connection. It is what makes "show workings" a
 lookup rather than a reconstruction — the UI resolves it against
 out/logs/queries.ndjson.
+
+Presentation rules, learned the hard way on this dataset:
+  - `consolidated_balance_sheet` must return the period result as its OWN line and the
+    translation residual as a CTA line. Without the result line the balance sheet cannot
+    foot, because the year is never closed. Assert that every period foots to zero.
+  - `consolidated_income_statement` reports debits, credits and NET MOVEMENT by statement
+    category. Do not negate credit-normal categories to make it look like a P&L: revenue
+    accounts in this extract net to a debit, so that produces negative revenue on screen.
+    State the reason in the caveats.
 
 Minimum set:
   consolidated_balance_sheet(period, entities=None)
@@ -808,6 +852,18 @@ Build these — all from accounting logic, NONE from the sealed label columns:
 
 For each control, define thresholds in fincon/config.py (never inline), with a short
 rationale comment for each. Include the ability to run one control or all of them.
+
+Threshold discipline — this is where the first run will disappoint you:
+  - Set each threshold from a defensible principle FIRST, then run the control and look at
+    what it returned. If it returns nothing, query the distribution before you touch the
+    number, and say in the rationale comment what the data showed. On this extract, 30-day
+    backdating catches six lines in the whole ledger; seven days catches thirty-one.
+  - A control that legitimately returns zero must report the observed maximum in its
+    caveats, so a zero is explained rather than bare.
+  - A control that CANNOT run — because the data to test it is not there — returns an
+    explicit insufficient-data state, never zero. C10 is the case here: 110 goods-receipt
+    lines is not a GR/IR population.
+  - Do not tune a threshold to produce a satisfying number. Say what you found.
 
 ## Part D — CLI (fincon/cli.py, using Typer)
 
@@ -851,8 +907,11 @@ myself, live. Confirm to me that you have not opened that file.
 ## Part G — Freeze the evidence
 
 Write ./out/exceptions_frozen.json: the complete exception set from `controls run --all`
-— every control, every flagged document_id and line_number, timestamped. Then:
+— every control, every flagged document_id and line_number, timestamped. Then commit the
+SOURCE first and the evidence second, so `git show --stat HEAD` on a projector shows the
+exception set and nothing else:
 
+  git add fincon app docs tests && git commit -m "Act 1: consolidation tool"
   git add -A && git commit -m "Exception set frozen prior to label reveal"
   git rev-parse --short HEAD
 
@@ -863,6 +922,51 @@ Work in order A through G. Show me output after each part.
 ```
 
 **Expected runtime:** 8–12 minutes. Narrate while it works — this is otherwise dead air. Talk through Part C on a slide while the agent grinds.
+
+### What this prompt actually produced when we ran it (2026-08-24, branch `trial-prompt-1`)
+
+A dress rehearsal, not a clean bake-off — the session that ran it had already done Phase 0
+and knew the data. Take the numbers as "what good looks like", not as a discovery test.
+
+| Part | Output |
+|---|---|
+| A | 6 views: dim_entity, dim_account, dim_period, fct_journal (648,801), fct_trial_balance (25,871), fct_eliminations (860) |
+| B | 9 metrics, each returning value + SQL + trace_id + caveats |
+| C | 14 controls, **90,136 exceptions**, 89,360 with line-level keys |
+| E | 3/3 — every period foots to 0.00, entity contributions sum to group, all controls run |
+| F | validate.py + 3/3 on a synthetic fixture, real labels untouched |
+| G | Frozen commit, 9.7 MB exceptions_frozen.json |
+
+Exception counts worth knowing before you see them live: C09 flags 74,048 lines (the
+`local_amount` problem as a data-integrity population), C04 flags 8,073 material manual
+entries, C01 finds the 21 unbalanced documents, C11 finds 20 duplicate groups, C10 returns
+insufficient data, and C12 and C14 return a legitimate zero with the observed maximum stated.
+
+**Three things went wrong in ways worth pre-empting.**
+
+1. **Three controls returned nothing on the first run** (C06, C11, C12/C14 borderline). Two
+   were threshold artefacts and one was a match-key error. Budget for a second pass on Part C,
+   or split the prompt (see below) so it does not eat your live window.
+2. **The first income statement showed negative revenue**, because the extract does not
+   honour normal balance sides. Now pre-empted in the Part B instructions above.
+3. **The verification console lied after the freeze.** B4 counted a JSON key nobody writes
+   and B5 grepped for a word the commit message does not contain, so the screen said "0
+   exceptions" and "not yet frozen" one commit after freezing 90,136. Both checks had only
+   ever been tested against an empty repo. **Run `make freeze` once in rehearsal and look at
+   the console afterwards** — a check that has only been seen green has not been tested.
+
+### Consider splitting this prompt
+
+Prompt 1 is seven parts and the largest single thing in the run sheet. On stage, the risk is
+not that it fails — it is that Part C grinds while the room watches. Two options:
+
+- **1A — Parts A, B, E** (model, metrics, the assertions that prove it foots). This is the
+  segment with a visible payoff: a balance sheet that foots on screen.
+- **1B — Parts C, D, F, G** (controls, CLI surface, validation harness, freeze). This is
+  where the findings come from, and where a threshold pass may be needed.
+
+Run 1A live, take questions while it settles, then 1B. If the room is impatient, 1B is also
+the part you can run off-stage the night before and re-run live on a single control.
 
 ---
 

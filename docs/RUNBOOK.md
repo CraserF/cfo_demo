@@ -127,6 +127,31 @@ make export-static   # not built until Prompt 2 — exits 1 rather than writing 
 make freeze          # verification + exception set committed before the reveal
 ```
 
+## Quality gates
+
+```bash
+make lint     # ruff: dead imports, unused names, obvious bugs. Config in pyproject.toml.
+make hooks    # install the pre-commit hook that enforces the seal
+make test     # every tests/test_*.py module in turn
+```
+
+The pre-commit hook greps `fincon/` for any mention of a label column or the sealed path
+outside the modules permitted to name them, then runs ruff. It turns AGENTS.md rule 3 from a
+promise into a mechanism. Bypass with `git commit --no-verify` only if you know why.
+
+## Rehearsal steps that are easy to skip and should not be
+
+```bash
+make freeze                                   # then LOOK at the console afterwards
+.venv/bin/python -m fincon.cli verify         # B4 and B5 should now be green, with counts
+.venv/bin/python -m tests.test_seal           # watch S1 go red on purpose
+```
+
+Two checks in this console were wrong for a week because they had only ever run against an
+empty repo, where "nothing here" is accidentally the right answer. `tests/test_verify.py`
+now exercises them against real artefacts, but running the freeze once by hand is still the
+only way to see the console in the state the audience sees at minute twenty-two.
+
 ## Housekeeping
 
 ```bash

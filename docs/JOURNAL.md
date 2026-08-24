@@ -46,3 +46,22 @@ us, what is still unknown.
 - Verified the full loop end to end: button -> `POST /api/verify` -> `cli verify` -> `out/verification.ndjson` -> UI. The screen cannot disagree with the terminal because it reads what the terminal wrote.
 - **Not done:** nobody has looked at the rendered page yet. The browser extension was not connected, so the visual check is still owed — that is a human job before rehearsal anyway.
 - Ready for Prompt 1. `cli catalogue` is empty, B1-B5 are empty, and that is the correct state to open on.
+
+## 2026-08-24 — Post-rehearsal hardening (back on `main`)
+
+- Ported the three Prompt 1 findings into DECISIONS (D007-D009), CAPABILITY and the prompt
+  pack's reality check. They are facts about the extract, not about the branch that found them.
+- Moved the boilerplate Act 1 had to invent into the Phase 0 harness: `MetricResult`,
+  `ControlResult`, `insufficient_data`, generic `run_metric` / `run_control` /
+  `run_all_controls`, the `cli metrics` and `cli controls` surfaces with
+  `--format/--show-sql/--explain`, and `cli freeze`. Act 1 is now views plus functions.
+- Fixed B4 and B5, which had reported "0 exceptions" next to 90,136 and "not yet frozen" one
+  commit after the freeze. Added `tests/test_verify.py` so every check is exercised against
+  artefacts in the shape the tool actually produces. **The lesson is the finding:** a check
+  that has only been seen green has not been tested.
+- Added `make lint` (ruff, narrow ruleset), `make hooks` (pre-commit seal grep), `npm ci` in
+  setup. The seal grep immediately caught prose in profile.py that named the label columns
+  literally — now built from `config.LABEL_COLUMNS`, which is the right source anyway.
+- Wrote `docs/REVIEW.md`: what to change before demo day, what to leave alone, and why.
+- **Still owed:** nobody has looked at the rendered page. That is item 6 in REVIEW.md and it
+  needs a human with a browser.

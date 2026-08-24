@@ -13,7 +13,6 @@ Four probes, in the order they matter:
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Any
 
 from fincon import config
@@ -582,8 +581,9 @@ def write_data_dictionary(con: LoggedConnection, findings: dict) -> None:
             "Null rates and distinct counts are query results, not estimates — see `PROFILE.md` §4",
             "and the trace_ids in `out/logs/queries.ndjson`.",
             "",
-            "The four label columns (`is_fraud`, `is_anomaly`, `fraud_type`, `anomaly_type`) are",
-            "absent by design: they were dropped at ingest and quarantined under `data/sealed/`.",
+            "The " + str(len(config.LABEL_COLUMNS)) + " label columns ("
+            + ", ".join(f"`{c}`" for c in config.LABEL_COLUMNS)
+            + ") are absent by design: they were dropped at ingest and quarantined.",
             "",
             md_table(
                 ["Column", "Type", "Null %", "Distinct", "Usable", "Gotchas"], rows

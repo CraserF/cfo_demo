@@ -22,9 +22,10 @@ import hashlib
 import json
 import subprocess
 import time
+from collections.abc import Callable, Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterator
+from typing import Any
 
 from fincon import config
 from fincon.db import connect
@@ -74,6 +75,18 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _rel(path: Path) -> str:
+    """Repo-relative path when it is inside the repo, absolute otherwise.
+
+    Evidence strings are read aloud from a projector, so short is better — but a path
+    outside the repo (a test fixture, a mounted volume) must not raise.
+    """
+    try:
+        return str(path.relative_to(config.ROOT))
+    except ValueError:
+        return str(path)
 
 
 def _git(*args: str) -> str | None:
@@ -232,7 +245,7 @@ def check_s3() -> tuple[str, str, str]:
         "pass",
         f"Never opened. {len(events):,} run-log events, none of them a read of data/sealed/ "
         f"by anything but {config.SEAL_EXEMPT_MODULE}.",
-        f"grep seal.access {config.RUN_LOG.relative_to(config.ROOT)}",
+        f"grep seal.access {_rel(config.RUN_LOG)}",
     )
 
 
@@ -257,30 +270,49 @@ def check_b3() -> tuple[str, str, str]:
         return ("empty", "No panels directory yet.", str(config.PANELS_DIR))
     panels = sorted(p.name for p in config.PANELS_DIR.glob("*.tsx"))
     if not panels:
-        return ("empty", "No dashboard panels written yet.", f"ls {config.PANELS_DIR.relative_to(config.ROOT)}")
-    return ("pass", f"{len(panels)} panels: " + ", ".join(panels), f"ls {config.PANELS_DIR.relative_to(config.ROOT)}")
+        return ("empty", "No dashboard panels written yet.", f"ls {_rel(config.PANELS_DIR)}")
+    return ("pass", f"{len(panels)} panels: " + ", ".join(panels), f"ls {_rel(config.PANELS_DIR)}")
 
 
 def check_b4() -> tuple[str, str, str]:
     files = sorted(config.EXCEPTIONS_DIR.glob("*.json")) if config.EXCEPTIONS_DIR.exists() else []
     if not files:
-        return ("empty", "No exceptions found — nothing has been run.", f"ls {config.EXCEPTIONS_DIR.relative_to(config.ROOT)}")
+        return ("empty", "No exceptions found — nothing has been run.", f"ls {_rel(config.EXCEPTIONS_DIR)}")
     total = 0
+    insufficient = 0
     for f in files:
         try:
             payload = json.loads(f.read_text())
-            total += len(payload.get("rows", payload if isinstance(payload, list) else []))
         except Exception:
             continue
-    return ("pass", f"{total:,} exceptions across {len(files)} control result files.", f"ls {config.EXCEPTIONS_DIR.relative_to(config.ROOT)}")
+        total += int(payload.get("exception_count", 0))
+        if payload.get("insufficient_data"):
+            insufficient += 1
+    detail = f"{total:,} exceptions across {len(files)} controls."
+    if insufficient:
+        detail += f" {insufficient} control(s) reported insufficient data rather than zero."
+    return ("pass", detail, f"ls {_rel(config.EXCEPTIONS_DIR)}")
 
 
 def check_b5() -> tuple[str, str, str]:
-    log = _git("log", "--oneline", "-1", "--grep", "freeze")
+    # The freeze commit message is fixed by the run sheet: "Exception set frozen prior to
+    # label reveal". Matching on "frozen" rather than "freeze" is the difference between the
+    # console proving the timestamp and the console shrugging at it.
+    log = _git("log", "--oneline", "-1", "--grep", "frozen prior to label reveal")
     if not log:
         head = _git("log", "--oneline", "-1") or "no commits"
-        return ("empty", f"Not yet frozen. HEAD is: {head}", "git log --oneline -1 --grep freeze")
-    return ("pass", f"Frozen at {log}", "git log --oneline -1 --grep freeze")
+        return (
+            "empty",
+            f"Not yet frozen. HEAD is: {head}",
+            'git log --oneline -1 --grep "frozen prior to label reveal"',
+        )
+    frozen_file = config.OUT_DIR / "exceptions_frozen.json"
+    detail = f"Frozen at {log}"
+    if frozen_file.exists():
+        payload = json.loads(frozen_file.read_text())
+        count = sum(c.get("exception_count", 0) for c in payload.get("controls", []))
+        detail += f" — {count:,} exceptions, frozen_at {payload.get('frozen_at')}"
+    return ("pass", detail, 'git log --oneline -1 --grep "frozen prior to label reveal"')
 
 
 CHECKS: dict[str, Callable[[], tuple[str, str, str]]] = {
@@ -301,7 +333,7 @@ CHECKS: dict[str, Callable[[], tuple[str, str, str]]] = {
 
 def plan() -> list[dict[str, Any]]:
     """The checks in order, unrun. Written to out/verification-plan.json for the UI."""
-    return [{"id": i, "group": g, "label": l} for i, g, l in PLAN]
+    return [{"id": cid, "group": group, "label": label} for cid, group, label in PLAN]
 
 
 def run(stream: bool = True, stagger_ms: int | None = None) -> Iterator[Check]:

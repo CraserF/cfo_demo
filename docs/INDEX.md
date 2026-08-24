@@ -20,6 +20,7 @@ Rules for everything in `docs/`:
 | [DESIGN.md](DESIGN.md) | Before writing any UI | Visual rules: tokens, typography scale, RAG usage, what is banned. |
 | [GLOSSARY.md](GLOSSARY.md) | When a SAP or accounting term appears and you are not certain | GR/IR, ACDOCA, company code, CTA, lettrage, functional vs presentation currency, in plain English. |
 | [JOURNAL.md](JOURNAL.md) | At the start of a session, to recover context | Append-only log of what was done, learned, and what remains unknown. |
+| [REVIEW.md](REVIEW.md) | Before changing tooling or structure, and when planning the demo run | What to change before demo day and what to leave alone, with the reasoning. |
 | [RUNBOOK.md](RUNBOOK.md) | Before running anything, and when something breaks | Every make target and CLI command, with an example and the expected output. |
 | [cfo-demo-prompt-pack.md](cfo-demo-prompt-pack.md) | When you need the demo run sheet | The operator's prompt pack: architecture, prompts 0A-4, data reality check, Appendix A of verified numbers. |
 

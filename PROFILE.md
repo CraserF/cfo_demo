@@ -218,42 +218,42 @@ query logged in `out/logs/queries.ndjson`. Nothing here is estimated.
 | `predecessor_line_id` | VARCHAR | 99.98% | 138 | NO | 96a693ac-5af0-5fc2-8c26-d770, a17acf25-f741-578f-b97f-3e7a, b43955a7-6248-5298-b199-9aa1, 58881c40-04f8-56c6-be17-033e, 5f6e62df-9e19-56e2-aa9b-fd5c |
 | `trading_partner` | VARCHAR | 99.97% | 74 | NO | V-000002, V-000013, V-000024, V-000039, C-000001 |
 | `assignment` | VARCHAR | 99.87% | 233 | NO | V-000002, V-000013, V-000024, V-000039, IC202405000055 |
-| `value_date` | DATE | 98.28% | 249 | NO | 2024-04-17, 2024-11-04, 2024-12-23, 2024-12-05, 2024-05-28 |
-| `transaction_amount` | DOUBLE | 96.84% | 13,373 | NO | 19627.15, 6449.39, 11546.06, 37078.0, 14415939.71 |
+| `value_date` | DATE | 98.28% | 249 | NO | 2024-01-22, 2024-08-12, 2024-04-03, 2024-05-30, 2024-11-12 |
+| `transaction_amount` | DOUBLE | 96.84% | 13,373 | NO | 18453.95, 79746.71, 8811.79, 117895.86, 2273.19 |
 | `cost_center` | VARCHAR | 68.60% | 85 | yes | CC-2000-RD-DEV, CC-1000-CORP-HR, CC-2100-CORP-IT, CC-3000-FIN-TAX, CC-3000-SALES-DOM |
-| `business_unit` | VARCHAR | 5.01% | 11 | yes | BU09, BU08, BU07, BU05, BU11 |
-| `profit_center` | VARCHAR | 4.94% | 48 | yes | PC-1000-CONSUMER, PC-2000-CONSUMER-FOOD, PC-1000-CONSUMER-FOOD, PC-2100-CONSUMER, PC-3000-CONSUMER-HHC |
+| `business_unit` | VARCHAR | 5.01% | 11 | yes | BU09, BU08, BU11, BU03, BU07 |
+| `profit_center` | VARCHAR | 4.94% | 48 | yes | PC-1000-CONSUMER, PC-2000-CONSUMER-FOOD, PC-1000-CONSUMER-FOOD, PC-2100-CONSUMER, PC-1000-SERVICES |
 | `line_text` | VARCHAR | 4.92% | 3,120 | yes | Deferred tax asset, 401k Contribution - July 202, Other accrued liability, Conference registration fee, Cash receipt |
-| `source_system` | VARCHAR | 1.33% | 27 | yes | manual/reclassification, Interface/PayRun, SAP-FI/GL, SAP-MM/IV, spreadsheet/journal |
-| `account_class` | VARCHAR | 0.05% | 26 | yes | A.C, L.B, A.X, L.E, A.B |
-| `account_class_name` | VARCHAR | 0.05% | 26 | yes | Suspense & Clearing (Asset s, Intangible Assets, Contributed Capital, Retained Earnings, Trade Receivables |
-| `account_description` | VARCHAR | 0.05% | 501 | yes | Short-Term Debt, Tax Liabilities 5, Accounts Payable 12, Service Revenue 1, Operating Expenses 3 |
+| `source_system` | VARCHAR | 1.33% | 27 | yes | SAP-FI/AA, Interface/Bank, Interface/PayRun, SAP-FI/GL, manual/reclassification |
+| `account_class` | VARCHAR | 0.05% | 26 | yes | A.C, A.B, E.C, L.C, E.D |
+| `account_class_name` | VARCHAR | 0.05% | 26 | yes | Short-term Debt, Suspense & Clearing (Asset s, Intangible Assets, Other Long-term Assets, Contributed Capital |
+| `account_description` | VARCHAR | 0.05% | 501 | yes | OCI 9, Product Revenue 22, Service Revenue 2, Acc. Dep. — Vehicles, Work in Process |
 | `account_sub_class` | VARCHAR | 0.05% | 43 | yes | A.H.A, L.F.A, L.B.B, R.A.A, R.B.A |
-| `account_sub_class_name` | VARCHAR | 0.05% | 43 | yes | Deferred Revenue, Operating Expenses, Trade Accounts Receivable, Other Assets, Intangible Assets |
-| `reference` | VARCHAR | 0.04% | 27,531 | yes | PO-2024-001193, EXP-2024-000440, SO-2024-001507, PO-2024-001209, PO-2024-001214 |
-| `business_process` | VARCHAR | 0.00% | 5 | yes | O2C, P2P, H2R, A2R, R2R |
+| `account_sub_class_name` | VARCHAR | 0.05% | 43 | yes | Deferred Revenue, Operating Expenses, Accumulated Depreciation, Prepaid Expenses, Trade Accounts Receivable |
+| `reference` | VARCHAR | 0.04% | 27,531 | yes | SO-2024-000393, SO-2024-000398, PO-2024-000414, SO-2024-000409, REV-c826e76b-fd20-4be2-b013- |
+| `business_process` | VARCHAR | 0.00% | 5 | yes | H2R, P2P, O2C, A2R, R2R |
 | `company_code` | BIGINT | 0.00% | 4 | yes | 1000, 2000, 2100, 3000 |
-| `created_by` | VARCHAR | 0.00% | 335 | yes | BATCH0009, BATCH0014, KHERRM064, BATCH0003, PPANDE016 |
-| `credit_amount` | DOUBLE | 0.00% | 267,890 | yes | 0.0, 136117.7, 271745.25, 19352.64, 13108.7 |
-| `currency` | VARCHAR | 0.00% | 9 | yes | JPY, AUD, SGD, EUR, CAD |
+| `created_by` | VARCHAR | 0.00% | 335 | yes | BATCH0001, USER0040, USER0037, USER0001, USER0030 |
+| `credit_amount` | DOUBLE | 0.00% | 267,890 | yes | 5990.69, 3971.31, 36538.58, 1747.36, 2079.16 |
+| `currency` | VARCHAR | 0.00% | 9 | yes | AUD, JPY, SGD, CNY, EUR |
 | `debit_amount` | DOUBLE | 0.00% | 291,693 | yes | 0.0, 136117.7, 51021.23, 39.4, 32.49 |
-| `document_date` | DATE | 0.00% | 341 | yes | 2024-06-20, 2024-05-29, 2024-05-30, 2024-06-27, 2024-02-16 |
-| `document_id` | VARCHAR | 0.00% | 174,944 | yes | b6d6b7eb-d862-4c95-97bb-5d3f, 11640bb5-ab7f-46fa-986a-4cdc, ef08cd2f-8e44-4421-9664-31c0, e69b4b09-80ab-4a69-87cc-8487, d7155e29-b59b-413a-8e40-a961 |
-| `document_type` | VARCHAR | 0.00% | 12 | yes | SA, WE, KZ, HR, KR |
+| `document_date` | DATE | 0.00% | 341 | yes | 2024-01-16, 2024-01-22, 2024-02-08, 2024-04-15, 2024-02-16 |
+| `document_id` | VARCHAR | 0.00% | 174,944 | yes | 64b6e548-14df-4be8-b5c4-ac11, 8c2aff0e-73ef-43c4-8d58-98d2, 5a4e16ca-cf4c-4cf7-8baa-f4b0, b38d5ad3-382d-4e5a-8a3b-ef32, d69cd2f2-78e4-0c80-c79d-ebe0 |
+| `document_type` | VARCHAR | 0.00% | 12 | yes | KZ, SA, DR, DZ, CL |
 | `exchange_rate` | DOUBLE | 0.00% | 8 | yes | 1.12, 1.27, 1.09, 0.0068, 0.14 |
-| `financial_statement_category` | VARCHAR | 0.00% | 9 | yes | equity, revenue, other_income_expense, operating_expense, liability |
-| `fiscal_period` | BIGINT | 0.00% | 12 | yes | 1, 12, 11, 6, 10 |
+| `financial_statement_category` | VARCHAR | 0.00% | 9 | yes | equity, other_income_expense, revenue, suspense, tax |
+| `fiscal_period` | BIGINT | 0.00% | 12 | yes | 1, 12, 6, 10, 3 |
 | `fiscal_year` | BIGINT | 0.00% | 2 | yes | 2024, 2025 |
-| `gl_account` | BIGINT | 0.00% | 509 | yes | 1000, 2400, 500140, 500080, 199200 |
-| `header_text` | VARCHAR | 0.00% | 39,874 | yes | AP Payment Run - January 202, Sales Order Fulfillment - Me, Amortization - January 2024, Sales Commission Accrual - Q, Reversal of c826e76b-fd20-4b |
+| `gl_account` | BIGINT | 0.00% | 509 | yes | 200510, 2160, 400460, 7200, 500930 |
+| `header_text` | VARCHAR | 0.00% | 39,874 | yes | Sales Commission Accrual - Q, Intercompany Allocation - Ju, Cost Allocation - Q2 2024, Sales Order Fulfillment - St, Utility Bill - Infrastructur |
 | `is_manual` | BOOLEAN | 0.00% | 2 | yes | False, True |
 | `is_post_close` | BOOLEAN | 0.00% | 2 | yes | False, True |
 | `ledger` | VARCHAR | 0.00% | 1 | yes | 0L |
 | `line_number` | BIGINT | 0.00% | 212 | yes | 1, 12, 17, 27, 56 |
-| `local_amount` | DOUBLE | 0.00% | 486,958 | yes | 136117.7, 51021.23, 193.66, -39982.7, 48623.26 |
+| `local_amount` | DOUBLE | 0.00% | 486,958 | yes | -1710.93, 5990.69, 386934.1, 3971.31, -63102.84 |
 | `posting_date` | DATE | 0.00% | 380 | yes | 2024-01-16, 2024-01-22, 2024-02-08, 2024-04-15, 2024-02-16 |
-| `source` | VARCHAR | 0.00% | 526 | yes | WA, Z137, Z020, Z056, Z098 |
-| `transaction_id` | VARCHAR | 0.00% | 648,801 | yes | 8d4763e2-285e-5dd6-999e-dd82, 6364b89f-571c-5731-97e1-6234, dd6a884d-2789-58da-970b-b614, 1fe34bad-038c-57bb-b3e4-5dfa, 1c533992-e003-550e-aa77-c54f |
+| `source` | VARCHAR | 0.00% | 526 | yes | WA, Z054, Z098, Z056, Z137 |
+| `transaction_id` | VARCHAR | 0.00% | 648,801 | yes | 0d807426-d12d-5828-a8ca-a4bc, 8d1eefe6-b209-587b-bcc6-7b85, ce041f02-4281-561d-bd09-5619, 07149c2a-1e21-5c18-aa76-8d5c, cbd29c28-ba87-5e29-a71b-e0e6 |
 
 ## 5. Probe (a) — FX semantics
 
@@ -275,8 +275,8 @@ query logged in `out/logs/queries.ndjson`. Nothing here is estimated.
 | AA | 3,220 |
 | IC | 680 |
 | WE | 4 |
-| KZ | 2 |
 | DZ | 2 |
+| KZ | 2 |
 
 **Which columns are which.** `debit_amount` / `credit_amount` are transaction-currency amounts and are internally consistent (see probe (c)). `currency` is the transaction currency. `exchange_rate` converts transaction currency to the ENTITY's functional currency — it is hardcoded to 1.0 on every home-currency row, including SGD, so it is not a group-currency rate and cannot be used as one. `local_amount` is nominally the functional-currency amount but does not reconcile, and `transaction_amount` is 96%+ null.
 
@@ -348,12 +348,12 @@ Threshold: more than 90% null (`fincon.config.UNUSABLE_NULL_RATE`). These are of
 | 155ed6e9-61ba-4156-8639-e1ab30e18bbd | 1000 | 2024 | 9 | DR | 0.00 | 220,435.86 | -220,435.86 |
 | 446bef66-cbff-40eb-806f-e390c184bbf4 | 2000 | 2024 | 3 | DR | 140,410.92 | 230,410.92 | -90,000.00 |
 | 256fcbc6-6b20-46b5-b81c-a56e6bd19afc | 2000 | 2024 | 10 | AA | 0.00 | 62,067.36 | -62,067.36 |
-| 51e96384-318b-461b-b127-e22087c32276 | 1000 | 2024 | 5 | KR | 35,854.81 | 53,854.81 | -18,000.00 |
 | 415acf48-784c-09f3-e92b-43479e4fd0ca | 1000 | 2024 | 4 | DR | 1,442,575.32 | 1,424,575.32 | 18,000.00 |
+| 51e96384-318b-461b-b127-e22087c32276 | 1000 | 2024 | 5 | KR | 35,854.81 | 53,854.81 | -18,000.00 |
 | aefea8d0-ea5b-0062-df09-4b0a68b857e7 | 2100 | 2024 | 1 | DR | 52,239.96 | 62,973.70 | -10,733.74 |
 | 73130657-bfc8-4171-a15a-aa0f8977e60c | 3000 | 2024 | 8 | DR | 9,938.06 | 0.00 | 9,938.06 |
-| 52f21d52-40a8-4161-8c00-483e80995ca6 | 2100 | 2024 | 2 | HR | 84,499.63 | 75,499.63 | 9,000.00 |
 | dea55966-18a7-4195-93f1-cab7175ddf34 | 3000 | 2024 | 7 | HR | 132,996.91 | 123,996.91 | 9,000.00 |
+| 52f21d52-40a8-4161-8c00-483e80995ca6 | 2100 | 2024 | 2 | HR | 84,499.63 | 75,499.63 | 9,000.00 |
 | c3f0488c-51d9-4020-80a8-a1097d982807 | 3000 | 2024 | 4 | HR | 2,083.82 | 0.00 | 2,083.82 |
 | ac5d8e49-a20c-4546-9c80-f39a92fab87e | 2100 | 2024 | 12 | AA | 1,392.18 | 400.52 | 991.66 |
 | a472112f-a490-453b-be91-f269cf817741 | 3000 | 2024 | 2 | KR | 3,809.97 | 3,089.97 | 720.00 |

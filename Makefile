@@ -3,7 +3,7 @@ PY := .venv/bin/python
 NPM := npm --prefix app
 
 .DEFAULT_GOAL := help
-.PHONY: help setup ingest profile verify test dev build preview catalogue logs sync-docs sync-instructions export-static freeze clean-out
+.PHONY: help setup ingest profile verify lint hooks test controls dev build preview catalogue logs sync-docs sync-instructions export-static freeze clean-out
 
 help:  ## List the targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-20s\033[0m %s\n", $$1, $$2}'
@@ -11,7 +11,7 @@ help:  ## List the targets
 setup:  ## venv + pip install + npm install
 	python3 -m venv .venv
 	$(PY) -m pip install -r requirements.txt
-	$(NPM) install
+	$(NPM) ci
 	$(NPM) run vendor-fonts
 
 ingest:  ## Split the labels out, quarantine them, build the warehouse
@@ -23,8 +23,19 @@ profile:  ## Write PROFILE.md, data/CAPABILITY.md, docs/DATA_DICTIONARY.md
 verify:  ## Run the integrity checks, write out/verification.ndjson
 	$(PY) -m fincon.cli verify
 
-test:  ## Prove the seal can fail (4 tests)
-	$(PY) -m tests.test_seal
+lint:  ## Dead imports, unused names, obvious bugs. Config in pyproject.toml.
+	$(PY) -m ruff check fincon tests scripts
+
+hooks:  ## Install the pre-commit hook that enforces the seal
+	install -m 755 scripts/hooks/pre-commit .git/hooks/pre-commit
+	@echo "Pre-commit hook installed: the seal grep now runs on every commit."
+
+test:  ## Run every test module in tests/ (seal, plus whatever Prompt 1 adds)
+	@for f in tests/test_*.py; do \
+		m=$$(basename $$f .py); \
+		echo "--- tests.$$m ---"; \
+		$(PY) -m tests.$$m || exit 1; \
+	done
 
 dev:  ## Start the Vite dev server on :5173 (stays up for the whole session)
 	$(NPM) run dev
@@ -52,10 +63,12 @@ sync-instructions:  ## Copy AGENTS.md -> CLAUDE.md and .github/copilot-instructi
 export-static:  ## Break-glass: single self-contained HTML with the data cube inlined
 	$(PY) -m fincon.cli export-static
 
-freeze:  ## Freeze the exception set and commit it before the reveal
+controls:  ## Run every registered control and summarise (empty until Prompt 1)
+	$(PY) -m fincon.cli controls run --all
+
+freeze:  ## Freeze the exception set and commit it, before any label is opened
 	$(PY) -m fincon.cli verify --stagger-ms 0
-	git add -A out/exceptions out/verification.ndjson
-	git commit -m "freeze: exception set and verification state before the reveal"
+	$(PY) -m fincon.cli freeze
 
 clean-out:  ## Delete generated output. Never touches data/ or docs/.
 	rm -rf out/logs/*.ndjson out/verification.ndjson out/verification-plan.json out/static/*

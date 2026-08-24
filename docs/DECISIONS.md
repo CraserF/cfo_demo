@@ -115,3 +115,64 @@ verification console needs, are both present and stable in it.
 
 **What would make us revisit.** A 1.0 final release before demo day, which would be worth
 taking off-stage and re-testing, never on the morning of.
+
+---
+
+> D007-D009 were established while building Act 1 on branch `trial-prompt-1`. They are facts
+> about the extract, not about that branch, and they hold for any build over this data.
+
+## D007 | 2026-08-24 | The income statement is presented as net movement by category, not as a P&L
+
+**Decision.** `consolidated_income_statement` returns debits, credits and net movement per
+statement category. It does not label anything "gross profit" or "operating income", and it
+does not flip signs to make revenue read positive.
+
+**Alternatives considered.** Presenting a conventional P&L by negating credit-normal
+categories — which is what the metric did in its first version.
+
+**Rationale.** This extract does not honour normal balance sides. Over FY2024 revenue
+accounts net to a **debit** of 401.9m and cogs to a **credit** of 281.8m; revenue accounts
+carry 7,905.6m of debits against 7,503.7m of credits. Presenting that as "revenue" would
+put a negative revenue figure on a CFO's screen, or require inventing a sign convention the
+data does not support. Net movement by category is what the data can honestly say.
+
+**What would make us revisit.** Evidence that a subset of accounts does follow normal
+balance conventions and can be reported conventionally on its own.
+
+---
+
+## D008 | 2026-08-24 | Intercompany eliminations are built from the artefacts, not faked
+
+**Decision.** `fct_eliminations` is real. All 158 pairs in
+`data/raw/intercompany/ic_matched_pairs.json` join to journal lines on
+`reference = ic_reference` where `document_type = 'IC'` — 860 lines, both legs present, two
+entities each, 50.8m USD gross.
+
+**Alternatives considered.** Prompt 1 permits building the consolidation as a simple sum and
+recording the limitation, because `trading_partner` is 99.97% null. That path was not needed.
+
+**Rationale.** The journal cannot identify a counterparty on its own, but the `reference`
+field carries the intercompany reference and matches the artefact exactly, 158 of 158. A
+simple sum would have thrown away a real elimination population — and it is the population
+that shows the shipped consolidation eliminating nothing (D003).
+
+**What would make us revisit.** A pair that fails to match, which would mean the reference
+join is coincidental rather than structural.
+
+---
+
+## D009 | 2026-08-24 | The balance sheet shows the year's result as its own line
+
+**Decision.** `consolidated_balance_sheet` returns the balance sheet categories, a
+`result_for_period` line, and a `CTA` plug, in that order.
+
+**Alternatives considered.** Closing the result to retained earnings so the balance sheet
+looks conventional.
+
+**Rationale.** This extract never closes the year. Balance sheet accounts net to -473.7m
+local against a P&L result of +473.3m; without the result shown, the balance sheet misses by
+the whole year's trading. Closing it silently into equity would be a transformation the
+source does not contain. With both lines shown, every period foots to 0.00 and the CTA lands
+between 2.9% and 14.0% of assets — a plausible translation residual.
+
+**What would make us revisit.** Nothing in this dataset.

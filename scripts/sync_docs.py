@@ -46,6 +46,10 @@ SUMMARIES: dict[str, tuple[str, str]] = {
         "At the start of a session, to recover context",
         "Append-only log of what was done, learned, and what remains unknown.",
     ),
+    "REVIEW.md": (
+        "Before changing tooling or structure, and when planning the demo run",
+        "What to change before demo day and what to leave alone, with the reasoning.",
+    ),
     "PROMPT_PACK.md": (
         "When you need the demo run sheet",
         "The operator's prompt pack and the verified data reality check.",

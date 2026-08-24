@@ -69,6 +69,8 @@ Show the workings behind any number:
 
 | Command | What it does |
 |---|---|
+| `make lint` | ruff over `fincon`, `tests`, `scripts`. Config in `pyproject.toml`. |
+| `make hooks` | Installs the pre-commit hook that enforces the seal and runs ruff. |
 | `make sync-docs` | Regenerates `docs/INDEX.md` from what is actually in `docs/`. |
 | `make sync-instructions` | Copies `AGENTS.md` to `CLAUDE.md` and `.github/copilot-instructions.md`. Run after any rule change. |
 | `make export-static` | Break-glass single-file HTML. Exits 1 until Prompt 2 builds the dashboard. |
