@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/sealed/
+data/*.duckdb
+data/exports/
+build/
+node_modules/
+.DS_Store
+docs/.*.bak
