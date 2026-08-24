@@ -210,16 +210,22 @@ The dev server stays running for the whole session. The agent writes a `.tsx` pa
 |---|---|---|
 | `vite` | 6.x | Dev server + HMR. `npm create vite@latest -- --template react-ts` |
 | `react` / `react-dom` | 19.x | |
-| `@base-ui-components/react` | **1.5.x** | Headless, accessible primitives: Dialog, Popover, Select, Tabs, Tooltip, Accordion, Toggle Group, Progress |
+| `@base-ui-components/react` | **1.0.0-rc.0** | Headless, accessible primitives: Dialog, Popover, Select, Tabs, Tooltip, Accordion, Toggle Group, Progress. (Earlier drafts said 1.5.x — that version does not exist on npm; rc.0 is the latest published. Verified installed 2026-08-24.) |
 | `tailwindcss` + `@tailwindcss/vite` | 4.x | CSS-first config; tokens live in `@theme` |
 | `@tanstack/react-table` | 8.x | Headless drill-down grids — pairs with Base UI's philosophy, unlike Tabulator |
 | `echarts` | 5.5.x | Charts. Native Sankey (the dataset ships `sankey/flows.json`), treemap, heatmap |
 | `motion` | 12.x | Only for the verification console reveal. Optional. |
 
 ```bash
-npm i @base-ui-components/react@^1.5 @tanstack/react-table@^8 echarts@^5.5 motion
-npm i -D vite@^6 @vitejs/plugin-react tailwindcss@^4 @tailwindcss/vite typescript
+npm i @base-ui-components/react@1.0.0-rc.0 @tanstack/react-table@^8 echarts@^5.5 motion
+npm i -D vite@^6 @vitejs/plugin-react tailwindcss@^4 @tailwindcss/vite typescript @types/node
 ```
+
+**Verified installed (2026-08-24):** vite 6.4.3, react 19.2.8, tailwindcss 4.3.3,
+@base-ui-components/react 1.0.0-rc.0, echarts 5.6.0, @tanstack/react-table 8.21.3,
+motion 12.43.0, typescript 5.9.3. `npm audit` reports one moderate advisory against echarts
+(XSS via untrusted chart input) — the dashboard renders only our own data, offline, so it is
+noted rather than patched.
 
 **Why Base UI over shadcn/Radix here:** it's unstyled with zero opinions baked in, so nothing pulls the output toward a recognisable template. A CFO who has seen three consulting decks this quarter will register "this doesn't look like the others" without being able to say why. That's the goal.
 

@@ -1,0 +1,52 @@
+import { defineConfig, type Plugin } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { spawn } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const ROOT = resolve(import.meta.dirname, "..");
+
+/**
+ * Dev-only bridge to the Python tool. The console does not compute anything: it asks
+ * the CLI to run, then reads the ndjson the CLI writes. Same artefacts a terminal run
+ * produces, so the screen can never disagree with the command line.
+ */
+function fincon(): Plugin {
+  const send = (res: any, code: number, body: string, type = "application/json") => {
+    res.statusCode = code;
+    res.setHeader("Content-Type", type);
+    res.setHeader("Cache-Control", "no-store");
+    res.end(body);
+  };
+  return {
+    name: "fincon-bridge",
+    configureServer(server) {
+      server.middlewares.use("/api/verification", (_req, res) => {
+        const path = resolve(ROOT, "out/verification.ndjson");
+        send(res, 200, existsSync(path) ? readFileSync(path, "utf8") : "", "text/plain");
+      });
+      server.middlewares.use("/api/verification-plan", (_req, res) => {
+        const path = resolve(ROOT, "out/verification-plan.json");
+        send(res, 200, existsSync(path) ? readFileSync(path, "utf8") : "{}");
+      });
+      server.middlewares.use("/api/verify", (req: any, res: any) => {
+        if (req.method !== "POST") return send(res, 405, `{"error":"POST only"}`);
+        const python = resolve(ROOT, ".venv/bin/python");
+        const child = spawn(python, ["-m", "fincon.cli", "verify", "--stagger-ms", "0"], {
+          cwd: ROOT,
+          stdio: "ignore",
+          detached: true,
+        });
+        child.unref();
+        send(res, 202, `{"started":true}`);
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [react(), tailwindcss(), fincon()],
+  server: { port: 5173, strictPort: true, host: "127.0.0.1" },
+  build: { outDir: "../out/static/app", emptyOutDir: true },
+});

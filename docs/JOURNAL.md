@@ -1,0 +1,48 @@
+# JOURNAL.md
+
+Append-only. Terse bullets. What was done, what was learned about the data, what surprised
+us, what is still unknown.
+
+---
+
+## 2026-08-24 — Provisioning (pre-Prompt 0)
+
+- venv on Python 3.14.6. Every wheel resolved; no 3.12 fallback needed. Pins in `requirements.lock.txt`.
+- Downloaded `VynFi/vynfi-sap-showcase` to `data/raw/`: 206 files, 1.9 GB, public and ungated.
+- **Surprise:** no parquet in the dataset at all. CSV + JSON only. The prompt pack said "parquet preferred".
+- **Surprise:** no root `fx/` directory. FX translation is at `accounting_standards/fx/currency_translation_results.json`, and covers period 2025-01 only.
+- **Surprise:** the answer key ships twice — the four in-table columns *and* `labels/`. Sealing the columns alone would not have been a seal.
+- Corrected the prompt pack and added Appendix A (verified distributions) so later prompts do not repeat the wrong assumptions.
+
+## 2026-08-24 — Prompt 0A, harness and knowledge base
+
+- Built `fincon/`: config, logging, db, registry, empty metrics/controls/validate, cli.
+- `db.py` refuses any query mentioning `data/sealed/` unless the caller is `fincon.validate`. Found immediately that `ingest` also needs write access to *create* the seal — added `SEAL_WRITER_MODULE` rather than widening the read rule.
+- Every query is logged to `out/logs/queries.ndjson` with a trace_id, caller, duration and row count. `cli logs by-trace` turns a number back into its SQL.
+- Frontend: Vite 6.4, React 19.2, Tailwind 4.3, Base UI **1.0.0-rc.0** — the 1.5.x in the prompt pack does not exist on npm (D006). IBM Plex vendored locally, six woff2 files, no CDN.
+- Panels are discovered with `import.meta.glob`, so adding one never means editing the shell.
+- **Still unknown:** whether `audit/unusual_items.json` contains labels. It has not been schema-checked and is treated as sealed-until-inspected.
+
+## 2026-08-24 — Prompt 0B, verification console
+
+- Twelve checks: D1–D4 data, S1–S3 seal, B1–B5 what's been built. One ndjson line each, written as it completes.
+- `empty` is a first-class status, styled differently from pass and fail. B1–B5 all return it right now, which is the point.
+- The console asks the CLI to run and then reads what it wrote, so the screen can never disagree with the terminal.
+- Tested the failure state in `tests/test_seal.py`: reintroduced `is_fraud` into a temp COPY of the warehouse, confirmed S1 goes red, and confirmed `fincon.db` raises `SealViolation` and S3 reports it. The test writes its violation to a throwaway run log so the real one stays clean. 4/4 passing.
+
+## 2026-08-24 — Prompt 0C, ingest, seal and profile
+
+- Ingest: 648,801 label rows sealed to parquet, 5 label files quarantined, 45 columns loaded to `je_raw` in ~8 seconds.
+- Profile: PROFILE.md, data/CAPABILITY.md, docs/DATA_DICTIONARY.md, all generated from logged queries.
+- Probe (a) result stands: no FX hypothesis holds. 11.65% of lines fit no form of the relationship — D001.
+- Probe (b): 11 columns above 90% null in the warehouse. `approver` at 100% null kills segregation-of-duties as designed.
+- Probe (c): 21 documents do not balance, listed individually.
+- Probe (d): the shipped consolidation is a raw untranslated sum on all 216 line items, with zero eliminations against 158 intercompany pairs — D003. This is the strongest unprompted finding available in Act 2.
+- **Still unknown:** what the KR/DR/SA/HR/AA `local_amount` magnitudes actually represent. Not needed for the demo, but it is the one thing in the profile with no explanation.
+
+## 2026-08-24 — End of Phase 0
+
+- `make build` clean: 119 modules, 229 kB JS / 11 kB CSS. `make dev` serves the shell with the console on it.
+- Verified the full loop end to end: button -> `POST /api/verify` -> `cli verify` -> `out/verification.ndjson` -> UI. The screen cannot disagree with the terminal because it reads what the terminal wrote.
+- **Not done:** nobody has looked at the rendered page yet. The browser extension was not connected, so the visual check is still owed — that is a human job before rehearsal anyway.
+- Ready for Prompt 1. `cli catalogue` is empty, B1-B5 are empty, and that is the correct state to open on.

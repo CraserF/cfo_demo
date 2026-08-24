@@ -9,3 +9,8 @@ build/
 node_modules/
 .DS_Store
 docs/.*.bak
+out/logs/
+out/static/
+out/verification-plan.json
+app/node_modules/
+app/tsconfig.tsbuildinfo

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* Design tokens. Restrained, print-adjacent, institutional — a well-set annual
+   report, not a BI tool. Rules in docs/DESIGN.md. */
+
+@theme {
+  /* Surface — warm paper, never pure white */
+  --color-canvas:      #FBFAF8;
+  --color-surface:     #FFFFFF;
+  --color-sunken:      #F4F2EF;
+
+  /* Ink */
+  --color-ink:         #16161A;
+  --color-ink-muted:   #6B6B73;
+  --color-ink-subtle:  #9C9CA4;
+  --color-rule:        #E6E3DE;   /* hairline borders do the work shadows would */
+
+  /* ONE accent. Interaction only, never decoration. */
+  --color-accent:      #1B4D7A;
+  --color-accent-weak: #EAF0F6;
+
+  /* RAG — desaturated, print-like. Not traffic lights. */
+  --color-red:         #A32A28;
+  --color-red-bg:      #FBEDEC;
+  --color-amber:       #8A5A16;
+  --color-amber-bg:    #FCF3E4;
+  --color-green:       #2C6142;
+  --color-green-bg:    #ECF3EE;
+
+  --radius-card: 6px;
+  --shadow-card: none;              /* borders, not shadows */
+
+  --font-sans:  "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --font-mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Scale: 11 / 13 / 15 / 20 / 32 / 48. Nothing between 20 and 32 — the jump is
+     what creates hierarchy. */
+  --text-micro: 0.6875rem;   /* 11 */
+  --text-body:  0.8125rem;   /* 13 */
+  --text-lede:  0.9375rem;   /* 15 */
+  --text-title: 1.25rem;     /* 20 */
+  --text-figure: 2rem;       /* 32 */
+  --text-hero:  3rem;        /* 48 */
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every number, no exceptions. */
+.tabular { font-variant-numeric: tabular-nums lining-nums; }
+
+.rule { border-color: var(--color-rule); }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.mono { font-family: var(--font-mono); font-size: var(--text-micro); }
+
+.label {
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Motion is used once, on verification row entry. Subtle, no bounce. */
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: none; }
+}
+.row-in { animation: row-in 220ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .row-in { animation: none; }
+}
