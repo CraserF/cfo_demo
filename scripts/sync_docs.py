@@ -46,6 +46,10 @@ SUMMARIES: dict[str, tuple[str, str]] = {
         "At the start of a session, to recover context",
         "Append-only log of what was done, learned, and what remains unknown.",
     ),
+    "HANDOFF.md": (
+        "First, in any new session",
+        "State of play, what is over-built, what to keep, and the data facts not to rediscover.",
+    ),
     "REVIEW.md": (
         "Before changing tooling or structure, and when planning the demo run",
         "What to change before demo day and what to leave alone, with the reasoning.",

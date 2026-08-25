@@ -6,6 +6,9 @@ SAP-style ERP dataset. See `docs/cfo-demo-prompt-pack.md` for the full run sheet
 **Architecture:** raw CSV/JSON → DuckDB → metric functions (pure SQL) → CLI → dashboard.
 The LLM never computes a number.
 
+> **New session? Read [docs/HANDOFF.md](docs/HANDOFF.md) first.** It carries the state of
+> play, the data facts not worth rediscovering, and an honest account of what is over-built.
+
 ## Quick start
 
 Already provisioned. Day-to-day, you need two of these:
