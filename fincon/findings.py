@@ -1,5 +1,10 @@
 """The seven controls. One SQL statement each, over the journal.
 
+Every ORDER BY carries a deterministic tiebreaker. Without one, ties — and round-number
+postings produce thousands of them — come back in whatever order DuckDB feels like, so the
+sample shown on screen changes between runs. A figure you rehearsed against has to still be
+there on the day.
+
 Every threshold comes from fincon.config, where the distribution that set it is recorded.
 Nothing here has ever seen a label: detection is accounting logic and statistical
 properties only, which is what makes the sealed-envelope comparison meaningful.
@@ -50,12 +55,12 @@ CONTROLS: list[dict] = [
             "explained, and it is in your balance sheet."
         ),
         "sql": FJ + """
-            select entity_code, gl_account, any_value(account_description) as account,
+            select entity_code, gl_account, min(account_description) as account,
                    count(*) as lines,
-                   sum(signed_amount_group) as amount_group
+                   round(sum(signed_amount_group), 2) as amount_group
             from fj where category = 'suspense'
             group by entity_code, gl_account
-            order by abs(sum(signed_amount_group)) desc
+            order by abs(sum(signed_amount_group)) desc, entity_code, gl_account
         """,
     },
     {
@@ -70,16 +75,17 @@ CONTROLS: list[dict] = [
         "sql": FJ + f"""
             select entity_code, gl_account, posting_date,
                    count(distinct document_id) as documents,
-                   string_agg(distinct document_id, ', ') as document_ids,
-                   any_value(abs(signed_amount_group)) as unit_amount,
-                   any_value(abs(signed_amount_group))
-                     * (count(distinct document_id) - 1) as amount_group
+                   string_agg(distinct document_id, ', ' order by document_id) as document_ids,
+                   round(any_value(abs(signed_amount_group)), 2) as unit_amount,
+                   round(any_value(abs(signed_amount_group))
+                     * (count(distinct document_id) - 1), 2) as amount_group
             from fj
             where abs(signed_amount_group) >= {config.CONTROL_DUPLICATE_FLOOR}
             group by entity_code, gl_account, posting_date, abs(signed_amount_group)
             having count(distinct document_id) > 1
             order by any_value(abs(signed_amount_group))
-                     * (count(distinct document_id) - 1) desc
+                     * (count(distinct document_id) - 1) desc,
+                     entity_code, gl_account, posting_date
         """,
     },
     {
@@ -94,12 +100,12 @@ CONTROLS: list[dict] = [
         "sql": FJ + f"""
             select entity_code, document_id,
                    count(*) as lines,
-                   sum(debit_amount) as debits, sum(credit_amount) as credits,
-                   sum(signed_amount_group) as amount_group
+                   round(sum(debit_amount), 2) as debits, round(sum(credit_amount), 2) as credits,
+                   round(sum(signed_amount_group), 2) as amount_group
             from fj
             group by entity_code, document_id
             having abs(sum(debit_amount) - sum(credit_amount)) >= {config.BALANCE_TOLERANCE}
-            order by abs(sum(debit_amount) - sum(credit_amount)) desc
+            order by abs(sum(debit_amount) - sum(credit_amount)) desc, document_id
         """,
     },
     {
@@ -112,14 +118,14 @@ CONTROLS: list[dict] = [
         ),
         "sql": FJ + f"""
             select entity_code, document_id, line_number, gl_account,
-                   any_value(account_description) as account,
+                   min(account_description) as account,
                    posting_date, created_by,
-                   sum(signed_amount_group) as amount_group
+                   round(sum(signed_amount_group), 2) as amount_group
             from fj
             where is_manual
             group by entity_code, document_id, line_number, gl_account, posting_date, created_by
             having abs(sum(signed_amount_group)) >= {config.CONTROL_MANUAL_MATERIALITY}
-            order by abs(sum(signed_amount_group)) desc
+            order by abs(sum(signed_amount_group)) desc, document_id, line_number
         """,
     },
     {
@@ -133,10 +139,10 @@ CONTROLS: list[dict] = [
         "sql": FJ + """
             select entity_code, document_type,
                    count(distinct document_id) as documents, count(*) as lines,
-                   sum(abs(signed_amount_group)) as amount_group
+                   round(sum(abs(signed_amount_group)), 2) as amount_group
             from fj where is_post_close
             group by entity_code, document_type
-            order by sum(abs(signed_amount_group)) desc
+            order by sum(abs(signed_amount_group)) desc, entity_code, document_type
         """,
     },
     {
@@ -149,13 +155,13 @@ CONTROLS: list[dict] = [
         ),
         "sql": FJ + f"""
             select entity_code,
-                   sum(case when day(posting_date)
+                   round(sum(case when day(posting_date)
                               >= day(last_day(posting_date)) - {config.CONTROL_TAIL_DAYS - 1}
                             then abs(signed_amount_group) else 0 end)
-                     / nullif(sum(abs(signed_amount_group)), 0) as tail_share,
-                   sum(case when day(posting_date)
+                     / nullif(sum(abs(signed_amount_group)), 0), 6) as tail_share,
+                   round(sum(case when day(posting_date)
                               >= day(last_day(posting_date)) - {config.CONTROL_TAIL_DAYS - 1}
-                            then abs(signed_amount_group) else 0 end) as amount_group
+                            then abs(signed_amount_group) else 0 end), 2) as amount_group
             from fj where is_manual
             group by entity_code
             having sum(case when day(posting_date)
@@ -175,13 +181,13 @@ CONTROLS: list[dict] = [
         ),
         "sql": FJ + f"""
             select entity_code, document_id, line_number, gl_account,
-                   any_value(account_description) as account, posting_date, is_manual,
-                   sum(signed_amount_group) as amount_group
+                   min(account_description) as account, posting_date, is_manual,
+                   round(sum(signed_amount_group), 2) as amount_group
             from fj
             where abs(signed_amount) > 0
               and abs(signed_amount) % {config.CONTROL_ROUND_MULTIPLE} = 0
             group by entity_code, document_id, line_number, gl_account, posting_date, is_manual
-            order by abs(sum(signed_amount_group)) desc
+            order by abs(sum(signed_amount_group)) desc, document_id, line_number
         """,
     },
 ]
@@ -196,7 +202,7 @@ def run(con: LoggedConnection, spec: dict) -> dict:
     df = res.df()
     rows = df.to_dict(orient="records")
     total = con.query(
-        f"select sum(abs(amount_group)) as v, count(*) as n from ({spec['sql']})"
+        f"select round(sum(abs(amount_group)), 2) as v, count(*) as n from ({spec['sql']})"
     )
     value_at_risk, count = (total.rows[0][0] or 0.0), total.rows[0][1]
     return {

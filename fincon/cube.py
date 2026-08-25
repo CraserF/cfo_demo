@@ -46,16 +46,16 @@ def consolidation(con: LoggedConnection) -> dict:
                 -- pre_elimination_total is stated once per period per category, so it is
                 -- collapsed with any_value INSIDE the period grain and only then summed.
                 select period, account_category,
-                       any_value(pre_elimination_total)   as shipped,
+                       round(any_value(pre_elimination_total), 2)   as shipped,
                        any_value(elimination_adjustments) as eliminations,
-                       sum(entity_amount * {RATE_CASE})   as corrected
+                       round(sum(entity_amount * {RATE_CASE}), 2)   as corrected
                 from cons_shipped
                 group by period, account_category
             )
             select account_category,
-                   sum(shipped)                as shipped,
-                   sum(corrected)              as corrected,
-                   sum(corrected - shipped)    as variance,
+                   round(sum(shipped), 2)                as shipped,
+                   round(sum(corrected), 2)              as corrected,
+                   round(sum(corrected - shipped), 2)    as variance,
                    sum(abs(eliminations))      as eliminations
             from per_period
             group by account_category
@@ -79,8 +79,8 @@ def bridge(con: LoggedConnection) -> dict:
         con.query(
             f"""
             select entity_code,
-                   sum(entity_amount)                as local_sum,
-                   sum(entity_amount * {RATE_CASE})  as group_amount
+                   round(sum(entity_amount), 2)                as local_sum,
+                   round(sum(entity_amount * {RATE_CASE}), 2)  as group_amount
             from cons_shipped
             group by entity_code
             order by entity_code
@@ -97,8 +97,8 @@ def headline(con: LoggedConnection) -> dict:
             f"""
             with per_period as (
                 select period, account_category,
-                       any_value(pre_elimination_total) as shipped,
-                       sum(entity_amount * {RATE_CASE}) as corrected
+                       round(any_value(pre_elimination_total), 2) as shipped,
+                       round(sum(entity_amount * {RATE_CASE}), 2) as corrected
                 from cons_shipped group by period, account_category
             )
             select
@@ -106,7 +106,7 @@ def headline(con: LoggedConnection) -> dict:
               (select count(distinct entity_code) from cons_shipped)       as entities,
               (select count(distinct account_category) from cons_shipped)  as categories,
               (select sum(abs(elimination_adjustments)) from cons_shipped) as eliminations,
-              sum(abs(corrected)) - sum(abs(shipped))                      as fx_error
+              round(sum(abs(corrected)) - sum(abs(shipped)), 2)             as fx_error
             from per_period
             """
         ),

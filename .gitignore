@@ -14,3 +14,5 @@ out/static/
 out/verification-plan.json
 app/node_modules/
 app/tsconfig.tsbuildinfo
+out/exceptions/
+app/src/data/cube.json
