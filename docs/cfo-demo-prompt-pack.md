@@ -1,5 +1,12 @@
 # CFO Live Demo — Agent Prompt Pack (Draft 3)
 
+> **Superseded, 2026-08-25.** This is the original run sheet. Its architecture sections
+> (panels in `app/src/panels/`, the `/api` bridge, the registry, PROMPT 1 and PROMPT 2)
+> describe a design the repo no longer uses. **Read `docs/STATUS.md` and
+> `docs/BUILD_SPEC.md` instead.** Kept for the run-of-show, the recovery prompts and the
+> live request library, which are all still good.
+
+
 **Dataset:** `VynFi/vynfi-sap-showcase` — 648,801 JE lines / 174,944 journal entries / 49 columns, 4 SAP company codes (1000 USD, 2000 EUR, 2100 GBP, 3000 SGD), FY2024 P1–P12 **plus 13,811 lines in FY2025 P1–P2**, 9 transaction currencies, with intercompany, FX translation, subledgers, financial statements, Sankey flows, COSO controls and audit artefacts. Public, ungated, 206 files, 1.9 GB, CSV + JSON (**no parquet**).
 
 > **Read the "Data reality check" section below before running any prompt.** Every shape claim in this pack has now been executed against the real download; several earlier assumptions were wrong.

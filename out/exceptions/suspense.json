@@ -13,7 +13,7 @@
   "lines",
   "amount_group"
  ],
- "trace_id": "acee27b978284759923bf85a370d2fd2",
+ "trace_id": "0d3680dcfe62425f87c3ed71ecb04939",
  "insufficient_data": false,
  "sample": [
   {
@@ -84,7 +84,7 @@
    "gl_account": 9000,
    "account": "General Suspense",
    "lines": 708,
-   "amount_group": 5908425.055303334
+   "amount_group": 5908425.055303335
   },
   {
    "entity_code": "1000",
@@ -126,7 +126,7 @@
    "gl_account": 999999,
    "account": "Fixed Assets 12",
    "lines": 317,
-   "amount_group": -2069521.469900038
+   "amount_group": -2069521.4699000383
   },
   {
    "entity_code": "3000",
@@ -154,7 +154,7 @@
    "gl_account": 9200,
    "account": "Bank Reconciliation Suspense",
    "lines": 740,
-   "amount_group": 215881.55000000002
+   "amount_group": 215881.55000000005
   }
  ]
 }

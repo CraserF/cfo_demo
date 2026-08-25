@@ -16,19 +16,9 @@
   "created_by",
   "amount_group"
  ],
- "trace_id": "1700b513b9894c018c4656d09895f44d",
+ "trace_id": "4b029988c25a4b188757d576d3687569",
  "insufficient_data": false,
  "sample": [
-  {
-   "entity_code": "2000",
-   "document_id": "fdf025ac-c212-4cb2-9b87-064c8e027c0c",
-   "line_number": 1,
-   "gl_account": 400020,
-   "account": "Product Revenue 3",
-   "posting_date": "2024-02-23",
-   "created_by": "USER0005",
-   "amount_group": 441008358.6205814
-  },
   {
    "entity_code": "2000",
    "document_id": "fdf025ac-c212-4cb2-9b87-064c8e027c0c",
@@ -40,14 +30,14 @@
    "amount_group": -441008358.6205814
   },
   {
-   "entity_code": "1000",
-   "document_id": "62718fa8-c2ae-46a8-b133-741b05a1d10d",
-   "line_number": 2,
-   "gl_account": 500210,
-   "account": "Operating Expenses 2",
-   "posting_date": "2024-09-30",
-   "created_by": "USER0007",
-   "amount_group": -167367230.95347226
+   "entity_code": "2000",
+   "document_id": "fdf025ac-c212-4cb2-9b87-064c8e027c0c",
+   "line_number": 1,
+   "gl_account": 400020,
+   "account": "Product Revenue 3",
+   "posting_date": "2024-02-23",
+   "created_by": "USER0005",
+   "amount_group": 441008358.6205814
   },
   {
    "entity_code": "1000",
@@ -60,14 +50,14 @@
    "amount_group": 167367230.95347226
   },
   {
-   "entity_code": "2000",
-   "document_id": "15d06087-8610-49df-848a-760a452a172a",
+   "entity_code": "1000",
+   "document_id": "62718fa8-c2ae-46a8-b133-741b05a1d10d",
    "line_number": 2,
-   "gl_account": 1539,
-   "account": "Acc. Dep. \u2014 Machinery",
-   "posting_date": "2024-08-27",
-   "created_by": "USER0027",
-   "amount_group": -165106700.0
+   "gl_account": 500210,
+   "account": "Operating Expenses 2",
+   "posting_date": "2024-09-30",
+   "created_by": "USER0007",
+   "amount_group": -167367230.95347226
   },
   {
    "entity_code": "2000",
@@ -78,6 +68,16 @@
    "posting_date": "2024-08-27",
    "created_by": "USER0027",
    "amount_group": 165106700.0
+  },
+  {
+   "entity_code": "2000",
+   "document_id": "15d06087-8610-49df-848a-760a452a172a",
+   "line_number": 2,
+   "gl_account": 1539,
+   "account": "Acc. Dep. \u2014 Machinery",
+   "posting_date": "2024-08-27",
+   "created_by": "USER0027",
+   "amount_group": -165106700.0
   },
   {
    "entity_code": "2100",
@@ -142,22 +142,22 @@
   {
    "entity_code": "2100",
    "document_id": "db80b269-4f01-4dec-bba7-04a4bc753f15",
-   "line_number": 1,
-   "gl_account": 300060,
-   "account": "Common Stock 7",
-   "posting_date": "2024-05-30",
-   "created_by": "USER0030",
-   "amount_group": 101556376.61305986
-  },
-  {
-   "entity_code": "2100",
-   "document_id": "db80b269-4f01-4dec-bba7-04a4bc753f15",
    "line_number": 2,
    "gl_account": 3000,
    "account": "Common Stock",
    "posting_date": "2024-05-30",
    "created_by": "USER0030",
    "amount_group": -101556376.61305986
+  },
+  {
+   "entity_code": "2100",
+   "document_id": "db80b269-4f01-4dec-bba7-04a4bc753f15",
+   "line_number": 1,
+   "gl_account": 300060,
+   "account": "Common Stock 7",
+   "posting_date": "2024-05-30",
+   "created_by": "USER0030",
+   "amount_group": 101556376.61305986
   },
   {
    "entity_code": "2000",
@@ -272,22 +272,22 @@
   {
    "entity_code": "2100",
    "document_id": "2428b5f7-7420-48c4-a93f-a084264acc47",
-   "line_number": 2,
-   "gl_account": 200230,
-   "account": "Accrued Liabilities 7",
-   "posting_date": "2024-10-01",
-   "created_by": "USER0002",
-   "amount_group": -66068240.48797712
-  },
-  {
-   "entity_code": "2100",
-   "document_id": "2428b5f7-7420-48c4-a93f-a084264acc47",
    "line_number": 1,
    "gl_account": 3100,
    "account": "Additional Paid-In Capital",
    "posting_date": "2024-10-01",
    "created_by": "USER0002",
    "amount_group": 66068240.48797712
+  },
+  {
+   "entity_code": "2100",
+   "document_id": "2428b5f7-7420-48c4-a93f-a084264acc47",
+   "line_number": 2,
+   "gl_account": 200230,
+   "account": "Accrued Liabilities 7",
+   "posting_date": "2024-10-01",
+   "created_by": "USER0002",
+   "amount_group": -66068240.48797712
   },
   {
    "entity_code": "2000",
@@ -312,16 +312,6 @@
   {
    "entity_code": "2100",
    "document_id": "46a47628-79fd-42a7-982d-61e18d4a8ef7",
-   "line_number": 2,
-   "gl_account": 100210,
-   "account": "Accounts Receivable 10",
-   "posting_date": "2024-02-23",
-   "created_by": "VTORRE020",
-   "amount_group": -59110316.399399996
-  },
-  {
-   "entity_code": "2100",
-   "document_id": "46a47628-79fd-42a7-982d-61e18d4a8ef7",
    "line_number": 1,
    "gl_account": 400020,
    "account": "Product Revenue 3",
@@ -330,14 +320,14 @@
    "amount_group": 59110316.399399996
   },
   {
-   "entity_code": "1000",
-   "document_id": "faf54fb3-f6de-4294-b246-03297d7d848d",
-   "line_number": 1,
-   "gl_account": 4010,
-   "account": "Sales Discounts",
-   "posting_date": "2024-08-09",
-   "created_by": "PCASTR031",
-   "amount_group": 52504259.73
+   "entity_code": "2100",
+   "document_id": "46a47628-79fd-42a7-982d-61e18d4a8ef7",
+   "line_number": 2,
+   "gl_account": 100210,
+   "account": "Accounts Receivable 10",
+   "posting_date": "2024-02-23",
+   "created_by": "VTORRE020",
+   "amount_group": -59110316.399399996
   },
   {
    "entity_code": "1000",
@@ -348,6 +338,16 @@
    "posting_date": "2024-08-09",
    "created_by": "PCASTR031",
    "amount_group": -52504259.73
+  },
+  {
+   "entity_code": "1000",
+   "document_id": "faf54fb3-f6de-4294-b246-03297d7d848d",
+   "line_number": 1,
+   "gl_account": 4010,
+   "account": "Sales Discounts",
+   "posting_date": "2024-08-09",
+   "created_by": "PCASTR031",
+   "amount_group": 52504259.73
   },
   {
    "entity_code": "2100",
@@ -412,22 +412,22 @@
   {
    "entity_code": "1000",
    "document_id": "c967757d-7c9b-4e04-b270-de17145f0f46",
-   "line_number": 2,
-   "gl_account": 500320,
-   "account": "Operating Expenses 13",
-   "posting_date": "2024-04-24",
-   "created_by": "USER0017",
-   "amount_group": -42001730.32400597
-  },
-  {
-   "entity_code": "1000",
-   "document_id": "c967757d-7c9b-4e04-b270-de17145f0f46",
    "line_number": 1,
    "gl_account": 500340,
    "account": "Operating Expenses 15",
    "posting_date": "2024-04-24",
    "created_by": "USER0017",
    "amount_group": 42001730.32400597
+  },
+  {
+   "entity_code": "1000",
+   "document_id": "c967757d-7c9b-4e04-b270-de17145f0f46",
+   "line_number": 2,
+   "gl_account": 500320,
+   "account": "Operating Expenses 13",
+   "posting_date": "2024-04-24",
+   "created_by": "USER0017",
+   "amount_group": -42001730.32400597
   },
   {
    "entity_code": "3000",
@@ -462,22 +462,22 @@
   {
    "entity_code": "3000",
    "document_id": "dca636a1-b94b-4193-9265-b6bed23c94fa",
-   "line_number": 2,
-   "gl_account": 500460,
-   "account": "Selling Expenses 2",
-   "posting_date": "2024-02-23",
-   "created_by": "AKULKA029",
-   "amount_group": -37508641.8075
-  },
-  {
-   "entity_code": "3000",
-   "document_id": "dca636a1-b94b-4193-9265-b6bed23c94fa",
    "line_number": 1,
    "gl_account": 400020,
    "account": "Product Revenue 3",
    "posting_date": "2024-02-23",
    "created_by": "AKULKA029",
    "amount_group": 37508641.8075
+  },
+  {
+   "entity_code": "3000",
+   "document_id": "dca636a1-b94b-4193-9265-b6bed23c94fa",
+   "line_number": 2,
+   "gl_account": 500460,
+   "account": "Selling Expenses 2",
+   "posting_date": "2024-02-23",
+   "created_by": "AKULKA029",
+   "amount_group": -37508641.8075
   },
   {
    "entity_code": "1000",

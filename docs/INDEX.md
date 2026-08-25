@@ -11,8 +11,6 @@ Rules for everything in `docs/`:
 - No aspirational content. Document what IS, not what is planned.
 
 
-**Start with [STATUS.md](STATUS.md)** — what is built, what is not, and how to test it.
-
 | Document | Read it when | One-line summary |
 |---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Before writing any module, or when unsure what owns what | Layer diagram, data flow, the 'LLM never computes' rule and what each module must not do. |

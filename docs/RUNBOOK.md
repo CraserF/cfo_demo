@@ -54,7 +54,7 @@ Exit code is 1 if any check fails.
 ## The frontend
 
 ```bash
-make dev      # http://127.0.0.1:5173 — leave it running for the whole session
+make dev      # prints its own URL — Vite picks a free port. Leave it running
 make build    # type-check and build into out/static/app, ~400 ms
 make preview  # http://127.0.0.1:4173 — serves the built bundle, same API endpoints
 ```

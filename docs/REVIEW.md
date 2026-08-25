@@ -1,5 +1,9 @@
 # REVIEW.md — what to change before the demo, and what to leave alone
 
+> **Superseded, 2026-08-25.** Written before the consolidation pivot. Its tooling verdicts
+> still hold; its description of the dashboard does not. See `docs/STATUS.md`.
+
+
 Written after running Prompts 0A–0C and a full Prompt 1 dress rehearsal over the real data.
 Ordered by what it buys you on stage, not by engineering taste. Each item says whether it is
 **done**, **worth doing before demo day**, or **after**.
@@ -97,7 +101,7 @@ Same argument as `requirements.lock.txt`, which we already do on the Python side
 
 The browser extension was not connected during this build, so the shell and the verification
 console have been verified over HTTP, through the type checker and through a production
-build — but nobody has looked at them. Open `http://127.0.0.1:5173`, click Run verification,
+build — but nobody has looked at them. Open the URL `make dev` prints,
 and check the three things a screenshot would have caught: fonts loading from
 `public/fonts/`, the stagger being readable rather than instant, and the seal group reading
 as the heaviest thing on the page.

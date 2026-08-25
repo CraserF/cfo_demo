@@ -1,12 +1,13 @@
-# BUILD_SPEC.md — build the consolidation dashboard
+# BUILD_SPEC.md — how this is built
 
-**Normative.** Read `docs/FINDINGS.md` first — every number you need is there and none of it
-may be re-derived. Then read `AGENTS.md`, especially the Simplicity budget.
+**Describes the system as it exists**, not a system someone intends to build. An earlier
+version specified a `packs/` architecture that was never implemented; the repo does
+something simpler and this file now matches it.
+
+Read `docs/STATUS.md` for what is done and what is not. Read `docs/FINDINGS.md` for every
+verified number. Read `AGENTS.md` for the rules, especially the Simplicity budget.
 
 MUST / MUST NOT / SHOULD / MAY are RFC 2119.
-
-This replaces an earlier 965-line version that put the analysis in the build. The analysis is
-now done and committed. **This file describes assembly.**
 
 ---
 
@@ -16,133 +17,115 @@ A group CFO's consolidation is wrong in two ways their own system will never tel
 
 1. It **adds four currencies together without translating them** — SGD plus EUR plus GBP
    plus USD, labelled USD.
-2. It **eliminates nothing** — 216 line items, every `elimination_adjustments` is zero,
-   while 158 matched intercompany pairs sit in their own ledger.
+2. It **eliminates nothing** — 216 line items, every `elimination_adjustments` zero, while
+   158 matched intercompany pairs sit in their own ledger.
 
-The FX error alone is **609,304,768 USD** (FINDINGS F2). The dashboard shows the shipped
-consolidation, the corrected one, and the bridge between them — the work a BI team quotes
-six weeks for.
-
-Then, as the supporting act: the same tool ran seven controls over 648,801 journal lines and
-found 319.7m sitting in suspense, 371.2m of duplicate postings, and 21 documents that do not
-balance (FINDINGS F3). Broken controls are a **feature of the story** — they are what the
-CFO can act on.
+The FX error alone is **609,304,768 USD**. Then the same tool, over 648,801 journal lines,
+found 319.7m parked in suspense, 371.2m of duplicate postings, and 21 documents that do not
+balance — without ever seeing a label.
 
 Every figure is one click from the SQL that produced it.
 
-## 2. Preconditions
+## 2. The one rule
 
-Already true on `main`. Verify, do not rebuild.
+**Nothing computes a number except DuckDB.** Every figure is produced by SQL, executed
+through `fincon/db.py`, logged with a `trace_id`, and reproducible from that `trace_id`
+alone. The frontend formats and lays out; it **MUST NOT** sum, divide or derive a
+percentage.
 
-```
-make lint && make test                    # clean, all modules pass
-.venv/bin/python -m fincon.cli verify     # 12 checks, D1-D4 / S1-S3 pass
-```
-
-The warehouse holds three tables, loaded by `make ingest` (8.5 seconds):
-
-| Table | Rows | Use |
-|---|---|---|
-| `je_raw` | 648,801 | Controls and drill-down receipts **only** — never statements (F1) |
-| `stmt_line` | 1,392 | Balance sheet and income statement, 4 entities x 12 periods, local currency, with `section` / `sort_order` / `indent_level` / `is_total` / `amount_prior` |
-| `cons_shipped` | 864 | The shipped group consolidation, 216 line items x 4 entities |
-
-## 3. Stack — four npm packages
-
-`react`, `react-dom`, `vite`, `echarts`. Python adds `pyyaml`.
-
-**MUST NOT** add a dependency without asking. Tailwind, Base UI, TanStack Table and motion
-were removed deliberately: a `<dialog>` is a dialog, and `theme.css` is already plain CSS.
-
-Fonts are vendored in `app/public/fonts/`. **No external request may appear in the Network
-panel.** The demo runs with wifi off and that will be demonstrated.
-
-## 4. Architecture — SQL is data, not code
-
-Each figure is a `.sql` file with YAML frontmatter. Python runs packs; the frontend renders
-blocks. **Adding a panel is one file and zero frontend code** — which is what makes the live
-question in section 6 possible.
+## 3. Data flow
 
 ```
-fincon/    db.py  pack.py  cube.py  verify.py  ingest.py  cli.py     ~800 lines
-packs/     thresholds.yml
-           consolidation/*.sql      the hero: shipped, corrected, bridge
-           statements/*.sql         balance sheet, income statement
-           controls/*.sql           7 files, thresholds already set in FINDINGS F3
-app/src/   render/                  Section Kpi Statement Bridge Finding Workings
-           data/cube.json           generated, gitignored
+data/raw/                      the extract, read-only
+   |
+   |  fincon/ingest.py          labels split out and sealed FIRST, then load
+   v
+data/warehouse.duckdb
+   |    je_raw        648,801   controls and drill-down receipts ONLY
+   |    stmt_line       1,392   statements — 4 entities x 12 periods, local currency
+   |    cons_shipped      864   the shipped group consolidation, 216 items x 4 entities
+   |
+   |  fincon/cube.py            consolidation, bridge, statements, headline
+   |  fincon/findings.py        the seven controls
+   v
+app/src/data/cube.json          one static file, 92 KB, every figure with its trace_id
+   |
+   v
+app/src/                        React. Reads the cube. Computes nothing.
 ```
 
-Frontmatter carries `id`, `title`, `kind`, `explanation`, `severity`, `caveats`. The runner
-executes the SQL through `fincon/db.py`, attaches the `trace_id`, and writes the cube.
+There is **no API**, no server-side rendering and no Python process behind the browser.
 
-**Rules.** The frontend **MUST NOT** sum, divide or derive a percentage — it formats and
-lays out, nothing more. Every cube figure **MUST** carry a resolvable `trace_id`. The cube
-**MUST** stay under 2 MB and `export-cube` **MUST** fail loudly above it. No key in the cube
-may match `config.LABEL_COLUMNS`; assert it.
+**Statements MUST NOT be derived from `je_raw`.** Its category signs are incoherent per
+entity — assets net negative for two of four. See FINDINGS F1.
 
-## 5. The page — one route, three acts
+## 4. Where the SQL lives
 
-Anchors, not routes. Max width 1180px. Tokens from `app/src/styles/theme.css`, unchanged.
+Directly in two modules. This is the whole architecture.
 
-**Act 1 — The consolidation.** The hero.
-- Headline: the group position, and the size of the correction.
-- Side by side: **as shipped** vs **as corrected**. Same line items, two columns, variance.
-- The **bridge**: entity, entity, entity, entity, then **FX translation** and
-  **eliminations** as their own labelled bars, then group total. Those two bars are the
-  point of the chart — if they are not visually distinct, it has failed.
-- The statements themselves, rendered from `stmt_line` with its own sections, subtotals,
-  indents and prior-period column. This is where the page earns "looks like an annual
-  report" — the presentation metadata is in the data, so use it.
+| File | Holds |
+|---|---|
+| `fincon/cube.py` | The consolidation, bridge, statement and headline queries, plus the cube writer |
+| `fincon/findings.py` | `CONTROLS`, a list of seven dicts — id, title, severity, plain-English explanation, and one SQL statement each |
+| `fincon/config.py` | Every threshold, with the distribution that set it in a comment beside it |
 
-**Act 2 — What needs your attention.** The seven findings from FINDINGS F3, ranked by value
-at risk, severity first. Plain-English titles — never `C04`. Each row states its denominator
-(`21 of 174,944`), carries a severity chip **and** a text label, and expands to a sample
-table, its caveats and its SQL. Sample is top 50; full set stays in `out/exceptions/`.
+Adding a finding is **one entry in `CONTROLS`**. Nothing registers, nothing is decorated,
+no dispatch layer. Adding a figure is one function in `cube.py` returning `_block(...)`.
+
+**MUST NOT** hardcode a threshold outside `config.py`. **MUST NOT** open a DuckDB connection
+outside `fincon/db.py`.
+
+## 5. The cube contract
+
+- Every figure the page shows **MUST** already be in the cube.
+- Every block **MUST** carry the `trace_id` that produced it. `receipts` resolves those out
+  of `out/logs/queries.ndjson`, so "show workings" is the same lookup `cli logs by-trace`
+  performs — the screen and the command line cannot disagree.
+- Cube **MUST** stay under 2 MB. `export-cube` fails loudly above it. Currently 92 KB.
+- No label column may appear **as a key**. Asserted on every export. (Checking the
+  serialised text instead gives a false positive: verification check S1 quotes those names
+  in order to state they are absent.)
+- Controls inline their top 50 rows; full sets go to `out/exceptions/<id>.json`.
+
+## 6. The page — one route, three acts
+
+Anchors, not routes. Max width 1180px. Tokens from `theme.css`, unchanged.
+
+**Act 1 — the consolidation error.** Headline sentence, three figures, a diverging bar chart
+of the ten largest translation variances, and the 18-category as-filed / translated /
+variance table.
+
+**Act 2 — what else it found.** Seven findings, high severity first then by value at risk.
+Plain-English titles, never an id. Each expands to a sample table and its SQL. A control that
+finds nothing **MUST** say so explicitly — never a zero, never a blank panel.
 
 `value_at_risk` is the money the population touches. The UI **MUST NOT** call it a loss.
 
-**Act 3 — How we know.** The 12 verification checks grouped Data / Seal / Built, each
-expanding to its evidence. Then a collapsed Method and limits block: translation basis, the
-thresholds with what the distribution showed, and the cannot-answer list from FINDINGS F5
-verbatim. A check **MUST** be able to render red; no code path suppresses a failure.
+**Act 3 — how we know.** Twelve checks, grouped Data / Seal / Built. A check **MUST** be able
+to render red; no code path suppresses a failure.
 
-## 6. What happens live
+## 7. Stack
 
-Nothing is built from scratch on stage. The harness, warehouse, renderer and design system
-are pre-built — nobody counts installing Excel as part of building the model.
+`react`, `react-dom`, `vite`, `echarts`, `tailwindcss`. Nothing else without asking.
+Fonts vendored — **no external request may appear in the Network panel.**
 
-The live window authors **the consolidation logic itself**, and then answers questions from
-the room: one `.sql` pack per question, `make dev` regenerates the cube on save, HMR updates
-the page. No command typed, no page refresh. If a question fails, move to the next one —
-packs are independent by construction.
+Vite **MUST NOT** pin a port. `strictPort` turns "port busy" into a crash, which is the one
+failure that must never happen live.
 
-## 7. Build order
+## 8. What is left to build
 
-Each step ends with something on screen and **a commit**. Do not proceed past a step you
-have not looked at in a browser.
+See STATUS.md §6 for the current list and estimates. In short: the statement table and the
+bridge chart, whose queries are already written and sitting unrendered in the cube.
 
-1. `packs/consolidation/shipped.sql` + the runner + `Workings` dialog. One number on screen
-   with its SQL behind it. **This is a demo-able slice on its own.**
-2. `corrected.sql` and the shipped-vs-corrected comparison. The 609m appears.
-3. The bridge chart, with FX and eliminations as their own bars.
-4. The statements from `stmt_line`.
-5. The seven control packs. Thresholds are in FINDINGS F3 — **do not re-derive them.**
-6. Act 2, the ranked findings list.
-7. Act 3, verification and limits.
-8. `make dashboard`, opened from `file://` with wifi off.
+## 9. Definition of done
 
-## 8. Definition of done
-
-- [ ] `make lint`, `make test`, `make verify` all clean.
-- [ ] No `duckdb.connect(` outside `fincon/db.py`. No threshold literal outside `thresholds.yml`.
+- [ ] `make lint`, `make test`, `make verify` clean.
+- [ ] No `duckdb.connect(` outside `fincon/db.py`. No threshold outside `config.py`.
 - [ ] No arithmetic on a displayed figure in TypeScript.
 - [ ] Every cube figure resolves via `cli logs by-trace <id>`. Cube under 2 MB.
-- [ ] No statement figure derived from `je_raw` (F1).
-- [ ] Every consolidated figure states the rate basis; every view states its fiscal scope.
+- [ ] No statement figure derived from `je_raw`.
+- [ ] Every consolidated figure states the rate basis; every query states its fiscal scope.
 - [ ] Screenshots at 1440x900 and 1280x800. Top of page reads in 30 seconds.
 - [ ] Green appears at most twice. Every RAG dot has a text label.
-- [ ] `grep -rn "shadow-\|gradient" app/src/` returns nothing. Network panel shows zero
-      external requests.
-- [ ] A deliberately broken check renders red — break one, screenshot, revert. **A check
-      that has only ever been seen green has not been tested.**
+- [ ] `grep -rn "shadow-\|gradient" app/src/` returns nothing. Zero external requests.
+- [ ] A deliberately broken check renders red — break one, screenshot, revert.

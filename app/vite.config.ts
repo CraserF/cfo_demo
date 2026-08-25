@@ -56,5 +56,8 @@ export default defineConfig({
   // able to stop the demo starting — Vite picks the next free port and prints the URL.
   server: { host: "127.0.0.1", open: false },
   preview: { host: "127.0.0.1" },
+  // Relative asset paths so the built bundle opens straight from file:// with wifi off.
+  // This is the break-glass path if the dev server will not start on the day.
+  base: "./",
   build: { outDir: "../out/static/app", emptyOutDir: true },
 });

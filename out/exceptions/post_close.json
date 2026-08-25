@@ -13,7 +13,7 @@
   "lines",
   "amount_group"
  ],
- "trace_id": "4a60183d329f479b840d32c5829131c9",
+ "trace_id": "c0155c2b719640798b8f541008472225",
  "insufficient_data": false,
  "sample": [
   {
@@ -126,14 +126,14 @@
    "document_type": "HR",
    "documents": 28,
    "lines": 81,
-   "amount_group": 4242576.147799999
+   "amount_group": 4242576.1478
   },
   {
    "entity_code": "3000",
    "document_type": "HR",
    "documents": 26,
    "lines": 75,
-   "amount_group": 2991054.4200000004
+   "amount_group": 2991054.42
   },
   {
    "entity_code": "3000",

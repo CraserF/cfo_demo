@@ -3,7 +3,7 @@ PY := .venv/bin/python
 NPM := npm --prefix app
 
 .DEFAULT_GOAL := help
-.PHONY: cube help setup ingest profile verify lint hooks test controls dev build preview catalogue logs sync-docs sync-instructions export-static freeze clean-out
+.PHONY: dashboard cube help setup ingest profile verify lint hooks test controls dev build preview catalogue logs sync-docs sync-instructions export-static freeze clean-out
 
 help:  ## List the targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-20s\033[0m %s\n", $$1, $$2}'
@@ -59,6 +59,11 @@ sync-instructions:  ## Copy AGENTS.md -> CLAUDE.md and .github/copilot-instructi
 	cp AGENTS.md CLAUDE.md
 	mkdir -p .github && cp AGENTS.md .github/copilot-instructions.md
 	@echo "Instruction files synced from AGENTS.md"
+
+dashboard:  ## Build the offline bundle — open out/static/app/index.html with wifi off
+	$(PY) -m fincon.cli export-cube
+	$(NPM) run build
+	@echo "Open: $(PWD)/out/static/app/index.html"
 
 cube:  ## Export app/src/data/cube.json from the warehouse
 	$(PY) -m fincon.cli export-cube

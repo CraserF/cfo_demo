@@ -15,7 +15,7 @@
   "unit_amount",
   "amount_group"
  ],
- "trace_id": "2449247655c4435eb921a21fffee6ec7",
+ "trace_id": "4aa5f424a76645df91f9f6e40671afb6",
  "insufficient_data": false,
  "sample": [
   {
@@ -68,7 +68,7 @@
    "gl_account": 100550,
    "posting_date": "2024-02-06",
    "documents": 2,
-   "document_ids": "888d85af-12b4-85a7-3096-a7e662e0ac11, 299d4fdf-b3a4-4fd7-9186-6d96c3f06661",
+   "document_ids": "299d4fdf-b3a4-4fd7-9186-6d96c3f06661, 888d85af-12b4-85a7-3096-a7e662e0ac11",
    "unit_amount": 6692047.9951,
    "amount_group": 6692047.9951
   },
@@ -113,7 +113,7 @@
    "gl_account": 1569,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+   "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
    "unit_amount": 4626398.775,
    "amount_group": 4626398.775
   },
@@ -131,7 +131,7 @@
    "gl_account": 200460,
    "posting_date": "2024-09-26",
    "documents": 2,
-   "document_ids": "ec742d94-06b2-4085-82fb-712755b85d21, 4d64e7e4-a7a2-8af5-23eb-bb57f4a89751",
+   "document_ids": "4d64e7e4-a7a2-8af5-23eb-bb57f4a89751, ec742d94-06b2-4085-82fb-712755b85d21",
    "unit_amount": 4226072.69,
    "amount_group": 4226072.69
   },
@@ -194,7 +194,7 @@
    "gl_account": 300360,
    "posting_date": "2024-12-23",
    "documents": 2,
-   "document_ids": "71af26d2-104c-4544-bf1a-a61b39baa569, d0bfeca2-b15c-8f34-1e0a-6c6b98aa6f19",
+   "document_ids": "d0bfeca2-b15c-8f34-1e0a-6c6b98aa6f19, 71af26d2-104c-4544-bf1a-a61b39baa569",
    "unit_amount": 3681384.1275,
    "amount_group": 3681384.1275
   },
@@ -221,7 +221,7 @@
    "gl_account": 3800,
    "posting_date": "2024-06-03",
    "documents": 2,
-   "document_ids": "b42cb62a-6fb0-4c97-acf6-5434ea2fb851, 153c7c5a-cea0-86e7-0de6-9e444b3f7221",
+   "document_ids": "153c7c5a-cea0-86e7-0de6-9e444b3f7221, b42cb62a-6fb0-4c97-acf6-5434ea2fb851",
    "unit_amount": 3560424.81,
    "amount_group": 3560424.81
   },
@@ -230,7 +230,7 @@
    "gl_account": 1569,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+   "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
    "unit_amount": 3555946.8449999997,
    "amount_group": 3555946.8449999997
   },
@@ -248,7 +248,7 @@
    "gl_account": 200550,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+   "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
    "unit_amount": 3437171.2575,
    "amount_group": 3437171.2575
   },
@@ -275,7 +275,7 @@
    "gl_account": 500760,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
+   "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
    "unit_amount": 3160478.7750000004,
    "amount_group": 3160478.7750000004
   },
@@ -311,7 +311,7 @@
    "gl_account": 500300,
    "posting_date": "2024-05-01",
    "documents": 2,
-   "document_ids": "abbd0a0c-e859-83e8-3c1b-7905719169f2, 0aadc07c-4949-4998-9d0b-b375d081a382",
+   "document_ids": "0aadc07c-4949-4998-9d0b-b375d081a382, abbd0a0c-e859-83e8-3c1b-7905719169f2",
    "unit_amount": 2897624.785,
    "amount_group": 2897624.785
   },
@@ -320,7 +320,7 @@
    "gl_account": 200290,
    "posting_date": "2024-12-27",
    "documents": 2,
-   "document_ids": "5817df64-fa38-0a30-cc9e-558548a6c1dd, 0a528921-a86b-4b7c-9edb-03c01af58091",
+   "document_ids": "0a528921-a86b-4b7c-9edb-03c01af58091, 5817df64-fa38-0a30-cc9e-558548a6c1dd",
    "unit_amount": 2763151.9413,
    "amount_group": 2763151.9413
   },
@@ -401,7 +401,7 @@
    "gl_account": 500400,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+   "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
    "unit_amount": 2217821.1525,
    "amount_group": 2217821.1525
   },
@@ -419,22 +419,22 @@
    "gl_account": 4500,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "3966e1fe-98e6-43ad-821f-e133017479e5, 6b23b7bb-cab5-02e1-d05a-b776532738a9",
+   "document_ids": "6b23b7bb-cab5-02e1-d05a-b776532738a9, 3966e1fe-98e6-43ad-821f-e133017479e5",
    "unit_amount": 2185912.61,
    "amount_group": 2185912.61
   },
   {
    "entity_code": "3000",
-   "gl_account": 500750,
+   "gl_account": 400140,
    "posting_date": "2024-12-30",
    "documents": 2,
-   "document_ids": "25ecd42a-b386-48c6-94cf-f4574fb984d1, 77a9826f-e1d5-098a-c68a-a2121deac59d",
+   "document_ids": "77a9826f-e1d5-098a-c68a-a2121deac59d, 25ecd42a-b386-48c6-94cf-f4574fb984d1",
    "unit_amount": 2180572.6350000002,
    "amount_group": 2180572.6350000002
   },
   {
    "entity_code": "3000",
-   "gl_account": 400140,
+   "gl_account": 500750,
    "posting_date": "2024-12-30",
    "documents": 2,
    "document_ids": "77a9826f-e1d5-098a-c68a-a2121deac59d, 25ecd42a-b386-48c6-94cf-f4574fb984d1",
@@ -455,7 +455,7 @@
    "gl_account": 1570,
    "posting_date": "2024-04-30",
    "documents": 2,
-   "document_ids": "8d1eaac3-bc0e-8924-2d59-81733a890113, 2c0e60b3-1d1e-4354-8c49-4b039b99cb63",
+   "document_ids": "2c0e60b3-1d1e-4354-8c49-4b039b99cb63, 8d1eaac3-bc0e-8924-2d59-81733a890113",
    "unit_amount": 2003374.44,
    "amount_group": 2003374.44
   },
