@@ -55,7 +55,16 @@ export function VerificationBlock() {
   let index = 0;
 
   return (
-    <div className="card">
+    <section id="proof" className="scroll-mt-20">
+      <p className="label">How we know</p>
+      <h2
+        className="font-[family-name:var(--font-serif)] mt-3 max-w-[48ch]"
+        style={{ fontSize: "var(--text-figure)", lineHeight: 1.25 }}
+      >
+        Twelve checks. Three of them prove nothing here has seen an answer key.
+      </h2>
+
+      <div className="card mt-8">
       {groups.map(({ group, rows: groupRows }) => {
         const isSeal = group === "The seal";
         return (
@@ -156,6 +165,7 @@ export function VerificationBlock() {
         </span>
         <span className="tabular">{rows.length} checks</span>
       </div>
-    </div>
+      </div>
+    </section>
   );
 }

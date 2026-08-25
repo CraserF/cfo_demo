@@ -46,6 +46,10 @@ SUMMARIES: dict[str, tuple[str, str]] = {
         "When a SAP or accounting term appears and you are not certain",
         "GR/IR, ACDOCA, company code, CTA, lettrage, functional vs presentation currency, in plain English.",
     ),
+    "DESIGN_REVIEW.md": (
+        "After changing the UI, or before showing the page to anyone",
+        "Audit of the rendered page against DESIGN.md: eleven defects found and fixed, eight improvements ranked by value.",
+    ),
     "DESIGN.md": (
         "Before writing any UI",
         "Visual rules: tokens, typography scale, RAG usage, what is banned.",

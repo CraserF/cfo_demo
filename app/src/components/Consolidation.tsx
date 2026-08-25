@@ -74,7 +74,7 @@ export function Consolidation() {
           </tbody>
         </table>
         <div className="px-5 py-4 flex items-start justify-between gap-6">
-          <ul className="label" style={{ textTransform: "none", letterSpacing: 0, maxWidth: "70ch" }}>
+          <ul className="note">
             {(block.caveats ?? []).map((c) => (
               <li key={c} className="mb-1">{c}</li>
             ))}
@@ -101,7 +101,7 @@ function VarianceChart() {
       data: rows.map((r) => spaced(r.account_category)),
       axisTick: { show: false },
       axisLine: { show: false },
-      axisLabel: { fontSize: 12, color: cssVar("--color-ink", "#16161A") },
+      axisLabel: { fontSize: 13, color: cssVar("--color-ink", "#16161A") },  // --text-body
     },
     series: [
       {
@@ -121,7 +121,7 @@ function VarianceChart() {
   return (
     <figure className="mt-10">
       <div ref={ref} style={{ height: `${rows.length * 34 + 24}px` }} />
-      <figcaption className="label mt-2" style={{ textTransform: "none", letterSpacing: 0 }}>
+      <figcaption className="note mt-2">
         The ten categories where translating the four currencies moves the number most.
         Bars right of the axis were understated as filed; bars left were overstated.
       </figcaption>
@@ -149,7 +149,7 @@ function Figure({
       >
         {value}
       </p>
-      <p className="label mt-1" style={{ textTransform: "none", letterSpacing: 0 }}>
+      <p className="note mt-1">
         <Dot rag={rag} /> {note}
       </p>
     </div>

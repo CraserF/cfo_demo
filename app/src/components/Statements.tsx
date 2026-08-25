@@ -72,7 +72,7 @@ export function Statements() {
           <tbody>{rowsWithSections(block.rows)}</tbody>
         </table>
         <div className="px-5 py-4 flex items-start justify-between gap-6">
-          <ul className="label" style={{ textTransform: "none", letterSpacing: 0, maxWidth: "70ch" }}>
+          <ul className="note">
             {(block.caveats ?? []).map((c) => (
               <li key={c} className="mb-1">{c}</li>
             ))}

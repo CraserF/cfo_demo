@@ -109,3 +109,25 @@ details > summary::-webkit-details-marker { display: none; }
 details > summary .caret { transition: transform 150ms ease; display: inline-block; }
 details[open] > summary .caret { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { details > summary .caret { transition: none; } }
+
+/* Notes and captions: the label size and colour, but set as prose rather than as an
+   uppercase eyebrow. Was repeated as an inline override on every caption; three uses is
+   where a pattern becomes a class. */
+.note {
+  font-size: var(--text-micro);
+  color: var(--color-ink-muted);
+  max-width: 74ch;
+}
+
+/* Keyboard focus. There was none, so anyone not using a mouse got whatever the browser
+   chose against a warm canvas. Accent ring, offset so it reads on both surface and
+   sunken, and only for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+summary:focus-visible { outline-offset: -2px; }
+
+/* Rows are the click target for a disclosure; make that legible on hover. */
+details > summary:hover { background: var(--color-sunken); }

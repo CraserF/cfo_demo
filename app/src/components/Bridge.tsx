@@ -62,7 +62,7 @@ export function Bridge() {
       <Waterfall rows={rows} currency={block.currency ?? "USD"} />
 
       <div className="mt-4 flex items-start justify-between gap-6">
-        <ul className="label" style={{ textTransform: "none", letterSpacing: 0, maxWidth: "68ch" }}>
+        <ul className="note">
           {(block.caveats ?? []).map((c) => (
             <li key={c} className="mb-1">{c}</li>
           ))}
@@ -78,6 +78,14 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
 
   const filed = rows.reduce((a, r) => a + r.as_filed, 0);
   const translated = rows.reduce((a, r) => a + r.translated, 0);
+
+  // Four of these categories are credit balances, so their figures are negative and the
+  // bars would hang below the axis — a waterfall reading downwards is a waterfall nobody
+  // reads. Everything is normalised to magnitude so every category rises from the same
+  // base. The arithmetic is linear, so the bridge still reconciles exactly; the caption
+  // says which way round it is.
+  const sign = filed < 0 ? -1 : 1;
+  const isCredit = sign === -1;
 
   const ink = cssVar("--color-ink", "#16161A");
   const muted = cssVar("--color-ink-subtle", "#9C9CA4");
@@ -107,15 +115,21 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
 
   useChart(ref, {
     ...baseOption(),
-    grid: { left: 8, right: 8, top: 34, bottom: 30, containLabel: true },
+    grid: { left: 8, right: 8, top: 36, bottom: 34, containLabel: true },
     xAxis: {
       type: "category",
       data: labels,
       axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: { color: cssVar("--color-ink-muted", "#6B6B73") },
+      // The base line. Every bar starts here, which is the whole point of the chart.
+      axisLine: { show: true, lineStyle: { color: cssVar("--color-ink", "#16161A"), width: 1 } },
+      axisLabel: { color: cssVar("--color-ink-muted", "#6B6B73"), fontSize: 11 },  // --text-micro
     },
-    yAxis: { type: "value", axisLabel: { show: false }, splitLine: { show: false } },
+    yAxis: {
+      type: "value",
+      min: 0,
+      axisLabel: { show: false },
+      splitLine: { lineStyle: { color: cssVar("--color-rule", "#E6E3DE") } },
+    },
     series: [
       { type: "bar", stack: "w", itemStyle: { color: "transparent" }, data: base, silent: true },
       {
@@ -135,10 +149,15 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
   return (
     <figure className="mt-8">
       <div ref={ref} style={{ height: "300px" }} />
-      <figcaption className="label mt-1" style={{ textTransform: "none", letterSpacing: 0 }}>
+      <figcaption
+        className="note mt-2"
+      >
         As filed {formatMoney(filed)} {currency}, plus each entity's translation effect,
         gives {formatMoney(translated)} {currency}. The parent reports in USD, so its effect
         is nil — every bar in between is an entity whose currency was never converted.
+        {isCredit
+          ? " This is a credit balance: bar heights show magnitude, and the figures beneath them keep their real sign."
+          : ""}
       </figcaption>
     </figure>
   );

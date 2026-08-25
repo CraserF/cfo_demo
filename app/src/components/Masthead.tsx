@@ -1,9 +1,13 @@
 import { useRef } from "react";
 import { getMeta, cube } from "../lib/cube";
 
+// These must match the ids the section components actually render. Two of them pointed at
+// sections that had been renamed, so the links did nothing.
 const SECTIONS = [
-  { id: "attention", label: "Attention" },
-  { id: "position", label: "Position" },
+  { id: "consolidation", label: "The error" },
+  { id: "bridge", label: "Where from" },
+  { id: "statements", label: "Statements" },
+  { id: "findings", label: "Findings" },
   { id: "proof", label: "Proof" },
 ];
 

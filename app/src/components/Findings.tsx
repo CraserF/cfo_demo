@@ -23,7 +23,7 @@ export function Findings() {
           <Row key={f.id} finding={f} first={i === 0} />
         ))}
       </div>
-      <p className="label mt-3" style={{ textTransform: "none", letterSpacing: 0 }}>
+      <p className="note mt-3">
         Value at risk is the total value the flagged entries touch. It is not an estimate of
         loss.
       </p>
@@ -50,7 +50,7 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
               {f.insufficient_data ? "Insufficient data" : f.severity}
             </span>
           </div>
-          <p className="label mt-1" style={{ textTransform: "none", letterSpacing: 0, maxWidth: "72ch" }}>
+          <p className="note mt-1">
             {f.explanation}
           </p>
         </div>
@@ -66,7 +66,7 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
 
       <div className="px-5 pb-5">
         {f.sample.length === 0 ? (
-          <p className="label" style={{ textTransform: "none", letterSpacing: 0 }}>
+          <p className="note">
             Nothing above the threshold. This control ran and found nothing — it is not a zero.
           </p>
         ) : (
@@ -86,7 +86,7 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
                   {f.sample.map((row, i) => (
                     <tr key={i} className="border-b rule">
                       {f.columns.map((c) => (
-                        <Cell key={c} value={row[c]} />
+                        <Cell key={c} column={c} value={row[c]} />
                       ))}
                     </tr>
                   ))}
@@ -94,7 +94,7 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
               </table>
             </div>
             <div className="mt-3 flex items-center justify-between gap-6">
-              <span className="label" style={{ textTransform: "none", letterSpacing: 0 }}>
+              <span className="note">
                 Showing {formatCount(f.sample.length)} of {formatCount(f.exception_count)}.
               </span>
               <ShowWorkings traceId={f.trace_id} trigger="Show workings" />
@@ -106,12 +106,28 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
   );
 }
 
-function Cell({ value }: { value: unknown }) {
+/** Columns whose numbers are identifiers or counts, not money. A GL account rendered as
+ *  "400,490" is wrong, and a line number formatted as currency is worse. */
+const IDENTIFIER = /(_id|_account|line_number|_code|^documents$|^lines$|^distinct_names$)/;
+
+function Cell({ column, value }: { column: string; value: unknown }) {
   if (value === null || value === undefined) {
     return <td className="px-3 py-2" style={{ color: "var(--color-ink-subtle)" }}>—</td>;
   }
   if (typeof value === "number") {
+    if (IDENTIFIER.test(column)) {
+      const plain = /^(documents|lines|distinct_names)$/.test(column)
+        ? value.toLocaleString("en-US")
+        : String(value);
+      return <td className="tabular px-3 py-2 text-right">{plain}</td>;
+    }
+    if (column === "tail_share") {
+      return <td className="tabular px-3 py-2 text-right">{(value * 100).toFixed(1)}%</td>;
+    }
     return <td className="tabular px-3 py-2 text-right">{formatMoney(value)}</td>;
+  }
+  if (typeof value === "boolean") {
+    return <td className="px-3 py-2">{value ? "Yes" : "No"}</td>;
   }
   return <td className="px-3 py-2">{String(value)}</td>;
 }
