@@ -1,5 +1,3 @@
-import { Collapsible } from "@base-ui-components/react/collapsible";
-import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
 import { getMeta, getVerification, type VerificationRow, type VerificationStatus } from "../lib/cube";
 
@@ -25,7 +23,6 @@ const STATUS_COLOR: Record<VerificationStatus, { fg: string; bg: string }> = {
 export function VerificationBlock() {
   const rows = getVerification();
   const stagger = getMeta().verify_stagger_ms;
-  const reduceMotion = useReducedMotion();
 
   const groups = useMemo(() => {
     const order: string[] = [];
@@ -79,20 +76,21 @@ export function VerificationBlock() {
             </div>
             <div className="px-2 pb-3">
               {groupRows.map((row) => {
-                const delay = reduceMotion ? 0 : (index++ * stagger) / 1000;
+                // Staggered entry, in CSS. theme.css disables it under
+                // prefers-reduced-motion, so there is nothing to branch on here.
+                const delay = (index++ * stagger) / 1000;
                 const { fg, bg } = STATUS_COLOR[row.status];
                 return (
-                  <motion.div
+                  <div
                     key={row.id}
-                    initial={reduceMotion ? false : { opacity: 0, y: 2 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.22, ease: "easeOut", delay }}
+                    className="row-in"
+                    style={{ animationDelay: `${delay}s` }}
                   >
-                    <Collapsible.Root
+                    <details
                       className="border-b last:border-b-0"
                       style={{ borderColor: "var(--color-rule)" }}
                     >
-                      <Collapsible.Trigger
+                      <summary
                         className="w-full text-left px-4 py-3 flex gap-4 items-baseline"
                         style={{ cursor: "pointer" }}
                       >
@@ -123,8 +121,8 @@ export function VerificationBlock() {
                         <span className="mono tabular" style={{ color: "var(--color-ink-subtle)", flexShrink: 0 }}>
                           {row.ms.toFixed(0)} ms
                         </span>
-                      </Collapsible.Trigger>
-                      <Collapsible.Panel>
+                      </summary>
+                      
                         <pre
                           className="mono mx-4 mb-3 p-3 overflow-x-auto"
                           style={{
@@ -136,9 +134,9 @@ export function VerificationBlock() {
                         >
                           {row.evidence || "No evidence recorded."}
                         </pre>
-                      </Collapsible.Panel>
-                    </Collapsible.Root>
-                  </motion.div>
+                      
+                    </details>
+                  </div>
                 );
               })}
             </div>

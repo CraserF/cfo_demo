@@ -2,31 +2,20 @@
  * The one ECharts theme. BUILD_SPEC §10.1 — every chart in the app composes from
  * baseOption(); a chart that sets its own colours, fonts or grid is a defect.
  *
- * Imported tree-shaken (echarts/core + only the renderers/components the five charts in
- * §10 need), never the full bundle, never a CDN.
+ * Imported tree-shaken: echarts/core plus only the chart types actually on the page.
+ * Never the full bundle, never a CDN.
  */
 import * as echarts from "echarts/core";
-import { LineChart, BarChart, CustomChart } from "echarts/charts";
-import {
-  GridComponent,
-  TooltipComponent,
-  MarkPointComponent,
-  MarkLineComponent,
-} from "echarts/components";
+import { BarChart } from "echarts/charts";
+import { GridComponent, TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { useEffect, useRef, type RefObject } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 
-echarts.use([
-  LineChart,
-  BarChart,
-  CustomChart,
-  GridComponent,
-  TooltipComponent,
-  MarkPointComponent,
-  MarkLineComponent,
-  CanvasRenderer,
-]);
+// Only what the charts on the page actually use. Line, custom-series, markPoint and
+// markLine were registered for charts that were never built; registering a chart type
+// pulls its whole implementation into the bundle.
+echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
 export function cssVar(name: string, fallback: string): string {
   if (typeof window === "undefined") return fallback;

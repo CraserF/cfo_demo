@@ -61,7 +61,9 @@ Every finding came from accounting logic alone — which is what makes it meanin
 the envelope afterwards and score it.
 
 **Do not read anything under `data/sealed/`.** The only permitted access is
-`cli validate --attach-labels`, run deliberately.
+`cli validate --attach-labels`, run deliberately, and only after `cli freeze` has committed
+the exception set. It has never been run against the real labels — the scorer is tested
+against a synthetic fixture instead.
 
 ## Restore points
 

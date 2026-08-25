@@ -20,10 +20,8 @@ from fincon.logging import read_ndjson
 
 app = typer.Typer(add_completion=False, help="fincon — financial consolidation tooling")
 logs_app = typer.Typer(help="Read the query and run logs")
-metrics_app = typer.Typer(help="Run a metric and show the SQL behind it")
 controls_app = typer.Typer(help="Run the control and exception engine")
 app.add_typer(logs_app, name="logs")
-app.add_typer(metrics_app, name="metrics")
 app.add_typer(controls_app, name="controls")
 
 console = Console()
@@ -108,27 +106,25 @@ def verify(
 
 @app.command()
 def catalogue(format: str = typer.Option("table", help="table|json")) -> None:
-    """List every registered metric and control. Empty is a valid answer."""
-    from fincon.registry import load_all
+    """Everything this tool can show: the figures on the page and the controls behind them."""
+    from fincon.findings import CONTROLS
 
-    cat = load_all().as_dict()
+    cube_path = config.ROOT / "app" / "src" / "data" / "cube.json"
+    blocks = []
+    if cube_path.exists():
+        cube = json.loads(cube_path.read_text())
+        blocks = sorted(k for k, v in cube.items() if isinstance(v, dict) and "rows" in v)
+
     if format == "json":
-        console.print_json(json.dumps(cat))
+        console.print_json(json.dumps({"figures": blocks, "controls": CONTROLS}, default=str))
         return
-    if not cat["metrics"] and not cat["controls"]:
-        console.print("[yellow]Catalogue is empty.[/yellow] Nothing has been registered yet.")
-        return
+
     t = Table("Kind", "ID", "Title", "Detail")
-    for m in cat["metrics"]:
-        t.add_row("metric", m["id"], m["title"], m["description"])
-    for c in cat["controls"]:
-        t.add_row("control", c["id"], c["title"], f"{c['severity']} — {c['cfo_explanation']}")
+    for b in blocks:
+        t.add_row("figure", b, b.replace("_", " ").title(), "in cube.json")
+    for c in CONTROLS:
+        t.add_row("control", c["id"], c["title"], f"{c['severity']} — {c['explanation']}")
     console.print(t)
-
-
-# ---------------------------------------------------------------------------
-# Part D — metrics and controls on the command line
-# ---------------------------------------------------------------------------
 
 
 def _render_frame(df, fmt: str, title: str | None = None) -> None:
@@ -174,155 +170,46 @@ def _show_receipt(obj, show_sql: bool, explain: bool) -> None:
     console.print(f"[dim]trace_id {getattr(obj, 'trace_id', '')}[/dim]")
 
 
-@metrics_app.command("list")
-def metrics_list() -> None:
-    """Every registered metric and what it answers. Empty is a valid answer."""
-    from fincon.registry import load_all
-
-    cat = load_all()
-    if not cat.metrics:
-        console.print("[yellow]No metrics registered yet.[/yellow]")
-        return
-    t = Table("ID", "Title", "Answers")
-    for m in cat.metrics.values():
-        t.add_row(m.id, m.title, m.description)
-    console.print(t)
-
-
-@metrics_app.command("run")
-def metrics_run(
-    id: str = typer.Argument(..., help="Metric id, e.g. consolidated_balance_sheet"),
-    period: str = typer.Option(None, help="Period key, e.g. 2024-12"),
-    period_from: str = typer.Option(None, help="Range start"),
-    period_to: str = typer.Option(None, help="Range end"),
-    entity: str = typer.Option(None, help="Entity code, e.g. 2100"),
-    measure: str = typer.Option(None, help="revenue|cogs|net_income|manual_value|lines"),
-    gl_account: str = typer.Option(None, help="GL account for account_drilldown"),
-    document_id: str = typer.Option(None, help="Document id for document_detail"),
-    format: str = typer.Option("table", help="table|json|markdown"),
-    show_sql: bool = typer.Option(False, "--show-sql", help="Print the SQL alongside"),
-    explain: bool = typer.Option(False, "--explain", help="Print what was computed, in English"),
-) -> None:
-    """Run one metric. Every result carries its SQL and its trace_id."""
-    from fincon.db import connect
-    from fincon.registry import load_all
-
-    cat = load_all()
-    spec = cat.metrics.get(id)
-    if spec is None:
-        known = ", ".join(sorted(cat.metrics)) or "none registered yet"
-        console.print(f"[red]No metric {id}.[/red] Known: {known}")
-        raise typer.Exit(code=1)
-
-    kwargs: dict[str, object] = {}
-    accepted = spec.fn.__code__.co_varnames[: spec.fn.__code__.co_argcount]
-    for name, value in [
-        ("period", period),
-        ("period_from", period_from),
-        ("period_to", period_to),
-        ("entity", entity),
-        ("measure", measure),
-        ("gl_account", gl_account),
-        ("document_id", document_id),
-    ]:
-        if value is not None and name in accepted:
-            kwargs[name] = value
-    if "entities" in accepted and entity:
-        kwargs["entities"] = [entity]
-
-    with connect() as con:
-        result = spec.fn(con, **kwargs)
-
-    _render_frame(result.value_or_frame, format, title=f"{spec.title} — {result.as_of or ''}")
-    if format == "table":
-        result.title = spec.title  # type: ignore[attr-defined]
-        _show_receipt(result, show_sql, explain)
-
-
 @controls_app.command("list")
 def controls_list() -> None:
-    """Every registered control, with the explanation a CFO hears."""
-    from fincon.registry import load_all
+    """Every control, with the plain-English sentence that gets read aloud."""
+    from fincon.findings import CONTROLS
 
-    cat = load_all()
-    if not cat.controls:
-        console.print("[yellow]No controls registered yet.[/yellow]")
-        return
     t = Table("ID", "Severity", "Title", "What it means")
-    for c in cat.controls.values():
-        t.add_row(c.id, c.severity, c.title, c.cfo_explanation)
+    for c in CONTROLS:
+        t.add_row(c["id"], c["severity"], c["title"], c["explanation"])
     console.print(t)
 
 
 @controls_app.command("run")
 def controls_run(
-    id: str = typer.Option(None, "--id", help="Run one control, e.g. C08"),
-    all: bool = typer.Option(False, "--all", help="Run every control and summarise"),
-    format: str = typer.Option("table", help="table|json|markdown"),
-    show_sql: bool = typer.Option(False, "--show-sql", help="Print the SQL alongside"),
-    explain: bool = typer.Option(False, "--explain", help="Print what was computed, in English"),
-    write: bool = typer.Option(False, "--write", help="Write results to out/exceptions/"),
+    control_id: str = typer.Argument(None, help="Control id, or omit for all"),
+    show_sql: bool = typer.Option(False, "--show-sql", help="Print the SQL and trace_id"),
 ) -> None:
-    """Run one control or all of them."""
-    import json as _json
-
+    """Run one control, or all of them, and summarise what came back."""
     from fincon.db import connect
-    from fincon.registry import load_all, run_all_controls, run_control
+    from fincon.findings import CONTROLS, run
 
-    cat = load_all()
-    if not id and not all:
-        console.print("[yellow]Choose --id <ID> or --all.[/yellow]")
-        raise typer.Exit(code=1)
-    if not cat.controls:
-        console.print(
-            "[yellow]No controls registered.[/yellow] The catalogue is empty — controls "
-            "arrive in Prompt 1 Part C. This is an empty state, not a clean run."
-        )
+    specs = [c for c in CONTROLS if control_id in (None, c["id"])]
+    if not specs:
+        ids = ", ".join(c["id"] for c in CONTROLS)
+        console.print(f"[red]No control {control_id!r}.[/red] Known: {ids}")
         raise typer.Exit(code=1)
 
-    with connect() as con:
-        results = run_all_controls(con) if all else [run_control(con, id)]
+    with connect(why="cli: controls run") as con:
+        results = [run(con, spec) for spec in specs]
 
-    if write:
-        config.EXCEPTIONS_DIR.mkdir(parents=True, exist_ok=True)
-        for r in results:
-            path = config.EXCEPTIONS_DIR / f"{r.id}.json"
-            path.write_text(_json.dumps(r.as_dict(), indent=2, default=str), encoding="utf-8")
-        console.print(f"[green]Wrote[/green] {len(results)} control results to out/exceptions/")
-
-    if all:
-        total_exceptions = sum(r.exception_count for r in results)
-        t = Table("ID", "Sev", "Control", "Exceptions", "Value at risk", "Population", title="Controls")
-        for r in results:
-            count = "insufficient data" if r.insufficient_data else f"{r.exception_count:,}"
-            value = "—" if r.value_at_risk == 0 else f"{r.value_at_risk:,.0f}"
-            t.add_row(
-                r.id,
-                r.severity,
-                r.title,
-                count,
-                value,
-                f"{r.population:,}" if r.population else "—",
-            )
-        console.print(t)
-        console.print(
-            f"[dim]{total_exceptions:,} exceptions across {len(results)} controls, "
-            f"value at risk in {config.GROUP_CURRENCY}. An exception is a population to "
-            f"judge, not a finding of fraud.[/dim]"
+    t = Table("ID", "Severity", "Title", "Rows", "Value at risk")
+    for r in results:
+        rows = "insufficient data" if r["insufficient_data"] else f"{r['exception_count']:,}"
+        t.add_row(
+            r["id"], r["severity"], r["title"], rows, f"{r['value_at_risk']:,.0f} {r['currency']}"
         )
-        return
-
-    r = results[0]
-    if r.insufficient_data:
-        console.print(f"[yellow]{r.id} — insufficient data.[/yellow] {r.title}")
-    else:
-        console.print(
-            f"[bold]{r.id}[/bold] {r.title} — {r.exception_count:,} exceptions, "
-            f"{r.value_at_risk:,.0f} {r.currency} at risk"
-        )
-    _render_frame(r.sample, format, title=f"{r.id} sample")
-    if format == "table":
-        _show_receipt(r, show_sql, explain)
+    console.print(t)
+    if show_sql:
+        for r in results:
+            console.print(f"\n[dim]{r['id']} — trace_id {r['trace_id']}[/dim]")
+            console.print(next(s["sql"] for s in specs if s["id"] == r["id"]))
 
 
 @app.command("validate")
@@ -334,38 +221,47 @@ def validate_cmd(
     """Score the controls against the sealed labels. Operator-run, never agent-run."""
     from fincon import validate as validate_mod
 
-    if not hasattr(validate_mod, "score"):
-        console.print(
-            "[yellow]Not built yet.[/yellow] fincon/validate.py is a stub until Prompt 1 Part F."
+    card = validate_mod.score(attach_labels)
+    console.print(
+        f"[dim]Population {card['population']:,} lines · base rate "
+        f"{card['base_rate_fraud']:.2%} fraud, {card['base_rate_anomaly']:.2%} anomaly · "
+        f"frozen {card['frozen_at']}[/dim]\n"
+    )
+    t = Table("Control", "Flagged", "Fraud hits", "Precision", "Lift vs chance")
+    for c in card["controls"]:
+        if not c["scoreable"]:
+            t.add_row(c["title"], f"{c['exception_count']:,}", "—", "—", "not scoreable")
+            continue
+        t.add_row(
+            c["title"],
+            f"{c['keys_joined']:,}",
+            f"{c['fraud_hits']:,}",
+            f"{c['precision_fraud']:.2%}",
+            f"{c['lift_vs_base_rate']}x" if c["lift_vs_base_rate"] else "—",
         )
-        raise typer.Exit(code=1)
-    validate_mod.score(attach_labels)  # type: ignore[attr-defined]
+    console.print(t)
+    console.print(
+        "\n[dim]Controls that aggregate to entity or account level have no line-level keys "
+        "to join. That is stated, not scored as zero.[/dim]"
+    )
 
 
 @app.command("freeze")
 def freeze() -> None:
-    """Part G — write the complete exception set and commit it, before any label is opened."""
-    import json as _json
+    """Write the complete exception set and commit it, before any label is opened."""
     import subprocess
     from datetime import datetime
 
     from fincon.db import connect
-    from fincon.registry import load_all, run_all_controls
+    from fincon.findings import CONTROLS, run
 
-    cat = load_all()
-    if not cat.controls:
-        console.print(
-            "[yellow]Nothing to freeze.[/yellow] No controls are registered, so there is no "
-            "exception set. Freezing an empty file would be worse than not freezing."
-        )
-        raise typer.Exit(code=1)
-    with connect() as con:
-        results = run_all_controls(con)
+    with connect(why="cli: freeze the exception set") as con:
+        results = [run(con, spec) for spec in CONTROLS]
 
     config.EXCEPTIONS_DIR.mkdir(parents=True, exist_ok=True)
     for r in results:
-        (config.EXCEPTIONS_DIR / f"{r.id}.json").write_text(
-            _json.dumps(r.as_dict(), indent=2, default=str), encoding="utf-8"
+        (config.EXCEPTIONS_DIR / f"{r['id']}.json").write_text(
+            json.dumps(r, indent=2, default=str), encoding="utf-8"
         )
 
     frozen = {
@@ -374,24 +270,23 @@ def freeze() -> None:
         "group_currency": config.GROUP_CURRENCY,
         "controls": [
             {
-                "id": r.id,
-                "title": r.title,
-                "severity": r.severity,
-                "exception_count": r.exception_count,
-                "value_at_risk": r.value_at_risk,
-                "insufficient_data": r.insufficient_data,
-                "trace_id": r.trace_id,
-                "sql": r.sql,
-                "exceptions": r.exception_keys(),
+                "id": r["id"],
+                "title": r["title"],
+                "severity": r["severity"],
+                "exception_count": r["exception_count"],
+                "value_at_risk": r["value_at_risk"],
+                "insufficient_data": r["insufficient_data"],
+                "trace_id": r["trace_id"],
+                "exceptions": r["keys"],
             }
             for r in results
         ],
     }
     path = config.OUT_DIR / "exceptions_frozen.json"
-    path.write_text(_json.dumps(frozen, indent=2, default=str), encoding="utf-8")
+    path.write_text(json.dumps(frozen, indent=2, default=str), encoding="utf-8")
 
-    total = sum(r.exception_count for r in results)
-    keyed = sum(len(r.exception_keys()) for r in results)
+    total = sum(r["exception_count"] for r in results)
+    keyed = sum(len(r["keys"]) for r in results)
     console.print(
         f"[green]Frozen[/green] {total:,} exceptions across {len(results)} controls "
         f"({keyed:,} with line-level keys) to {path.relative_to(config.ROOT)}"

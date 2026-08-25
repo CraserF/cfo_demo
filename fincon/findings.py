@@ -47,6 +47,10 @@ SEVERITY_HIGH, SEVERITY_MEDIUM = "high", "medium"
 CONTROLS: list[dict] = [
     {
         "id": "suspense",
+        "keys_sql": FJ + """
+            select document_id, line_number from fj
+            where category = 'suspense' order by document_id, line_number
+        """,
         "title": "Money parked in suspense at year end",
         "severity": SEVERITY_HIGH,
         "explanation": (
@@ -65,6 +69,17 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "duplicates",
+        "keys_sql": FJ + f"""
+            select document_id, line_number from fj
+            where abs(signed_amount_group) >= {config.CONTROL_DUPLICATE_FLOOR}
+              and (entity_code, gl_account, posting_date, abs(signed_amount_group)) in (
+                select entity_code, gl_account, posting_date, abs(signed_amount_group)
+                from fj
+                where abs(signed_amount_group) >= {config.CONTROL_DUPLICATE_FLOOR}
+                group by 1, 2, 3, 4
+                having count(distinct document_id) > 1)
+            order by document_id, line_number
+        """,
         "title": "The same amount posted twice",
         "severity": SEVERITY_HIGH,
         "explanation": (
@@ -130,6 +145,10 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "post_close",
+        "keys_sql": FJ + """
+            select document_id, line_number from fj
+            where is_post_close order by document_id, line_number
+        """,
         "title": "Entries booked after the period was closed",
         "severity": SEVERITY_MEDIUM,
         "explanation": (
@@ -147,6 +166,21 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "period_end",
+        "keys_sql": FJ + f"""
+            select document_id, line_number from fj
+            where is_manual
+              and day(posting_date) >= day(last_day(posting_date)) - {config.CONTROL_TAIL_DAYS - 1}
+              and entity_code in (
+                select entity_code from (
+                  select entity_code,
+                         sum(case when day(posting_date)
+                                    >= day(last_day(posting_date)) - {config.CONTROL_TAIL_DAYS - 1}
+                                  then abs(signed_amount_group) else 0 end)
+                           / nullif(sum(abs(signed_amount_group)), 0) as sh
+                  from fj where is_manual group by 1)
+                where sh >= {config.CONTROL_TAIL_SHARE})
+            order by document_id, line_number
+        """,
         "title": "Value concentrated in the last days of the period",
         "severity": SEVERITY_MEDIUM,
         "explanation": (
@@ -197,6 +231,10 @@ def run(con: LoggedConnection, spec: dict) -> dict:
     """Execute one control and return a renderable finding, with its receipt.
 
     A control that legitimately finds nothing still reports — it never renders as a zero.
+
+    `sample` is the 50 rows that travel to the browser. `keys` is EVERY line-level key, for
+    the freeze: scoring against a 50-row sample would measure the sample, not the control.
+    Controls that aggregate to entity or account level have no keys, and say so.
     """
     res = con.query(spec["sql"])
     df = res.df()
@@ -205,7 +243,18 @@ def run(con: LoggedConnection, spec: dict) -> dict:
         f"select round(sum(abs(amount_group)), 2) as v, count(*) as n from ({spec['sql']})"
     )
     value_at_risk, count = (total.rows[0][0] or 0.0), total.rows[0][1]
+    if spec.get("keys_sql"):
+        # The display grain is an aggregate, so the keys come from a second query naming
+        # the underlying lines. Without it this control could never be scored.
+        keyed = con.query(spec["keys_sql"]).df().to_dict(orient="records")
+    else:
+        keyed = [
+            {k: r[k] for k in ("document_id", "line_number") if k in r}
+            for r in rows
+            if "document_id" in r
+        ]
     return {
+        "keys": keyed,
         "id": spec["id"],
         "title": spec["title"],
         "severity": spec["severity"],

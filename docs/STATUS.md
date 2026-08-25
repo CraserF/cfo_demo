@@ -10,9 +10,9 @@ running it. Regenerate the evidence with the commands in section 5.
 | | |
 |---|---|
 | **Working** | The whole demo path. Warehouse, seal, verification, query logging, and both acts of the dashboard rendering real numbers. |
-| **Built, not on screen** | Three cube blocks: `bridge`, `balance_sheet`, `income_statement`. Correct data, no UI. |
+| **Built, not on screen** | Nothing. Every cube block renders. |
 | **Not built** | Nothing the demo needs. |
-| **Biggest risk** | **Nobody has looked at the rendered page.** It compiles, builds and serves; that is not the same thing. |
+| **Biggest risk** | `cli validate` has never been run against the real labels — by design. It is tested against a synthetic fixture, so the mechanism works, but the actual scores are unknown until the day. |
 
 ---
 
@@ -69,22 +69,24 @@ EMPTY B5           not frozen — correct, freezing happens on the day
 | `cube.py` | working | 9 blocks, 92 KB, receipts resolved from the query log |
 | `findings.py` | working | Seven controls, one SQL each |
 | `config.py` | working | Every threshold with the distribution that set it |
-| `metrics.py`, `controls.py` | **vestigial** | Empty stubs from the old registry design. Nothing imports them |
-| `registry.py` | **vestigial** | Nothing uses it since B1/B2 were rewired |
+| `findings.py` | working | Seven controls, one SQL each, plus a keys query so all seven can be scored |
+| `validate.py` | working | Scores the frozen set against the sealed labels. Tested on a synthetic fixture only |
 
 ### Cube — 9 blocks
 
 | Block | Rows | State |
 |---|---:|---|
 | `meta`, `headline`, `consolidation`, `findings`, `verification`, `receipts` | — | on screen |
-| `bridge` | 4 | **built, not rendered** — entity totals, local and group |
-| `balance_sheet` | 16 | **built, not rendered** — P12, entity columns, sections and subtotals |
-| `income_statement` | 13 | **built, not rendered** — same shape |
+| `bridge`, `balance_sheet`, `income_statement` | 4 / 16 / 13 | on screen |
 
 ### Frontend — 1,097 lines, 5 components
 
-All five render: `Masthead`, `Consolidation`, `Findings`, `VerificationBlock`,
-`ShowWorkings`. No dead files.
+All seven render: `Masthead`, `Consolidation`, `Bridge`, `Statements`, `Findings`,
+`VerificationBlock`, `ShowWorkings`. No dead files.
+
+Dependencies: **`react`, `react-dom`, `echarts`** (plus Tailwind and Vite at build time).
+Base UI, TanStack Table and `motion` are gone — a native `<dialog>`, `<details>` and one CSS
+keyframe replaced all three.
 
 ---
 
@@ -149,24 +151,21 @@ Act 1 and 2 are both built, so the room cannot watch them appear. Two options:
 
 ## 6. What is left
 
-Nothing the demo requires. In rough order of value:
+Nothing the demo requires.
 
 | Item | Est. | Why |
 |---|---|---|
-| Render the statement table | 20 min | Query already written and in the cube. Adds the annual-report look |
-| Render the bridge chart | 15 min | Same — data is sitting there |
-| Replace Base UI with `<dialog>` | 20 min | Removes an `rc.0` dependency from the demo path |
-| Delete `metrics.py`, `controls.py`, `registry.py` | 5 min | Vestigial, and confusing to a reader |
-| Trim the 954 KB bundle | 30 min | Only matters for the offline path |
+| An eighth control on inconsistent account descriptions | 15 min | Seven GL accounts carry more than one description; `199999` has at least six. A real finding, not built |
+| Run `cli freeze` on the day | 1 min | Populates B5 and timestamps the exception set before the labels open |
 
 ---
 
 ## 7. Known problems
 
-1. **Nobody has viewed the page.** The Chrome extension cannot reach the loopback dev server
-   in this environment. Compiles, builds, serves 200 — visually unverified.
-2. **Base UI is still a dependency**, at `1.0.0-rc.0`, for the dialog and collapsible.
-3. **Bundle is 954 KB**, almost entirely ECharts.
-4. **Three vestigial modules** — `metrics.py`, `controls.py`, `registry.py` — are unused but
-   still present.
-5. **`out/` may hold artefacts from abandoned runs.** `make clean-out` before rehearsing.
+1. **`cli validate` has never run against the real labels.** Deliberate — running it would
+   make the seal a story rather than a fact. `tests/test_validate.py` proves the scorer works
+   using a synthetic fixture. The real scores are unknown until someone opens the envelope.
+2. **Four of the seven controls aggregate**, so their line-level keys come from a second
+   query rather than the displayed rows. That is stated in the scorecard, not hidden.
+3. **Bundle is 736 KB**, essentially all ECharts core. Only matters for the emailed file,
+   which is 1.1 MB total.

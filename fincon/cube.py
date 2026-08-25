@@ -155,6 +155,11 @@ def verification() -> list[dict]:
     ]
 
 
+def _strip_keys(findings: list[dict]) -> list[dict]:
+    """Line-level keys are for the freeze, not the browser. They would blow the cube budget."""
+    return [{k: v for k, v in f.items() if k != "keys"} for f in findings]
+
+
 def _write_exception_sets(findings: list[dict]) -> list[dict]:
     """Full exception sets land on disk; only the sample travels in the cube.
 
@@ -246,10 +251,10 @@ def build() -> dict:
             "bridge": bridge(con),
             "balance_sheet": statement(con, "balance_sheet", 12),
             "income_statement": statement(con, "income_statement", 12),
-            "findings": _write_exception_sets(sorted(
+            "findings": _strip_keys(_write_exception_sets(sorted(
                 (findings_mod.run(con, spec) for spec in findings_mod.CONTROLS),
                 key=lambda f: (f["severity"] != "high", -abs(f["value_at_risk"])),
-            )),
+            ))),
             "verification": verification(),
         }
     cube["receipts"] = receipts(cube)

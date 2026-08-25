@@ -1,5 +1,7 @@
 import { Masthead } from "./components/Masthead";
 import { Consolidation } from "./components/Consolidation";
+import { Bridge } from "./components/Bridge";
+import { Statements } from "./components/Statements";
 import { Findings } from "./components/Findings";
 import { VerificationBlock } from "./components/VerificationBlock";
 
@@ -14,6 +16,13 @@ export function App() {
       <main className="mx-auto w-full max-w-[1180px] px-8 grow">
         <div className="py-14">
           <Consolidation />
+          <div className="mt-14">
+            <Bridge />
+          </div>
+        </div>
+        <hr className="rule" style={{ borderTopWidth: 1 }} />
+        <div className="py-14">
+          <Statements />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
         <div className="py-14">

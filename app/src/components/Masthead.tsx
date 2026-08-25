@@ -1,4 +1,4 @@
-import { Dialog } from "@base-ui-components/react/dialog";
+import { useRef } from "react";
 import { getMeta, cube } from "../lib/cube";
 
 const SECTIONS = [
@@ -47,75 +47,68 @@ export function Masthead() {
  * (§11.2); this is the whole-page index. */
 function TraceIndex() {
   const ids = Object.keys(cube.receipts);
+  const ref = useRef<HTMLDialogElement>(null);
   return (
-    <Dialog.Root>
-      <Dialog.Trigger
-        className="px-3 py-1.5 border label"
+    <>
+      <button
+        onClick={() => ref.current?.showModal()}
+        className="px-3 py-1.5 border rule label"
         style={{
           borderRadius: "var(--radius-card)",
-          borderColor: "var(--color-rule)",
           background: "var(--color-sunken)",
           cursor: "pointer",
         }}
       >
         Show workings
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop
-          style={{ position: "fixed", inset: 0, background: "rgba(22,22,26,0.35)" }}
-        />
-        <Dialog.Popup
+      </button>
+
+      <dialog
+        ref={ref}
+        className="workings"
+        onClick={(e) => {
+          if (e.target === ref.current) ref.current?.close();
+        }}
+      >
+        <h2
+          className="font-[family-name:var(--font-serif)]"
+          style={{ fontSize: "var(--text-title)" }}
+        >
+          Every trace_id on this page
+        </h2>
+        <p className="mt-1" style={{ color: "var(--color-ink-muted)" }}>
+          {ids.length} quer{ids.length === 1 ? "y" : "ies"} behind the figures on screen.
+          Each figure also carries its own Show workings link with the SQL — this is the index.
+        </p>
+        {ids.length === 0 ? (
+          <p className="mt-4" style={{ color: "var(--color-ink-subtle)" }}>
+            Nothing is wired into the cube yet, so there is nothing to index. This is the
+            honest state, not an error.
+          </p>
+        ) : (
+          <ul className="mt-4">
+            {ids.map((id) => (
+              <li
+                key={id}
+                className="py-2 mono border-b rule"
+                style={{ fontSize: "var(--text-micro)" }}
+              >
+                {id} — {cube.receipts[id].caller ?? "unknown caller"}
+              </li>
+            ))}
+          </ul>
+        )}
+        <button
+          onClick={() => ref.current?.close()}
+          className="mt-4 px-3 py-1.5 border rule"
           style={{
-            position: "fixed",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            width: "min(640px, 92vw)",
-            maxHeight: "80vh",
-            overflowY: "auto",
-            background: "var(--color-surface)",
-            border: "1px solid var(--color-rule)",
             borderRadius: "var(--radius-card)",
-            padding: "1.5rem",
+            background: "var(--color-surface)",
+            cursor: "pointer",
           }}
         >
-          <Dialog.Title
-            className="font-[family-name:var(--font-serif)]"
-            style={{ fontSize: "var(--text-title)" }}
-          >
-            Every trace_id on this page
-          </Dialog.Title>
-          <p className="mt-1" style={{ color: "var(--color-ink-muted)" }}>
-            {ids.length} quer{ids.length === 1 ? "y" : "ies"} behind the figures on screen.
-            Expand a figure's own "Show workings" link for its SQL — this is the index.
-          </p>
-          {ids.length === 0 ? (
-            <p className="mt-4" style={{ color: "var(--color-ink-subtle)" }}>
-              No metrics or controls are wired into the cube yet, so there is nothing to
-              index. This is the honest state, not an error.
-            </p>
-          ) : (
-            <ul className="mt-4 divide-y" style={{ borderColor: "var(--color-rule)" }}>
-              {ids.map((id) => (
-                <li key={id} className="py-2 mono" style={{ fontSize: "var(--text-micro)" }}>
-                  {id} — {cube.receipts[id].caller ?? "unknown caller"}
-                </li>
-              ))}
-            </ul>
-          )}
-          <Dialog.Close
-            className="mt-4 px-3 py-1.5 border"
-            style={{
-              borderRadius: "var(--radius-card)",
-              borderColor: "var(--color-rule)",
-              background: "var(--color-surface)",
-              cursor: "pointer",
-            }}
-          >
-            Close
-          </Dialog.Close>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+          Close
+        </button>
+      </dialog>
+    </>
   );
 }

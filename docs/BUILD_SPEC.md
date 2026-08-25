@@ -68,6 +68,7 @@ Directly in two modules. This is the whole architecture.
 | `fincon/cube.py` | The consolidation, bridge, statement and headline queries, plus the cube writer |
 | `fincon/findings.py` | `CONTROLS`, a list of seven dicts — id, title, severity, plain-English explanation, and one SQL statement each |
 | `fincon/config.py` | Every threshold, with the distribution that set it in a comment beside it |
+| `fincon/validate.py` | The only module allowed to read `data/sealed/`. Scores the frozen set. Nothing else may import it |
 
 Adding a finding is **one entry in `CONTROLS`**. Nothing registers, nothing is decorated,
 no dispatch layer. Adding a figure is one function in `cube.py` returning `_block(...)`.
@@ -107,15 +108,23 @@ to render red; no code path suppresses a failure.
 ## 7. Stack
 
 `react`, `react-dom`, `vite`, `echarts`, `tailwindcss`. Nothing else without asking.
+Base UI, TanStack Table and `motion` were removed: a native `<dialog>`, `<details>` and one
+CSS keyframe do the same work with no dependency.
 Fonts vendored — **no external request may appear in the Network panel.**
 
 Vite **MUST NOT** pin a port. `strictPort` turns "port busy" into a crash, which is the one
 failure that must never happen live.
 
-## 8. What is left to build
+## 8. The reveal
 
-See STATUS.md §6 for the current list and estimates. In short: the statement table and the
-bridge chart, whose queries are already written and sitting unrendered in the cube.
+`cli freeze` writes every exception with its line-level keys and commits them. Only then may
+`cli validate --attach-labels <path>` open the quarantine and score. Freezing first is what
+makes the score mean anything — a number computed against a set that could still change
+proves nothing. The scorer reads the keys back out of the committed file, so what gets scored
+is provably the frozen set and not something recomputed on the spot.
+
+Report lift, not precision alone: 1.94% of lines carry `is_fraud`, so a control flagging 5%
+of the ledger at random looks roughly 2% "precise".
 
 ## 9. Definition of done
 
