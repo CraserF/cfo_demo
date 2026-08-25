@@ -1,5 +1,11 @@
 # HANDOFF.md — read this first in a new session
 
+> **Superseded in part, 2026-08-25.** Section 4's recommendation (drop the SPA, render from
+> Jinja2) and the Act 1 scope it assumes are no longer the plan — see DECISIONS D011, D013,
+> D014. **Read `docs/FINDINGS.md` and `docs/BUILD_SPEC.md` first.** Section 5's data facts
+> remain true and are consolidated into FINDINGS.md F4. Everything in section 7 still holds,
+> and lessons 1 and 2 both recurred.
+
 Written 2026-08-25, after Phase 0 and a full Prompt 1 rehearsal. It says what exists, what is
 worth keeping, what is over-built, and what to do next. It is deliberately blunt: the point
 is that the next session does not repeat the last one.

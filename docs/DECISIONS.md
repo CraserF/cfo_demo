@@ -238,3 +238,66 @@ derives its own colour schemes, formatting and layout, which is settled territor
 `docs/DESIGN.md`. Taking its output as an input keeps the help and drops the risk.
 
 **What would make us revisit.** A 1.x release with a documented theming escape hatch.
+
+---
+
+## D013 | 2026-08-25 | Statements come from `stmt_line`, never from the journal
+
+**Decision.** Balance sheets and income statements are built from the shipped standalone
+statements, loaded at ingest as `stmt_line`. `je_raw` is the source for controls and
+drill-down receipts only.
+
+**Alternatives considered.** Deriving statements from `je_raw` by `financial_statement_category`
+(what the first two builds did); re-signing postings using `normal_debit_balance` from
+`chart_of_accounts.json`.
+
+**Rationale.** Aggregating the journal gives incoherent signs per entity — assets net
+negative for two of four entities, cogs is a debit in one and a credit in three. Debits equal
+credits within every entity, so nothing is inverted; posting direction is simply random in
+this synthetic set, and the `normal_debit_balance` join does not rescue it. A balance sheet
+showing negative assets is spotted by a CFO in three seconds and takes the credibility of the
+whole page with it. The shipped statements carry `section`, `sort_order`, `indent_level`,
+`is_total` and `amount_prior` — real presentation metadata, which is also where the visual
+quality comes from. Evidence in FINDINGS.md F1.
+
+**What would make us revisit.** A dataset whose journal honours normal balance sides.
+
+---
+
+## D014 | 2026-08-25 | The demo is the consolidation error, not the anomaly hunt
+
+**Decision.** Act 1 is the shipped consolidation versus the corrected one, and the bridge
+between them. Control findings move to Act 2 as the supporting act.
+
+**Alternatives considered.** Leading with exception detection, on the reasoning that a CFO
+has seen a thousand balance sheets.
+
+**Rationale.** That reasoning was wrong, and the operator corrected it. A CFO knows exactly
+what a group consolidation costs — weeks of a BI team, and a seven-figure programme. Seeing
+one done correctly and fast is the impressive thing; finding anomalies is comparatively
+cheap. It also turned out the shipped consolidation is demonstrably wrong twice over: it sums
+four currencies without translating (609,304,768 USD of error before eliminations) and its
+`elimination_adjustments` column is zero on all 216 line items while 158 intercompany pairs
+sit matched in the ledger. That gives the demo a villain, a number and a fix. Evidence in
+FINDINGS.md F2.
+
+**What would make us revisit.** Nothing in this dataset.
+
+---
+
+## D015 | 2026-08-25 | The simplicity budget is a rule, not an aspiration
+
+**Decision.** AGENTS.md now carries hard limits: four npm packages, no dependency without
+asking, no file over 250 lines, no abstraction before the third use, no stubs, commit after
+every step, and a control returning zero rows is a bug until proven otherwise.
+
+**Alternatives considered.** Continuing to describe the desired outcome in prose and hoping
+for restraint.
+
+**Rationale.** Two builds failed by writing too much. The first produced 2,324 lines of
+Python and 529 of frontend for one screen; the second wrote 2,500 lines in 35 minutes and
+never produced the section the demo was about. Both were following specs that described
+quality without bounding quantity. A budget is checkable; "keep it simple" is not.
+
+**What would make us revisit.** A limit that blocks something the demo genuinely needs — in
+which case raise it explicitly here rather than quietly exceeding it.

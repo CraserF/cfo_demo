@@ -42,7 +42,7 @@ def ingest() -> None:
     from fincon import ingest as ingest_mod
 
     summary = ingest_mod.run()
-    seal, wh = summary["seal"], summary["warehouse"]
+    seal, wh, rep = summary["seal"], summary["warehouse"], summary["reporting"]
 
     t = Table(title="Ingest", show_header=False, box=None, pad_edge=False)
     t.add_row("Sealed labels", f"{seal['rows']:,} rows -> {seal['sealed_parquet']}")
@@ -52,6 +52,8 @@ def ingest() -> None:
     t.add_row("Warehouse", f"{wh['rows']:,} lines / {wh['documents']:,} documents")
     t.add_row("Columns kept", str(wh["columns_kept"]))
     t.add_row("Columns dropped", ", ".join(wh["columns_dropped"]))
+    t.add_row("Statement lines", f"{rep['stmt_line']:,} (4 entities x 12 periods, local currency)")
+    t.add_row("Shipped consolidation", f"{rep['cons_shipped']:,} rows (216 line items x 4 entities)")
     console.print(t)
     console.print(
         Text("Seal in place: the warehouse has never contained a label column.", style="green")

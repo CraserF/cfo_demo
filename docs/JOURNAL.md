@@ -86,3 +86,28 @@ us, what is still unknown.
 - **Still owed, unchanged:** nobody has looked at the rendered page. §14 of the build spec
   now makes that a checkbox with a screenshot attached, including the deliberately-broken
   red-check proof.
+
+## 2026-08-25 — the pivot, and pre-configuring main
+
+- **The first build run failed.** Reached step 6 of 10 in ~35 minutes, wrote 2,500 lines, and
+  never wrote a single control — so Act 1, the section the spec called the most important,
+  did not exist. Preserved on `build-spec-1`, not merged. Root cause was mine: the build
+  order put the payload last, and the spec commissioned design work (authoring SQL, iterating
+  thresholds) while calling it assembly.
+- **Found the actual demo.** The shipped group consolidation sums SGD + EUR + GBP + USD
+  without translating, and `elimination_adjustments` is zero on all 216 line items while 158
+  intercompany pairs match in the ledger. FX error alone: **609,304,768 USD**. This is a far
+  better story than the anomaly hunt, and the operator was right to push for it.
+- **Found why the last two builds' statements looked wrong.** `je_raw` category signs are
+  incoherent per entity — assets net negative for two of four. Statements are not derivable
+  from the journal. The extract ships them instead, with full presentation metadata.
+- **Ingest now loads them:** `stmt_line` (1,392 rows) and `cons_shipped` (864 rows) join
+  `je_raw` in the warehouse. Full `make ingest` runs in 8.5 seconds, seal intact, SHA
+  unchanged.
+- **Thresholds are set and recorded** in FINDINGS.md F3, each with the distribution behind
+  it. Person concentration was **cut**: top poster share peaks at 12.1%, so any defensible
+  threshold returns zero rows. That panel would have been empty in front of a CFO — exactly
+  the failure mode HANDOFF lesson 2 described, caught this time before it cost anything.
+- **BUILD_SPEC went from 965 lines to 148**, because the analysis is now committed rather
+  than commissioned. AGENTS.md gained a Simplicity budget with hard limits.
+- **Still owed:** nobody has looked at a rendered page. Unchanged since Phase 0.

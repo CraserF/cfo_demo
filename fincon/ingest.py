@@ -25,6 +25,15 @@ from fincon.logging import log_event
 
 RAW_LABELS_DIR = config.RAW_DIR / "labels"
 
+# The two reporting artefacts the demo consolidates. Neither is derivable from the
+# journal: the journal's category signs are incoherent per entity (see FINDINGS.md F1),
+# while these ship with presentation metadata — section, sort_order, indent_level,
+# is_total, amount_prior — which is what a statement needs to be printable.
+STANDALONE_STATEMENTS = config.RAW_DIR / "financial_reporting" / "financial_statements.json"
+CONSOLIDATION_SCHEDULE = (
+    config.RAW_DIR / "financial_reporting" / "consolidated" / "consolidation_schedule.json"
+)
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -140,6 +149,47 @@ def build_warehouse(con_mem: LoggedConnection) -> dict:
     }
 
 
+def build_reporting(con: LoggedConnection) -> dict:
+    """Step 4: load the shipped statements and the shipped consolidation schedule.
+
+    Loading only. No transformation, no arithmetic, no re-signing. `stmt_line` is what
+    each entity reported in its own functional currency; `cons_shipped` is what the group
+    consolidation did with those numbers, including its own elimination column — which is
+    zero on all 216 line items, and is the finding the demo opens on.
+    """
+    res_s = con.execute(
+        f"""
+        create or replace table stmt_line as
+        select company_code as entity_code, statement_type, fiscal_year, fiscal_period,
+               currency, li.line_code, li.label, li.section, li.sort_order,
+               li.indent_level, li.is_total,
+               li.amount::double       as amount,
+               li.amount_prior::double as amount_prior
+        from (select *, unnest(line_items) as li
+              from read_json_auto('{STANDALONE_STATEMENTS}'))
+        """
+    )
+    res_c = con.execute(
+        f"""
+        create or replace table cons_shipped as
+        select period, li.account_category,
+               ea.key                            as entity_code,
+               ea.value::double                  as entity_amount,
+               li.pre_elimination_total::double  as pre_elimination_total,
+               li.elimination_adjustments::double as elimination_adjustments,
+               li.post_elimination_total::double as post_elimination_total
+        from (select period, unnest(line_items) as li
+              from read_json_auto('{CONSOLIDATION_SCHEDULE}')),
+             unnest(map_entries(li.entity_amounts::map(varchar, varchar))) as t(ea)
+        """
+    )
+    stmt_rows = con.scalar("select count(*) from stmt_line")
+    cons_rows = con.scalar("select count(*) from cons_shipped")
+    log_event("warehouse.built", table="stmt_line", rows=stmt_rows, trace_id=res_s.trace_id)
+    log_event("warehouse.built", table="cons_shipped", rows=cons_rows, trace_id=res_c.trace_id)
+    return {"stmt_line": stmt_rows, "cons_shipped": cons_rows}
+
+
 def run() -> dict:
     """Full ingest. Returns a summary for the CLI to print."""
     if not config.JOURNAL_CSV.exists():
@@ -152,5 +202,9 @@ def run() -> dict:
     seal = seal_labels(con)
     warehouse = build_warehouse(con)
     con.close()
+    with LoggedConnection(
+        config.WAREHOUSE, read_only=False, why="ingest: load shipped reporting artefacts"
+    ) as wcon:
+        reporting = build_reporting(wcon)
     log_event("task.finished", task="ingest", **{"rows": warehouse["rows"]})
-    return {"seal": seal, "warehouse": warehouse}
+    return {"seal": seal, "warehouse": warehouse, "reporting": reporting}

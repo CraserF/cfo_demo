@@ -14,9 +14,13 @@ DOCS = ROOT / "docs"
 
 # doc -> (read it when, one-line summary)
 SUMMARIES: dict[str, tuple[str, str]] = {
+    "FINDINGS.md": (
+        "Before computing anything — every verified number lives here",
+        "The consolidation error, the seven control findings with their thresholds, ledger shape, and the cannot-answer list. Never re-derive these.",
+    ),
     "BUILD_SPEC.md": (
         "Before building the dashboard — it is the single build instruction",
-        "Normative one-pass spec: preconditions, stack, cube contract, the one page, design system, definition of done.",
+        "Normative assembly spec: what the demo proves, the four-package stack, packs architecture, the three acts, build order, definition of done.",
     ),
     "ARCHITECTURE.md": (
         "Before writing any module, or when unsure what owns what",

@@ -14,11 +14,12 @@ Rules for everything in `docs/`:
 | Document | Read it when | One-line summary |
 |---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Before writing any module, or when unsure what owns what | Layer diagram, data flow, the 'LLM never computes' rule and what each module must not do. |
-| [BUILD_SPEC.md](BUILD_SPEC.md) | Before building the dashboard — it is the single build instruction | Normative one-pass spec: preconditions, stack, cube contract, the one page, design system, definition of done. |
+| [BUILD_SPEC.md](BUILD_SPEC.md) | Before building the dashboard — it is the single build instruction | Normative assembly spec: what the demo proves, the four-package stack, packs architecture, the three acts, build order, definition of done. |
 | [CONTROLS.md](CONTROLS.md) | Before writing or explaining a control | One section per control: plain-English title, CFO explanation, accounting rationale, threshold, false positives. |
 | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Before using any column | Every column in je_raw: type, null rate, distinct count, usable yes/no, gotchas. |
 | [DECISIONS.md](DECISIONS.md) | Before revisiting a choice, and after making a non-obvious one | Append-only decision log. Never edit an entry — supersede it. |
 | [DESIGN.md](DESIGN.md) | Before writing any UI | Visual rules: tokens, typography scale, RAG usage, what is banned. |
+| [FINDINGS.md](FINDINGS.md) | Before computing anything — every verified number lives here | The consolidation error, the seven control findings with their thresholds, ledger shape, and the cannot-answer list. Never re-derive these. |
 | [GLOSSARY.md](GLOSSARY.md) | When a SAP or accounting term appears and you are not certain | GR/IR, ACDOCA, company code, CTA, lettrage, functional vs presentation currency, in plain English. |
 | [HANDOFF.md](HANDOFF.md) | First, in any new session | State of play, what is over-built, what to keep, and the data facts not to rediscover. |
 | [JOURNAL.md](JOURNAL.md) | At the start of a session, to recover context | Append-only log of what was done, learned, and what remains unknown. |

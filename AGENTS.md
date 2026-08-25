@@ -30,6 +30,34 @@
    to group currency. Any cross-entity total either applies an entity->group rate you can
    cite, or is labelled as a sum of mixed currencies. Never silently add EUR to SGD.
 
+9. STATEMENTS DO NOT COME FROM THE JOURNAL. `je_raw` category signs are incoherent per
+   entity — assets net negative for two of four. Balance sheets and income statements are
+   built from `stmt_line`; the shipped group consolidation is `cons_shipped`. `je_raw` is
+   for controls and drill-down receipts only. See docs/FINDINGS.md F1.
+10. NEVER RE-DERIVE A NUMBER IN docs/FINDINGS.md. It is all verified against the real
+   warehouse. Two builds have already burned their time rediscovering it. If you believe
+   one is wrong, prove it and fix the file in the same turn.
+
+## Simplicity — the budget is the rule
+
+The last two builds failed by writing too much, not too little. These are hard limits.
+
+- **Ask before adding any dependency.** npm or pip. The stack is react, react-dom, vite,
+  echarts, and nothing else. Base UI, Tailwind, TanStack Table and motion were all removed
+  on purpose; a `<dialog>` element and 40 lines of CSS replaced them.
+- **No abstraction until the third use.** Two similar things stay two similar things.
+- **A new panel should be a new query, not a new component.** If you are writing a
+  component, first check whether an existing block type renders it. If you must add one,
+  say so and why in the same turn.
+- **Delete before you add.** If a change makes something else redundant, remove it now.
+- **No file over 250 lines.** If one is heading there, the design is wrong — stop and say so.
+- **No config, flag or option with one caller.** Inline it.
+- **No placeholder, stub, TODO or "wire this up later".** Build it or leave it out.
+- **Commit after every completed step**, with tests green. An uncommitted hour is a lost hour.
+- **A control returning zero rows is a bug until proven otherwise.** Query the distribution,
+  then set the threshold, then record what you saw. Never the other way round.
+- **If it is not on screen, it is not done.** Type-checking is not evidence.
+
 ## Style
 - Financial amounts: thousands separators, no decimals above 10k, tabular-nums.
 - Currency always labelled. Never mix currencies in one column without a label.
