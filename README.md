@@ -45,7 +45,7 @@ One page, three acts:
 
 1. **The consolidation error** — the headline, the 609m, a chart of the ten largest
    translation variances, and the full 18-category table.
-2. **What else it found** — seven controls over the journal, ranked by the money they
+2. **What else it found** — eight controls over the journal, ranked by the money they
    touch. Each expands to the offending records and the SQL behind them.
 3. **How we know** — twelve verification checks. Three of them prove the model never saw
    the answer key.

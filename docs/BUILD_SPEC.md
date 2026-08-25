@@ -46,7 +46,7 @@ data/warehouse.duckdb
    |    cons_shipped      864   the shipped group consolidation, 216 items x 4 entities
    |
    |  fincon/cube.py            consolidation, bridge, statements, headline
-   |  fincon/findings.py        the seven controls
+   |  fincon/findings.py        the eight controls
    v
 app/src/data/cube.json          one static file, 92 KB, every figure with its trace_id
    |
