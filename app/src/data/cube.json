@@ -1,6 +1,6 @@
 {
  "meta": {
-  "commit": "c3c55a6",
+  "commit": "76eb84b",
   "fiscal_scope": "FY2024 P1-P12",
   "group_currency": "USD",
   "rate_basis": "closing rate, period 2025-01, held constant across FY2024",
@@ -15,10 +15,10 @@
     "entities": 4,
     "categories": 18,
     "eliminations": 0.0,
-    "fx_error": 609304767.8091621
+    "fx_error": 609304767.809166
    }
   ],
-  "trace_id": "6b958187363c438da333e8e7cc29dc89",
+  "trace_id": "c89a62905d3544ccafe18195204f5935",
   "currency": "USD"
  },
  "consolidation": {
@@ -32,36 +32,36 @@
    },
    {
     "account_category": "Cash",
-    "shipped": 2317233646.5938487,
-    "corrected": 2505555747.927776,
+    "shipped": 2317233646.593849,
+    "corrected": 2505555747.9277754,
     "variance": 188322101.33392715,
     "eliminations": 0.0
    },
    {
     "account_category": "Equity",
-    "shipped": -2167398512.616713,
+    "shipped": -2167398512.6167126,
     "corrected": -2007879063.3055916,
-    "variance": 159519449.31112102,
+    "variance": 159519449.31112105,
     "eliminations": 0.0
    },
    {
     "account_category": "AccruedLiabilities",
     "shipped": -2358528124.2127295,
-    "corrected": -2516068427.6104255,
+    "corrected": -2516068427.610425,
     "variance": -157540303.39769554,
     "eliminations": 0.0
    },
    {
     "account_category": "CostOfSales",
-    "shipped": -193343248.09169334,
-    "corrected": -40505545.67168807,
+    "shipped": -193343248.09169337,
+    "corrected": -40505545.671688095,
     "variance": 152837702.4200053,
     "eliminations": 0.0
    },
    {
     "account_category": "Payables",
-    "shipped": -4299648253.7311945,
-    "corrected": -4442436259.002048,
+    "shipped": -4299648253.731195,
+    "corrected": -4442436259.0020485,
     "variance": -142788005.27085316,
     "eliminations": 0.0
    },
@@ -75,7 +75,7 @@
    {
     "account_category": "Receivables",
     "shipped": -670350694.9122756,
-    "corrected": -752692645.6547202,
+    "corrected": -752692645.6547203,
     "variance": -82341950.74244472,
     "eliminations": 0.0
    },
@@ -89,8 +89,8 @@
    {
     "account_category": "FixedAssets",
     "shipped": 1530555299.4015741,
-    "corrected": 1453461032.6186583,
-    "variance": -77094266.78291595,
+    "corrected": 1453461032.618658,
+    "variance": -77094266.78291598,
     "eliminations": 0.0
    },
    {
@@ -102,55 +102,55 @@
    },
    {
     "account_category": "OpExSalaries",
-    "shipped": 13699525.416650735,
-    "corrected": 3467649.9379489264,
+    "shipped": 13699525.416650731,
+    "corrected": 3467649.937948926,
     "variance": -10231875.478701808,
     "eliminations": 0.0
    },
    {
     "account_category": "OtherExpenses",
     "shipped": -66295165.622689284,
-    "corrected": -73029532.72152087,
-    "variance": -6734367.098831571,
+    "corrected": -73029532.72152084,
+    "variance": -6734367.098831572,
     "eliminations": 0.0
    },
    {
     "account_category": "OpExDepreciation",
     "shipped": 13519467.81882578,
-    "corrected": 9246440.869820312,
+    "corrected": 9246440.869820308,
     "variance": -4273026.949005472,
     "eliminations": 0.0
    },
    {
     "account_category": "OpExMarketing",
-    "shipped": 17160199.81295434,
-    "corrected": 13493296.389046628,
-    "variance": -3666903.4239077102,
+    "shipped": 17160199.812954336,
+    "corrected": 13493296.389046626,
+    "variance": -3666903.42390771,
     "eliminations": 0.0
    },
    {
     "account_category": "OpExRent",
     "shipped": 23862355.89472659,
     "corrected": 26612064.103325605,
-    "variance": 2749708.208599017,
+    "variance": 2749708.2085990165,
     "eliminations": 0.0
    },
    {
     "account_category": "OpExUtilities",
     "shipped": 38551899.718783654,
     "corrected": 41082251.254354045,
-    "variance": 2530351.5355703877,
+    "variance": 2530351.5355703873,
     "eliminations": 0.0
    },
    {
     "account_category": "OtherIncome",
-    "shipped": 54248624.69567201,
+    "shipped": 54248624.695672005,
     "corrected": 52039391.571768284,
     "variance": -2209233.123903726,
     "eliminations": 0.0
    }
   ],
-  "trace_id": "7e43fe74c186433da162b0327fde99ba",
+  "trace_id": "7f1241066d0e4c2290b2116da24d7606",
   "currency": "USD",
   "caveats": [
    "Translated at closing rate, period 2025-01, held constant across FY2024.",
@@ -181,7 +181,7 @@
     "group_amount": -1249450067.4070363
    }
   ],
-  "trace_id": "dd3c485e8f464f2e943e406350200ec9",
+  "trace_id": "2fe749bb728c44c9a2e91caed0f3526f",
   "currency": "USD"
  },
  "balance_sheet": {
@@ -379,7 +379,7 @@
     "e3000": -11490054.317998279
    }
   ],
-  "trace_id": "6f3a143db50f45eba5481a36aca530fb",
+  "trace_id": "9fa70bffb9e4469e989f8520257b7929",
   "caveats": [
    "Each column is in that entity's own functional currency: 1000 USD, 2000 EUR, 2100 GBP, 3000 SGD. Not translated, and deliberately not totalled.",
    "Line items, sections and subtotals are as the entity reported them."
@@ -544,12 +544,2102 @@
     "e3000": -25600051.61125814
    }
   ],
-  "trace_id": "1e2ea9c1b20e4a6098ecdbd946c22dfa",
+  "trace_id": "1729e1cd79d4454991eab73c0861632d",
   "caveats": [
    "Each column is in that entity's own functional currency: 1000 USD, 2000 EUR, 2100 GBP, 3000 SGD. Not translated, and deliberately not totalled.",
    "Line items, sections and subtotals are as the entity reported them."
   ]
  },
+ "findings": [
+  {
+   "id": "material_manual",
+   "title": "Large entries typed in by hand",
+   "severity": "high",
+   "explanation": "Manual postings skip the checks an automated interface enforces. Size is what makes one worth a second look.",
+   "exception_count": 339,
+   "value_at_risk": 9337436304.837893,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "document_id",
+    "line_number",
+    "gl_account",
+    "account",
+    "posting_date",
+    "created_by",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "2000",
+     "document_id": "fdf025ac-c212-4cb2-9b87-064c8e027c0c",
+     "line_number": 1,
+     "gl_account": 400020,
+     "account": "Product Revenue 3",
+     "posting_date": "2024-02-23",
+     "created_by": "USER0005",
+     "amount_group": 441008358.6205814
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "fdf025ac-c212-4cb2-9b87-064c8e027c0c",
+     "line_number": 2,
+     "gl_account": 200170,
+     "account": "Accrued Liabilities 1",
+     "posting_date": "2024-02-23",
+     "created_by": "USER0005",
+     "amount_group": -441008358.6205814
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "62718fa8-c2ae-46a8-b133-741b05a1d10d",
+     "line_number": 2,
+     "gl_account": 500210,
+     "account": "Operating Expenses 2",
+     "posting_date": "2024-09-30",
+     "created_by": "USER0007",
+     "amount_group": -167367230.95347226
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "62718fa8-c2ae-46a8-b133-741b05a1d10d",
+     "line_number": 1,
+     "gl_account": 1540,
+     "account": "Vehicles",
+     "posting_date": "2024-09-30",
+     "created_by": "USER0007",
+     "amount_group": 167367230.95347226
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "15d06087-8610-49df-848a-760a452a172a",
+     "line_number": 2,
+     "gl_account": 1539,
+     "account": "Acc. Dep. \u2014 Machinery",
+     "posting_date": "2024-08-27",
+     "created_by": "USER0027",
+     "amount_group": -165106700.0
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "15d06087-8610-49df-848a-760a452a172a",
+     "line_number": 1,
+     "gl_account": 300050,
+     "account": "Common Stock 6",
+     "posting_date": "2024-08-27",
+     "created_by": "USER0027",
+     "amount_group": 165106700.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "eb8e8e27-9714-491c-a344-65dc9dab0189",
+     "line_number": 1,
+     "gl_account": 200170,
+     "account": "Accrued Liabilities 1",
+     "posting_date": "2024-05-23",
+     "created_by": "USER0030",
+     "amount_group": 132797002.91564934
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "eb8e8e27-9714-491c-a344-65dc9dab0189",
+     "line_number": 2,
+     "gl_account": 400560,
+     "account": "Interest Income 1",
+     "posting_date": "2024-05-23",
+     "created_by": "USER0030",
+     "amount_group": -132797002.91564934
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "88d37b18-44c0-4a04-8143-18dd7370608e",
+     "line_number": 1,
+     "gl_account": 500520,
+     "account": "Selling Expenses 8",
+     "posting_date": "2024-12-05",
+     "created_by": "WFISCH005",
+     "amount_group": 110000000.00000001
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "88d37b18-44c0-4a04-8143-18dd7370608e",
+     "line_number": 2,
+     "gl_account": 100590,
+     "account": "Fixed Assets 12",
+     "posting_date": "2024-12-05",
+     "created_by": "WFISCH005",
+     "amount_group": -110000000.00000001
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "8e188e1b-4579-41b9-8480-51d08dacf049",
+     "line_number": 2,
+     "gl_account": 5110,
+     "account": "Material Price Variance",
+     "posting_date": "2024-12-30",
+     "created_by": "MYAMAD048",
+     "amount_group": -108468875.41649523
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "8e188e1b-4579-41b9-8480-51d08dacf049",
+     "line_number": 1,
+     "gl_account": 500540,
+     "account": "Selling Expenses 10",
+     "posting_date": "2024-12-30",
+     "created_by": "MYAMAD048",
+     "amount_group": 108468875.41649523
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "db80b269-4f01-4dec-bba7-04a4bc753f15",
+     "line_number": 1,
+     "gl_account": 300060,
+     "account": "Common Stock 7",
+     "posting_date": "2024-05-30",
+     "created_by": "USER0030",
+     "amount_group": 101556376.61305986
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "db80b269-4f01-4dec-bba7-04a4bc753f15",
+     "line_number": 2,
+     "gl_account": 3000,
+     "account": "Common Stock",
+     "posting_date": "2024-05-30",
+     "created_by": "USER0030",
+     "amount_group": -101556376.61305986
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "ab847b56-e915-472f-886d-168de2f90e3d",
+     "line_number": 1,
+     "gl_account": 400430,
+     "account": "Service Revenue 12",
+     "posting_date": "2024-04-18",
+     "created_by": "HLI030",
+     "amount_group": 100766780.82718362
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "ab847b56-e915-472f-886d-168de2f90e3d",
+     "line_number": 2,
+     "gl_account": 5000,
+     "account": "Cost of Goods Sold",
+     "posting_date": "2024-04-18",
+     "created_by": "HLI030",
+     "amount_group": -92090395.70318362
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6baadcb2-f647-4d28-851b-99b1917a9a63",
+     "line_number": 1,
+     "gl_account": 1555,
+     "account": "Computer Hardware",
+     "posting_date": "2024-01-18",
+     "created_by": "USER0011",
+     "amount_group": 87110747.038
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3fa89389-f2b9-410f-a66c-360784506d05",
+     "line_number": 4,
+     "gl_account": 200000,
+     "account": "Accounts Payable 1",
+     "posting_date": "2024-08-21",
+     "created_by": "AMISHR018",
+     "amount_group": -80402706.4663
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6baadcb2-f647-4d28-851b-99b1917a9a63",
+     "line_number": 3,
+     "gl_account": 1555,
+     "account": "Computer Hardware",
+     "posting_date": "2024-01-18",
+     "created_by": "USER0011",
+     "amount_group": -74832230.2057
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "c4ee31e9-c3d6-464a-bfce-fee9af52a5d7",
+     "line_number": 1,
+     "gl_account": 100310,
+     "account": "Inventory 4",
+     "posting_date": "2024-12-30",
+     "created_by": "USER0035",
+     "amount_group": 74635533.92170894
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "c4ee31e9-c3d6-464a-bfce-fee9af52a5d7",
+     "line_number": 2,
+     "gl_account": 400510,
+     "account": "Service Revenue 20",
+     "posting_date": "2024-12-30",
+     "created_by": "USER0035",
+     "amount_group": -74635533.92170894
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "f552e22b-f367-40bd-adc3-b7fc35095441",
+     "line_number": 1,
+     "gl_account": 400510,
+     "account": "Service Revenue 20",
+     "posting_date": "2024-01-30",
+     "created_by": "ACASTR010",
+     "amount_group": 74541628.17697817
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "f552e22b-f367-40bd-adc3-b7fc35095441",
+     "line_number": 2,
+     "gl_account": 400510,
+     "account": "Service Revenue 20",
+     "posting_date": "2024-01-30",
+     "created_by": "ACASTR010",
+     "amount_group": -74541628.17697817
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "8dbfbeb9-ec3a-47e9-9e76-28d648bd202d",
+     "line_number": 1,
+     "gl_account": 1520,
+     "account": "Buildings",
+     "posting_date": "2024-02-06",
+     "created_by": "RKAPOO022",
+     "amount_group": 71494275.51959409
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "8dbfbeb9-ec3a-47e9-9e76-28d648bd202d",
+     "line_number": 2,
+     "gl_account": 200610,
+     "account": "Tax Liabilities 2",
+     "posting_date": "2024-02-06",
+     "created_by": "RKAPOO022",
+     "amount_group": -71494275.51959409
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2428b5f7-7420-48c4-a93f-a084264acc47",
+     "line_number": 2,
+     "gl_account": 200230,
+     "account": "Accrued Liabilities 7",
+     "posting_date": "2024-10-01",
+     "created_by": "USER0002",
+     "amount_group": -66068240.48797712
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2428b5f7-7420-48c4-a93f-a084264acc47",
+     "line_number": 1,
+     "gl_account": 3100,
+     "account": "Additional Paid-In Capital",
+     "posting_date": "2024-10-01",
+     "created_by": "USER0002",
+     "amount_group": 66068240.48797712
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "550ea48d-38b9-4dba-957d-6b395fc40a79",
+     "line_number": 2,
+     "gl_account": 200080,
+     "account": "Accounts Payable 9",
+     "posting_date": "2024-08-09",
+     "created_by": "BHILL032",
+     "amount_group": -65398589.223000005
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "550ea48d-38b9-4dba-957d-6b395fc40a79",
+     "line_number": 1,
+     "gl_account": 4010,
+     "account": "Sales Discounts",
+     "posting_date": "2024-08-09",
+     "created_by": "BHILL032",
+     "amount_group": 65398589.223000005
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "46a47628-79fd-42a7-982d-61e18d4a8ef7",
+     "line_number": 2,
+     "gl_account": 100210,
+     "account": "Accounts Receivable 10",
+     "posting_date": "2024-02-23",
+     "created_by": "VTORRE020",
+     "amount_group": -59110316.399399996
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "46a47628-79fd-42a7-982d-61e18d4a8ef7",
+     "line_number": 1,
+     "gl_account": 400020,
+     "account": "Product Revenue 3",
+     "posting_date": "2024-02-23",
+     "created_by": "VTORRE020",
+     "amount_group": 59110316.399399996
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "faf54fb3-f6de-4294-b246-03297d7d848d",
+     "line_number": 1,
+     "gl_account": 4010,
+     "account": "Sales Discounts",
+     "posting_date": "2024-08-09",
+     "created_by": "PCASTR031",
+     "amount_group": 52504259.73
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "faf54fb3-f6de-4294-b246-03297d7d848d",
+     "line_number": 2,
+     "gl_account": 300100,
+     "account": "Retained Earnings 3",
+     "posting_date": "2024-08-09",
+     "created_by": "PCASTR031",
+     "amount_group": -52504259.73
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6baadcb2-f647-4d28-851b-99b1917a9a63",
+     "line_number": 4,
+     "gl_account": 1555,
+     "account": "Computer Hardware",
+     "posting_date": "2024-01-18",
+     "created_by": "USER0011",
+     "amount_group": -52167769.794300005
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "521b3c47-2835-073c-c2ca-ae51aa310de5",
+     "line_number": 4,
+     "gl_account": 500160,
+     "account": "COGS 17",
+     "posting_date": "2024-02-28",
+     "created_by": "TOKAMO004",
+     "amount_group": 51256844.42667525
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "521b3c47-2835-073c-c2ca-ae51aa310de5",
+     "line_number": 1,
+     "gl_account": 200590,
+     "account": "Deferred Revenue 10",
+     "posting_date": "2024-02-28",
+     "created_by": "TOKAMO004",
+     "amount_group": -50759096.03177525
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3fa89389-f2b9-410f-a66c-360784506d05",
+     "line_number": 2,
+     "gl_account": 200530,
+     "account": "Deferred Revenue 4",
+     "posting_date": "2024-08-21",
+     "created_by": "AMISHR018",
+     "amount_group": 45839165.446200006
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3866925b-3044-403a-9675-3af596b9c7fd",
+     "line_number": 4,
+     "gl_account": 100190,
+     "account": "Accounts Receivable 8",
+     "posting_date": "2024-02-23",
+     "created_by": "USER0033",
+     "amount_group": -44251094.250999995
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3fa89389-f2b9-410f-a66c-360784506d05",
+     "line_number": 1,
+     "gl_account": 200000,
+     "account": "Accounts Payable 1",
+     "posting_date": "2024-08-21",
+     "created_by": "AMISHR018",
+     "amount_group": 43182088.730900005
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "c967757d-7c9b-4e04-b270-de17145f0f46",
+     "line_number": 2,
+     "gl_account": 500320,
+     "account": "Operating Expenses 13",
+     "posting_date": "2024-04-24",
+     "created_by": "USER0017",
+     "amount_group": -42001730.32400597
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "c967757d-7c9b-4e04-b270-de17145f0f46",
+     "line_number": 1,
+     "gl_account": 500340,
+     "account": "Operating Expenses 15",
+     "posting_date": "2024-04-24",
+     "created_by": "USER0017",
+     "amount_group": 42001730.32400597
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "8f51084c-020f-4d00-af0a-a8cb78b887de",
+     "line_number": 2,
+     "gl_account": 200660,
+     "account": "Tax Liabilities 7",
+     "posting_date": "2024-08-09",
+     "created_by": "USER0031",
+     "amount_group": -41613334.042500004
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "8f51084c-020f-4d00-af0a-a8cb78b887de",
+     "line_number": 1,
+     "gl_account": 4010,
+     "account": "Sales Discounts",
+     "posting_date": "2024-08-09",
+     "created_by": "USER0031",
+     "amount_group": 41613334.042500004
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6baadcb2-f647-4d28-851b-99b1917a9a63",
+     "line_number": 2,
+     "gl_account": 2700,
+     "account": "Intercompany Payable",
+     "posting_date": "2024-01-18",
+     "created_by": "USER0011",
+     "amount_group": 39889252.962000005
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "dca636a1-b94b-4193-9265-b6bed23c94fa",
+     "line_number": 2,
+     "gl_account": 500460,
+     "account": "Selling Expenses 2",
+     "posting_date": "2024-02-23",
+     "created_by": "AKULKA029",
+     "amount_group": -37508641.8075
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "dca636a1-b94b-4193-9265-b6bed23c94fa",
+     "line_number": 1,
+     "gl_account": 400020,
+     "account": "Product Revenue 3",
+     "posting_date": "2024-02-23",
+     "created_by": "AKULKA029",
+     "amount_group": 37508641.8075
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "51d6d3f4-4ae5-4f67-a075-56156087677f",
+     "line_number": 5,
+     "gl_account": 200270,
+     "account": "Accrued Liabilities 11",
+     "posting_date": "2024-12-30",
+     "created_by": "USER0034",
+     "amount_group": -37483556.96783724
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "7b1cf961-20d3-45b8-97af-e5ec438f9a6b",
+     "line_number": 4,
+     "gl_account": 5300,
+     "account": "Manufacturing Overhead",
+     "posting_date": "2024-10-31",
+     "created_by": "USER0023",
+     "amount_group": -36763627.5013
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "d31bc823-295d-4602-8dce-08de511026fd",
+     "line_number": 1,
+     "gl_account": 100570,
+     "account": "Fixed Assets 10",
+     "posting_date": "2024-06-26",
+     "created_by": "USER0017",
+     "amount_group": 36657173.60907411
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "d31bc823-295d-4602-8dce-08de511026fd",
+     "line_number": 2,
+     "gl_account": 100570,
+     "account": "Fixed Assets 10",
+     "posting_date": "2024-06-26",
+     "created_by": "USER0017",
+     "amount_group": -36657173.60907411
+    }
+   ],
+   "trace_id": "1700b513b9894c018c4656d09895f44d",
+   "insufficient_data": false
+  },
+  {
+   "id": "duplicates",
+   "title": "The same amount posted twice",
+   "severity": "high",
+   "explanation": "The same entity posting the same amount to the same account on the same day under two different document numbers. Duplicate payments are the most common way money leaves a company twice.",
+   "exception_count": 539,
+   "value_at_risk": 371228240.5161004,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "gl_account",
+    "posting_date",
+    "documents",
+    "document_ids",
+    "unit_amount",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "1000",
+     "gl_account": 1530,
+     "posting_date": "2024-06-03",
+     "documents": 2,
+     "document_ids": "b42cb62a-6fb0-4c97-acf6-5434ea2fb851, 153c7c5a-cea0-86e7-0de6-9e444b3f7221",
+     "unit_amount": 12232890.48,
+     "amount_group": 12232890.48
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 9100,
+     "posting_date": "2024-12-27",
+     "documents": 2,
+     "document_ids": "98a7bc1f-3e45-021a-cf7b-7156cfad8a2d, cae2ea5a-6c16-4356-9d3e-27139dfecb61",
+     "unit_amount": 9648423.99,
+     "amount_group": 9648423.99
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 500950,
+     "posting_date": "2024-12-27",
+     "documents": 2,
+     "document_ids": "cae2ea5a-6c16-4356-9d3e-27139dfecb61, 98a7bc1f-3e45-021a-cf7b-7156cfad8a2d",
+     "unit_amount": 9648423.99,
+     "amount_group": 9648423.99
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 2500,
+     "posting_date": "2024-06-03",
+     "documents": 2,
+     "document_ids": "b42cb62a-6fb0-4c97-acf6-5434ea2fb851, 153c7c5a-cea0-86e7-0de6-9e444b3f7221",
+     "unit_amount": 7237262.9,
+     "amount_group": 7237262.9
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 100360,
+     "posting_date": "2024-06-14",
+     "documents": 2,
+     "document_ids": "aa89c0a1-2b20-4a8b-aa38-4486ffae8e7b, 0b990ad1-8a30-80fb-0b28-8ef65ebe440b",
+     "unit_amount": 7206733.44,
+     "amount_group": 7206733.44
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 100550,
+     "posting_date": "2024-02-06",
+     "documents": 2,
+     "document_ids": "888d85af-12b4-85a7-3096-a7e662e0ac11, 299d4fdf-b3a4-4fd7-9186-6d96c3f06661",
+     "unit_amount": 6692047.9951,
+     "amount_group": 6692047.9951
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 100360,
+     "posting_date": "2024-06-03",
+     "documents": 2,
+     "document_ids": "153c7c5a-cea0-86e7-0de6-9e444b3f7221, b42cb62a-6fb0-4c97-acf6-5434ea2fb851",
+     "unit_amount": 6002729.14,
+     "amount_group": 6002729.14
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 100280,
+     "posting_date": "2024-10-29",
+     "documents": 2,
+     "document_ids": "4ca2f0fd-aefb-8504-1eae-3d3b2d5ed30e, edb23a8d-0feb-4f74-bfbe-f74b8c4e197e",
+     "unit_amount": 5666226.181000001,
+     "amount_group": 5666226.181000001
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 5130,
+     "posting_date": "2024-06-03",
+     "documents": 2,
+     "document_ids": "153c7c5a-cea0-86e7-0de6-9e444b3f7221, b42cb62a-6fb0-4c97-acf6-5434ea2fb851",
+     "unit_amount": 5012022.13,
+     "amount_group": 5012022.13
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 100140,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "899f28c3-c4e5-4951-8e42-1a78d6cf3454, 288fe2b3-65f5-8321-2f52-d00877dffe24",
+     "unit_amount": 4992061.53,
+     "amount_group": 4992061.53
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 1569,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+     "unit_amount": 4626398.775,
+     "amount_group": 4626398.775
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 2170,
+     "posting_date": "2024-12-27",
+     "documents": 2,
+     "document_ids": "3825fd02-9c70-0893-f7c4-eee61a6ddc88, 6a60ab47-ce23-49df-a581-b8a3483e9dc4",
+     "unit_amount": 4487076.16,
+     "amount_group": 4487076.16
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 200460,
+     "posting_date": "2024-09-26",
+     "documents": 2,
+     "document_ids": "ec742d94-06b2-4085-82fb-712755b85d21, 4d64e7e4-a7a2-8af5-23eb-bb57f4a89751",
+     "unit_amount": 4226072.69,
+     "amount_group": 4226072.69
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 500630,
+     "posting_date": "2024-06-14",
+     "documents": 2,
+     "document_ids": "aa89c0a1-2b20-4a8b-aa38-4486ffae8e7b, 0b990ad1-8a30-80fb-0b28-8ef65ebe440b",
+     "unit_amount": 4172357.81,
+     "amount_group": 4172357.81
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 1539,
+     "posting_date": "2024-06-17",
+     "documents": 2,
+     "document_ids": "b5e40f82-9b06-8929-38ab-42ec1003e08d, 14f4c5f2-3a16-4359-99bb-889cb1132afd",
+     "unit_amount": 4145099.279,
+     "amount_group": 4145099.279
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 500810,
+     "posting_date": "2024-03-25",
+     "documents": 2,
+     "document_ids": "ce738e9e-bc01-8a8e-2e7e-c5b3af381500, 6f6344ee-1d11-40fe-8f6e-0fc30e28df70",
+     "unit_amount": 4068871.72,
+     "amount_group": 4068871.72
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 1569,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
+     "unit_amount": 3870490.2525,
+     "amount_group": 3870490.2525
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 100630,
+     "posting_date": "2024-10-23",
+     "documents": 2,
+     "document_ids": "ab2798f5-e04a-4f7d-8ad8-fef45370d37e, 0a375285-415a-850d-2bc8-3484f260190e",
+     "unit_amount": 3812661.57,
+     "amount_group": 3812661.57
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 1569,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
+     "unit_amount": 3743150.76,
+     "amount_group": 3743150.76
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 300360,
+     "posting_date": "2024-12-23",
+     "documents": 2,
+     "document_ids": "71af26d2-104c-4544-bf1a-a61b39baa569, d0bfeca2-b15c-8f34-1e0a-6c6b98aa6f19",
+     "unit_amount": 3681384.1275,
+     "amount_group": 3681384.1275
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 1569,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
+     "unit_amount": 3651505.3125,
+     "amount_group": 3651505.3125
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 100550,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "1031bac4-9ddb-4596-900b-73fdf9f4c6c4, 4274ec81-cf88-04da-c24e-25b8aba78788",
+     "unit_amount": 3582294.3975,
+     "amount_group": 3582294.3975
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 3800,
+     "posting_date": "2024-06-03",
+     "documents": 2,
+     "document_ids": "b42cb62a-6fb0-4c97-acf6-5434ea2fb851, 153c7c5a-cea0-86e7-0de6-9e444b3f7221",
+     "unit_amount": 3560424.81,
+     "amount_group": 3560424.81
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 1569,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+     "unit_amount": 3555946.8449999997,
+     "amount_group": 3555946.8449999997
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 200600,
+     "posting_date": "2024-11-05",
+     "documents": 2,
+     "document_ids": "38865f06-ed14-8df2-05ce-ef1634230634, 99969576-4c04-4782-a4de-25669533cc44",
+     "unit_amount": 3530808.64,
+     "amount_group": 3530808.64
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 200550,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+     "unit_amount": 3437171.2575,
+     "amount_group": 3437171.2575
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 200290,
+     "posting_date": "2024-05-08",
+     "documents": 2,
+     "document_ids": "0a6579f0-c61a-82f8-0795-225b4faab18a, ab75b380-670a-4888-a685-e82beeba7bfa",
+     "unit_amount": 3429620.9411000004,
+     "amount_group": 3429620.9411000004
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 500200,
+     "posting_date": "2024-04-25",
+     "documents": 2,
+     "document_ids": "5c960570-1ef5-4bb5-b094-17b393a0e55f, fd86cf00-bfe5-81c5-1184-ddc332b02f2f",
+     "unit_amount": 3172432.93,
+     "amount_group": 3172432.93
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 500760,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "2d4b0df3-875d-02ac-ce2e-0a3850e7ed61, 7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d",
+     "unit_amount": 3160478.7750000004,
+     "amount_group": 3160478.7750000004
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 400670,
+     "posting_date": "2024-08-08",
+     "documents": 2,
+     "document_ids": "618b3ff9-1a2a-8dfd-02a9-87d7fc339bca, c09bf589-bb3a-478d-a3b9-4da75d2351ba",
+     "unit_amount": 3124672.8040000005,
+     "amount_group": 3124672.8040000005
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 100530,
+     "posting_date": "2024-10-22",
+     "documents": 2,
+     "document_ids": "1dda2f7a-2bdc-46f5-ae79-bde58b84f644, bccae50a-8acc-8c85-0f69-77952a943c34",
+     "unit_amount": 3062351.71,
+     "amount_group": 3062351.71
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 100290,
+     "posting_date": "2024-03-28",
+     "documents": 2,
+     "document_ids": "5f07e65d-0793-82d0-2831-1b4612274080, fe172c2d-a683-48a0-8921-d136b3378af0",
+     "unit_amount": 2977634.0752,
+     "amount_group": 2977634.0752
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 500300,
+     "posting_date": "2024-05-01",
+     "documents": 2,
+     "document_ids": "abbd0a0c-e859-83e8-3c1b-7905719169f2, 0aadc07c-4949-4998-9d0b-b375d081a382",
+     "unit_amount": 2897624.785,
+     "amount_group": 2897624.785
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 200290,
+     "posting_date": "2024-12-27",
+     "documents": 2,
+     "document_ids": "5817df64-fa38-0a30-cc9e-558548a6c1dd, 0a528921-a86b-4b7c-9edb-03c01af58091",
+     "unit_amount": 2763151.9413,
+     "amount_group": 2763151.9413
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 400460,
+     "posting_date": "2024-12-27",
+     "documents": 2,
+     "document_ids": "6a60ab47-ce23-49df-a581-b8a3483e9dc4, 3825fd02-9c70-0893-f7c4-eee61a6ddc88",
+     "unit_amount": 2623490.7,
+     "amount_group": 2623490.7
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 400710,
+     "posting_date": "2024-09-26",
+     "documents": 2,
+     "document_ids": "4d64e7e4-a7a2-8af5-23eb-bb57f4a89751, ec742d94-06b2-4085-82fb-712755b85d21",
+     "unit_amount": 2581296.49,
+     "amount_group": 2581296.49
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 6900,
+     "posting_date": "2024-06-14",
+     "documents": 2,
+     "document_ids": "0b990ad1-8a30-80fb-0b28-8ef65ebe440b, aa89c0a1-2b20-4a8b-aa38-4486ffae8e7b",
+     "unit_amount": 2483375.66,
+     "amount_group": 2483375.66
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 100370,
+     "posting_date": "2024-09-10",
+     "documents": 2,
+     "document_ids": "c904598b-0c69-4cbf-92f7-925857422c0e, 681493fb-ad79-86cf-33e7-5828f652e67e",
+     "unit_amount": 2429290.671,
+     "amount_group": 2429290.671
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 300040,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "1031bac4-9ddb-4596-900b-73fdf9f4c6c4, 4274ec81-cf88-04da-c24e-25b8aba78788",
+     "unit_amount": 2372362.6543,
+     "amount_group": 2372362.6543
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 100180,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "0dd1453f-aab8-487e-b62d-c2b3b58281b1, 5f94137a-f8eb-0932-e468-94f6e7d1c0fd",
+     "unit_amount": 2256275.3833,
+     "amount_group": 2256275.3833
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 500440,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "5f94137a-f8eb-0932-e468-94f6e7d1c0fd, 0dd1453f-aab8-487e-b62d-c2b3b58281b1",
+     "unit_amount": 2256275.3833,
+     "amount_group": 2256275.3833
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 100550,
+     "posting_date": "2024-02-06",
+     "documents": 2,
+     "document_ids": "888d85af-12b4-85a7-3096-a7e662e0ac11, 299d4fdf-b3a4-4fd7-9186-6d96c3f06661",
+     "unit_amount": 2226184.1303,
+     "amount_group": 2226184.1303
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 500400,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "7f0e5bb6-d50e-43e0-9c6b-5c7d02b4ac2d, 2d4b0df3-875d-02ac-ce2e-0a3850e7ed61",
+     "unit_amount": 2217821.1525,
+     "amount_group": 2217821.1525
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 199999,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "3966e1fe-98e6-43ad-821f-e133017479e5, 6b23b7bb-cab5-02e1-d05a-b776532738a9",
+     "unit_amount": 2185912.61,
+     "amount_group": 2185912.61
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 4500,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "3966e1fe-98e6-43ad-821f-e133017479e5, 6b23b7bb-cab5-02e1-d05a-b776532738a9",
+     "unit_amount": 2185912.61,
+     "amount_group": 2185912.61
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 500750,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "25ecd42a-b386-48c6-94cf-f4574fb984d1, 77a9826f-e1d5-098a-c68a-a2121deac59d",
+     "unit_amount": 2180572.6350000002,
+     "amount_group": 2180572.6350000002
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 400140,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "77a9826f-e1d5-098a-c68a-a2121deac59d, 25ecd42a-b386-48c6-94cf-f4574fb984d1",
+     "unit_amount": 2180572.6350000002,
+     "amount_group": 2180572.6350000002
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 3150,
+     "posting_date": "2024-12-30",
+     "documents": 2,
+     "document_ids": "4274ec81-cf88-04da-c24e-25b8aba78788, 1031bac4-9ddb-4596-900b-73fdf9f4c6c4",
+     "unit_amount": 2043671.7191,
+     "amount_group": 2043671.7191
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 1570,
+     "posting_date": "2024-04-30",
+     "documents": 2,
+     "document_ids": "8d1eaac3-bc0e-8924-2d59-81733a890113, 2c0e60b3-1d1e-4354-8c49-4b039b99cb63",
+     "unit_amount": 2003374.44,
+     "amount_group": 2003374.44
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 500450,
+     "posting_date": "2024-11-05",
+     "documents": 2,
+     "document_ids": "99969576-4c04-4782-a4de-25669533cc44, 38865f06-ed14-8df2-05ce-ef1634230634",
+     "unit_amount": 1991056.58,
+     "amount_group": 1991056.58
+    }
+   ],
+   "trace_id": "2449247655c4435eb921a21fffee6ec7",
+   "insufficient_data": false
+  },
+  {
+   "id": "suspense",
+   "title": "Money parked in suspense at year end",
+   "severity": "high",
+   "explanation": "A suspense account is a holding pen for postings nobody has classified yet. Anything still sitting there at year end is a number that has not been explained, and it is in your balance sheet.",
+   "exception_count": 20,
+   "value_at_risk": 319674431.303896,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "gl_account",
+    "account",
+    "lines",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "1000",
+     "gl_account": 9100,
+     "account": "Payroll Clearing",
+     "lines": 1476,
+     "amount_group": -81834619.60611181
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 9100,
+     "account": "Payroll Clearing",
+     "lines": 1368,
+     "amount_group": -38925118.45274639
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 999999,
+     "account": "Fixed Assets 12",
+     "lines": 332,
+     "amount_group": -38827604.207123175
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 9000,
+     "account": "General Suspense",
+     "lines": 844,
+     "amount_group": -38538720.99487236
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 9200,
+     "account": "Bank Reconciliation Suspense",
+     "lines": 799,
+     "amount_group": 24243197.114134252
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 9300,
+     "account": "IC Elimination Suspense",
+     "lines": 997,
+     "amount_group": -23754454.507921807
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 9000,
+     "account": "General Suspense",
+     "lines": 660,
+     "amount_group": 18856968.498754926
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 999999,
+     "account": "Accounts Receivable 8",
+     "lines": 375,
+     "amount_group": 13275875.03250001
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 9300,
+     "account": "IC Elimination Suspense",
+     "lines": 844,
+     "amount_group": -9672277.08909606
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 9000,
+     "account": "General Suspense",
+     "lines": 708,
+     "amount_group": 5908425.055303334
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 9000,
+     "account": "General Suspense",
+     "lines": 775,
+     "amount_group": -5824900.95
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 999999,
+     "account": "Depreciation 1",
+     "lines": 576,
+     "amount_group": 5609187.0163
+    },
+    {
+     "entity_code": "2000",
+     "gl_account": 9300,
+     "account": "IC Elimination Suspense",
+     "lines": 751,
+     "amount_group": 4241130.737677414
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 9200,
+     "account": "Bank Reconciliation Suspense",
+     "lines": 666,
+     "amount_group": -3049565.8529258557
+    },
+    {
+     "entity_code": "2100",
+     "gl_account": 9100,
+     "account": "Payroll Clearing",
+     "lines": 1338,
+     "amount_group": -2200598.1101472983
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 999999,
+     "account": "Fixed Assets 12",
+     "lines": 317,
+     "amount_group": -2069521.469900038
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 9200,
+     "account": "Bank Reconciliation Suspense",
+     "lines": 632,
+     "amount_group": 1352125.0966021218
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 9300,
+     "account": "IC Elimination Suspense",
+     "lines": 755,
+     "amount_group": 797682.8947172773
+    },
+    {
+     "entity_code": "3000",
+     "gl_account": 9100,
+     "account": "Payroll Clearing",
+     "lines": 731,
+     "amount_group": -476577.06706187245
+    },
+    {
+     "entity_code": "1000",
+     "gl_account": 9200,
+     "account": "Bank Reconciliation Suspense",
+     "lines": 740,
+     "amount_group": 215881.55000000002
+    }
+   ],
+   "trace_id": "acee27b978284759923bf85a370d2fd2",
+   "insufficient_data": false
+  },
+  {
+   "id": "unbalanced",
+   "title": "Journal entries that do not balance",
+   "severity": "high",
+   "explanation": "Debits should equal credits on every document. A double-entry system is supposed to make this impossible, so each one is a broken interface or a manual override.",
+   "exception_count": 21,
+   "value_at_risk": 467305.1825000001,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "document_id",
+    "lines",
+    "debits",
+    "credits",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "1000",
+     "document_id": "155ed6e9-61ba-4156-8639-e1ab30e18bbd",
+     "lines": 2,
+     "debits": 0.0,
+     "credits": 220435.86,
+     "amount_group": -220435.86
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "446bef66-cbff-40eb-806f-e390c184bbf4",
+     "lines": 4,
+     "debits": 140410.92,
+     "credits": 230410.92,
+     "amount_group": -99000.00000000004
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "256fcbc6-6b20-46b5-b81c-a56e6bd19afc",
+     "lines": 2,
+     "debits": 0.0,
+     "credits": 62067.36,
+     "amount_group": -68274.096
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "415acf48-784c-09f3-e92b-43479e4fd0ca",
+     "lines": 2,
+     "debits": 1442575.32,
+     "credits": 1424575.32,
+     "amount_group": 18000.0
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "51e96384-318b-461b-b127-e22087c32276",
+     "lines": 2,
+     "debits": 35854.81,
+     "credits": 53854.81,
+     "amount_group": -18000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "aefea8d0-ea5b-0062-df09-4b0a68b857e7",
+     "lines": 3,
+     "debits": 52239.96,
+     "credits": 62973.700000000004,
+     "amount_group": -13631.849799999998
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "73130657-bfc8-4171-a15a-aa0f8977e60c",
+     "lines": 2,
+     "debits": 9938.06,
+     "credits": 0.0,
+     "amount_group": 7453.545
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "52f21d52-40a8-4161-8c00-483e80995ca6",
+     "lines": 6,
+     "debits": 84499.63,
+     "credits": 75499.63,
+     "amount_group": 11429.999999999985
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "dea55966-18a7-4195-93f1-cab7175ddf34",
+     "lines": 2,
+     "debits": 132996.91,
+     "credits": 123996.91,
+     "amount_group": 6750.0
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "c3f0488c-51d9-4020-80a8-a1097d982807",
+     "lines": 2,
+     "debits": 2083.82,
+     "credits": 0.0,
+     "amount_group": 1562.8650000000002
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "ac5d8e49-a20c-4546-9c80-f39a92fab87e",
+     "lines": 3,
+     "debits": 1392.18,
+     "credits": 400.52,
+     "amount_group": 1259.4082
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "a472112f-a490-453b-be91-f269cf817741",
+     "lines": 2,
+     "debits": 3809.97,
+     "credits": 3089.97,
+     "amount_group": 540.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "152c5084-b808-0694-cd94-b82e91f9e054",
+     "lines": 4,
+     "debits": 2060.44,
+     "credits": 1700.44,
+     "amount_group": 457.20000000000005
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "aab350ba-330a-4ad2-b145-9017df9926d4",
+     "lines": 6,
+     "debits": 55727.32,
+     "credits": 55367.32000000001,
+     "amount_group": 270.0
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "deb903a0-0523-4892-96b3-34d926328a33",
+     "lines": 2,
+     "debits": 973319.57,
+     "credits": 973139.57,
+     "amount_group": 135.0
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "6a00ef40-e8ec-4c9d-89b1-2c3440301a67",
+     "lines": 2,
+     "debits": 4769.34,
+     "credits": 4679.34,
+     "amount_group": 90.0
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "8dedf769-ba57-437d-9dd0-27cc91d393e4",
+     "lines": 2,
+     "debits": 1370.97,
+     "credits": 1379.07,
+     "amount_group": -8.909999999999854
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "b3257fa2-49a6-0152-c2b5-62630b9268aa",
+     "lines": 2,
+     "debits": 6764.75,
+     "credits": 6767.45,
+     "amount_group": -2.024999999999636
+    },
+    {
+     "entity_code": "1000",
+     "document_id": "9febe9b6-fe9f-4461-a8c1-7a0f202a19b6",
+     "lines": 2,
+     "debits": 513.52,
+     "credits": 515.32,
+     "amount_group": -1.8000000000000682
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "867b040e-552b-0571-d6b1-acf8989b2a9e",
+     "lines": 3,
+     "debits": 10806.42,
+     "credits": 10808.22,
+     "amount_group": -2.285999999998239
+    },
+    {
+     "entity_code": "3000",
+     "document_id": "0b4f4acc-78f7-406c-a70d-ca9a29921491",
+     "lines": 19,
+     "debits": 39376.869999999995,
+     "credits": 39376.42,
+     "amount_group": 0.3374999999987267
+    }
+   ],
+   "trace_id": "6055e43d4ae74596a13db3a4e61a1200",
+   "insufficient_data": false
+  },
+  {
+   "id": "period_end",
+   "title": "Value concentrated in the last days of the period",
+   "severity": "medium",
+   "explanation": "A close that happens in the final seventy-two hours is a close nobody had time to review. This shows which entities push their manual value to the wire.",
+   "exception_count": 3,
+   "value_at_risk": 4848641541.009115,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "tail_share",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "1000",
+     "tail_share": 0.2568037201814976,
+     "amount_group": 1808800160.3615446
+    },
+    {
+     "entity_code": "3000",
+     "tail_share": 0.2322041936937098,
+     "amount_group": 1143131700.9208605
+    },
+    {
+     "entity_code": "2100",
+     "tail_share": 0.22020110945646862,
+     "amount_group": 1896709679.7267094
+    }
+   ],
+   "trace_id": "e445b031f20248f8b5b0f785b462297d",
+   "insufficient_data": false
+  },
+  {
+   "id": "post_close",
+   "title": "Entries booked after the period was closed",
+   "severity": "medium",
+   "explanation": "Postings made into a period after it had been shut. Some are legitimate; a concentration of them is where a late adjustment hides from review.",
+   "exception_count": 24,
+   "value_at_risk": 399182488.44055736,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "document_type",
+    "documents",
+    "lines",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "2100",
+     "document_type": "DR",
+     "documents": 124,
+     "lines": 530,
+     "amount_group": 70268475.18540001
+    },
+    {
+     "entity_code": "2000",
+     "document_type": "DR",
+     "documents": 129,
+     "lines": 486,
+     "amount_group": 69324804.428
+    },
+    {
+     "entity_code": "1000",
+     "document_type": "DR",
+     "documents": 114,
+     "lines": 652,
+     "amount_group": 68287257.26
+    },
+    {
+     "entity_code": "3000",
+     "document_type": "KR",
+     "documents": 83,
+     "lines": 285,
+     "amount_group": 41862379.905
+    },
+    {
+     "entity_code": "1000",
+     "document_type": "HR",
+     "documents": 35,
+     "lines": 101,
+     "amount_group": 18607697.516423825
+    },
+    {
+     "entity_code": "1000",
+     "document_type": "KR",
+     "documents": 88,
+     "lines": 336,
+     "amount_group": 16485633.3
+    },
+    {
+     "entity_code": "2100",
+     "document_type": "KR",
+     "documents": 103,
+     "lines": 428,
+     "amount_group": 15687262.529399998
+    },
+    {
+     "entity_code": "2000",
+     "document_type": "KR",
+     "documents": 84,
+     "lines": 306,
+     "amount_group": 15312994.4912837
+    },
+    {
+     "entity_code": "3000",
+     "document_type": "DR",
+     "documents": 103,
+     "lines": 406,
+     "amount_group": 14765676.855946625
+    },
+    {
+     "entity_code": "2000",
+     "document_type": "SA",
+     "documents": 43,
+     "lines": 124,
+     "amount_group": 14193589.014000002
+    },
+    {
+     "entity_code": "3000",
+     "document_type": "SA",
+     "documents": 60,
+     "lines": 180,
+     "amount_group": 11258983.275164876
+    },
+    {
+     "entity_code": "1000",
+     "document_type": "AA",
+     "documents": 22,
+     "lines": 109,
+     "amount_group": 10968678.508035263
+    },
+    {
+     "entity_code": "2000",
+     "document_type": "HR",
+     "documents": 28,
+     "lines": 84,
+     "amount_group": 8584644.589361358
+    },
+    {
+     "entity_code": "2100",
+     "document_type": "SA",
+     "documents": 50,
+     "lines": 159,
+     "amount_group": 5152055.405800001
+    },
+    {
+     "entity_code": "1000",
+     "document_type": "SA",
+     "documents": 69,
+     "lines": 282,
+     "amount_group": 4642939.864741679
+    },
+    {
+     "entity_code": "2100",
+     "document_type": "HR",
+     "documents": 28,
+     "lines": 81,
+     "amount_group": 4242576.147799999
+    },
+    {
+     "entity_code": "3000",
+     "document_type": "HR",
+     "documents": 26,
+     "lines": 75,
+     "amount_group": 2991054.4200000004
+    },
+    {
+     "entity_code": "3000",
+     "document_type": "AA",
+     "documents": 24,
+     "lines": 249,
+     "amount_group": 2456890.92
+    },
+    {
+     "entity_code": "2000",
+     "document_type": "AA",
+     "documents": 16,
+     "lines": 58,
+     "amount_group": 1681816.8620000002
+    },
+    {
+     "entity_code": "3000",
+     "document_type": "WE",
+     "documents": 1,
+     "lines": 2,
+     "amount_group": 1000565.0249999999
+    },
+    {
+     "entity_code": "2100",
+     "document_type": "AA",
+     "documents": 12,
+     "lines": 89,
+     "amount_group": 800029.3372
+    },
+    {
+     "entity_code": "2100",
+     "document_type": "KZ",
+     "documents": 1,
+     "lines": 2,
+     "amount_group": 254000.0
+    },
+    {
+     "entity_code": "2000",
+     "document_type": "WE",
+     "documents": 1,
+     "lines": 2,
+     "amount_group": 220000.00000000003
+    },
+    {
+     "entity_code": "1000",
+     "document_type": "DZ",
+     "documents": 1,
+     "lines": 2,
+     "amount_group": 132483.6
+    }
+   ],
+   "trace_id": "4a60183d329f479b840d32c5829131c9",
+   "insufficient_data": false
+  },
+  {
+   "id": "round_numbers",
+   "title": "Suspiciously round amounts",
+   "severity": "medium",
+   "explanation": "Real transactions rarely land on an exact multiple of a hundred thousand. Estimates, accruals and fabrications do.",
+   "exception_count": 743,
+   "value_at_risk": 296966000.0,
+   "currency": "USD",
+   "columns": [
+    "entity_code",
+    "document_id",
+    "line_number",
+    "gl_account",
+    "account",
+    "posting_date",
+    "is_manual",
+    "amount_group"
+   ],
+   "sample": [
+    {
+     "entity_code": "2000",
+     "document_id": "88d37b18-44c0-4a04-8143-18dd7370608e",
+     "line_number": 2,
+     "gl_account": 100590,
+     "account": "Fixed Assets 12",
+     "posting_date": "2024-12-05",
+     "is_manual": true,
+     "amount_group": -110000000.00000001
+    },
+    {
+     "entity_code": "2000",
+     "document_id": "88d37b18-44c0-4a04-8143-18dd7370608e",
+     "line_number": 1,
+     "gl_account": 500520,
+     "account": "Selling Expenses 8",
+     "posting_date": "2024-12-05",
+     "is_manual": true,
+     "amount_group": 110000000.00000001
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2d489145-2954-0abb-faa6-b17f34061af6",
+     "line_number": 1,
+     "gl_account": 1410,
+     "account": "Finished Goods",
+     "posting_date": "2024-03-04",
+     "is_manual": true,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "eed5ba52-e45b-41db-a6e6-c2754515e5db",
+     "line_number": 1,
+     "gl_account": 100130,
+     "account": "Accounts Receivable 2",
+     "posting_date": "2024-03-23",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "fb892071-19d6-0691-dca6-3f259e6486c6",
+     "line_number": 1,
+     "gl_account": 400230,
+     "account": "Product Revenue 24",
+     "posting_date": "2024-11-05",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "70081ff2-db2d-41c3-96c0-ad04bd3bf7d1",
+     "line_number": 2,
+     "gl_account": 400540,
+     "account": "Service Revenue 23",
+     "posting_date": "2025-01-05",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6b16ada0-4945-0233-d664-9be9fe4d47a9",
+     "line_number": 1,
+     "gl_account": 500030,
+     "account": "COGS 4",
+     "posting_date": "2024-11-17",
+     "is_manual": true,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "13bfef0a-d509-0f24-ff84-696090b62f89",
+     "line_number": 1,
+     "gl_account": 400070,
+     "account": "Product Revenue 8",
+     "posting_date": "2024-07-23",
+     "is_manual": true,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "57905372-c7cc-4f7f-b1e9-a5ab4c84864b",
+     "line_number": 1,
+     "gl_account": 2900,
+     "account": "GR/IR Clearing",
+     "posting_date": "2024-07-30",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "66e84f09-fe82-43ce-9944-bb79871b4994",
+     "line_number": 2,
+     "gl_account": 6205,
+     "account": "Pension Expense",
+     "posting_date": "2024-03-25",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "ee3e260b-9fb1-47c9-a1cb-bfe550821ed7",
+     "line_number": 1,
+     "gl_account": 100030,
+     "account": "Cash 4",
+     "posting_date": "2024-01-20",
+     "is_manual": true,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2a5dba9c-d68e-4289-b4bb-b60b93dfe436",
+     "line_number": 2,
+     "gl_account": 1600,
+     "account": "Construction in Progress",
+     "posting_date": "2024-10-30",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6e842a57-dd99-4681-92e1-ea702b3635f4",
+     "line_number": 1,
+     "gl_account": 4500,
+     "account": "Intercompany Revenue",
+     "posting_date": "2024-06-09",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "c1dd01f0-441e-4fa3-9a6f-1963d00e2bcc",
+     "line_number": 2,
+     "gl_account": 100490,
+     "account": "Fixed Assets 2",
+     "posting_date": "2024-05-18",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "e1cf53b4-5dd9-43fe-aed5-ea3293d59c18",
+     "line_number": 1,
+     "gl_account": 400670,
+     "account": "Other Income 4",
+     "posting_date": "2024-09-28",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "b38a05f1-0f8a-02b2-fc90-bc77c186dd54",
+     "line_number": 2,
+     "gl_account": 500490,
+     "account": "Selling Expenses 5",
+     "posting_date": "2024-10-06",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "db60be00-22ef-4607-b1af-b25afa3135bb",
+     "line_number": 1,
+     "gl_account": 200650,
+     "account": "Tax Liabilities 6",
+     "posting_date": "2024-04-28",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "928fcde2-6f02-0182-df8a-da0df8cfd567",
+     "line_number": 2,
+     "gl_account": 400160,
+     "account": "Product Revenue 17",
+     "posting_date": "2024-12-01",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "6f55d12f-0c1c-4d86-b80d-2d4e4c99d3ef",
+     "line_number": 2,
+     "gl_account": 100010,
+     "account": "Cash 2",
+     "posting_date": "2024-03-14",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "05925e53-5ca3-4168-8567-899cf36e354a",
+     "line_number": 1,
+     "gl_account": 400330,
+     "account": "Service Revenue 2",
+     "posting_date": "2024-10-26",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2e277dbc-e07e-4447-8e1f-e5dbdc558e35",
+     "line_number": 2,
+     "gl_account": 3510,
+     "account": "OCI \u2014 Cash Flow Hedge Reserve",
+     "posting_date": "2024-01-29",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "d9ac4ae7-954c-475b-82c4-2f4aae95a86b",
+     "line_number": 1,
+     "gl_account": 500590,
+     "account": "Selling Expenses 15",
+     "posting_date": "2024-06-13",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "edaa54c2-a43d-45e9-be3b-214989ac600a",
+     "line_number": 1,
+     "gl_account": 100310,
+     "account": "Inventory 4",
+     "posting_date": "2024-01-06",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "d8a32d1f-8f30-4379-be43-55026a1589fa",
+     "line_number": 4,
+     "gl_account": 1555,
+     "account": "Computer Hardware",
+     "posting_date": "2024-08-18",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "c0ffb876-1f54-475f-9a2e-b77f1291567c",
+     "line_number": 1,
+     "gl_account": 100220,
+     "account": "Accounts Receivable 11",
+     "posting_date": "2024-03-31",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "afd1f177-9c6f-4648-a3b3-09b851fa6235",
+     "line_number": 2,
+     "gl_account": 400710,
+     "account": "Other Income 8",
+     "posting_date": "2024-11-17",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "f9122b51-8b11-4d13-8a6e-5790ef3edec5",
+     "line_number": 1,
+     "gl_account": 100350,
+     "account": "Inventory 8",
+     "posting_date": "2024-01-28",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "bf783a6a-23ca-4feb-b67b-09a0cf0dad18",
+     "line_number": 1,
+     "gl_account": 300220,
+     "account": "APIC 3",
+     "posting_date": "2024-11-17",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "1e287755-e712-4fa7-a5ed-f4145e526380",
+     "line_number": 3,
+     "gl_account": 500990,
+     "account": "Other Expenses 5",
+     "posting_date": "2024-05-18",
+     "is_manual": true,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "a04021cb-13aa-4d47-b8b9-e7a5c552ae43",
+     "line_number": 1,
+     "gl_account": 3710,
+     "account": "Dividends Declared",
+     "posting_date": "2024-09-14",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "a92bcd12-4050-4475-91d9-e447d854990e",
+     "line_number": 2,
+     "gl_account": 500030,
+     "account": "COGS 4",
+     "posting_date": "2024-02-12",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "a04021cb-13aa-4d47-b8b9-e7a5c552ae43",
+     "line_number": 2,
+     "gl_account": 100620,
+     "account": "Fixed Assets 15",
+     "posting_date": "2024-09-14",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "f2cbc171-5515-455f-8e93-4caa452e0c11",
+     "line_number": 2,
+     "gl_account": 500630,
+     "account": "Admin Expenses 4",
+     "posting_date": "2024-05-26",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "d2e13ea6-50a3-467b-93e2-55ddac52776e",
+     "line_number": 2,
+     "gl_account": 9100,
+     "account": "Payroll Clearing",
+     "posting_date": "2024-06-16",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "08cf455a-5801-4e8b-a924-468931d04fb7",
+     "line_number": 2,
+     "gl_account": 100080,
+     "account": "Cash 9",
+     "posting_date": "2024-04-26",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2a5a31f4-bb20-4d4f-9e52-f97d042f0ab0",
+     "line_number": 2,
+     "gl_account": 500610,
+     "account": "Admin Expenses 2",
+     "posting_date": "2024-05-08",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "ba01a021-4a67-4888-a1ab-5ffe1f7975e2",
+     "line_number": 2,
+     "gl_account": 500920,
+     "account": "Tax Expense 3",
+     "posting_date": "2024-09-30",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "8bf252c3-f5fe-4cfe-a97c-335fba8bd43f",
+     "line_number": 2,
+     "gl_account": 2460,
+     "account": "Derivative Liability",
+     "posting_date": "2024-12-30",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "a6ea3cf4-9864-4f77-8ccc-7939f4c4fd12",
+     "line_number": 1,
+     "gl_account": 500700,
+     "account": "Admin Expenses 11",
+     "posting_date": "2024-03-13",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "65bf8319-069e-40e9-945e-7b4e222df3fe",
+     "line_number": 1,
+     "gl_account": 200160,
+     "account": "Accounts Payable 17",
+     "posting_date": "2024-04-28",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3ab7a4b0-9f7b-4770-92ba-03278553b651",
+     "line_number": 1,
+     "gl_account": 400560,
+     "account": "Interest Income 1",
+     "posting_date": "2024-03-03",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "9d2fb35f-8bfd-468e-bbb1-18f334c12351",
+     "line_number": 3,
+     "gl_account": 300020,
+     "account": "Common Stock 3",
+     "posting_date": "2024-04-11",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "c0ca9ba7-3d51-40ce-8dcf-8c48aa9c942b",
+     "line_number": 2,
+     "gl_account": 400160,
+     "account": "Product Revenue 17",
+     "posting_date": "2024-11-20",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "2cfd65a0-207c-4142-ad54-3a01ea4a17eb",
+     "line_number": 2,
+     "gl_account": 100080,
+     "account": "Cash 9",
+     "posting_date": "2024-02-04",
+     "is_manual": true,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "a6ea3cf4-9864-4f77-8ccc-7939f4c4fd12",
+     "line_number": 2,
+     "gl_account": 2900,
+     "account": "GR/IR Clearing",
+     "posting_date": "2024-03-13",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "580c7d1b-0ae8-450c-a09f-af8e0092cc69",
+     "line_number": 6,
+     "gl_account": 200330,
+     "account": "Short-Term Debt 4",
+     "posting_date": "2024-01-30",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "8815bfbb-7293-4799-880a-c2ac287a6187",
+     "line_number": 2,
+     "gl_account": 1000,
+     "account": "Cash and Cash Equivalents",
+     "posting_date": "2024-07-11",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "1a1c60b4-048c-4f45-a3a4-e1679cc55990",
+     "line_number": 3,
+     "gl_account": 3710,
+     "account": "Dividends Declared",
+     "posting_date": "2024-06-30",
+     "is_manual": false,
+     "amount_group": -127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3c143a91-e456-4e52-af7c-15b0ffd37360",
+     "line_number": 1,
+     "gl_account": 6850,
+     "account": "Provision Expense",
+     "posting_date": "2024-05-03",
+     "is_manual": false,
+     "amount_group": 127000.0
+    },
+    {
+     "entity_code": "2100",
+     "document_id": "3c143a91-e456-4e52-af7c-15b0ffd37360",
+     "line_number": 2,
+     "gl_account": 200420,
+     "account": "Long-Term Debt 3",
+     "posting_date": "2024-05-03",
+     "is_manual": false,
+     "amount_group": -127000.0
+    }
+   ],
+   "trace_id": "873e30985e8145a395a589dfcd902cdd",
+   "insufficient_data": false
+  }
+ ],
  "verification": [
   {
    "id": "D1",
@@ -558,7 +2648,7 @@
    "status": "pass",
    "detail": "648,801 lines, 174,944 documents, 4 entities, 14 fiscal periods",
    "evidence": "select count(*) lines, count(distinct document_id) docs, count(distinct company_code) entities, count(distinct fiscal_year || '-' || lpad(fiscal_period::varchar, 2, '0')) periods from je_raw",
-   "ms": 24.4
+   "ms": 23.7
   },
   {
    "id": "D2",
@@ -567,7 +2657,7 @@
    "status": "pass",
    "detail": "174,923 of 174,944 documents balance (99.988%). 21 do not.",
    "evidence": "select count(*) documents, sum((abs(d - c) < 0.01)::int) balanced from (select document_id, sum(debit_amount) d, sum(credit_amount) c from je_raw group by 1)",
-   "ms": 42.8
+   "ms": 27.5
   },
   {
    "id": "D3",
@@ -576,7 +2666,7 @@
    "status": "info",
    "detail": "local_amount = debit - credit on 79.67% of lines, its sign-flipped form on 8.68%, x exchange_rate on 77.09%. 11.65% fit no form \u2014 metrics are built on debit/credit (D001).",
    "evidence": "select avg((abs(local_amount - (debit_amount - credit_amount)) < 0.01)::int) h_net, avg((abs(local_amount + (debit_amount - credit_amount)) < 0.01)::int) h_flip, avg((abs(local_amount - (debit_amount - credit_amount) * exchange_rate) < 0.01)::int) h_times from je_raw",
-   "ms": 30.6
+   "ms": 26.4
   },
   {
    "id": "D4",
@@ -585,7 +2675,7 @@
    "status": "info",
    "detail": "34 of 45 columns usable. 11 above 90% null: approver, assignment, auxiliary_account_label, auxiliary_account_number, lettrage, lettrage_date, predecessor_line_id, tax_code, trading_partner, transaction_amount, value_date",
    "evidence": "select col, nn from (select 'document_id' col, count(\"document_id\") nn from je_raw union all select 'company_code' col, count(\"company_code\") nn from je_raw union all select 'fiscal_year' col, count(\"fiscal_year\") nn from je_raw union all select 'fiscal_period' col, count(\"fiscal_period\") nn from je_raw union all select 'posting_date' col, count(\"posting_date\") nn from je_raw union all select 'document_date' col, count(\"document_date\") nn from je_raw union all select 'document_type' col, count(\"document_type\") nn from je_raw union all select 'currency' col, count(\"currency\") nn from je_raw union all select 'exchange_rate' col, count(\"exchange_rate\") nn from je_raw union all select 'reference' col, count(\"reference\") nn from je_raw union all select 'header_text' col, count(\"header_text\") nn from je_raw union all select 'created_by' col, count(\"created_by\") nn from je_raw union all select 'source' col, count(\"source\") nn from je_raw union all select 'business_process' col, count(\"business_process\") nn from je_raw union all select 'ledger' col, count(\"ledger\") nn from je_raw union all select 'line_number' col, count(\"line_number\") nn from je_raw union all select 'gl_account' col, count(\"gl_account\") nn from je_raw union all select 'debit_amount' col, count(\"debit_amount\") nn from je_raw union all select 'credit_amount' col, count(\"credit_amount\") nn from je_raw union all select 'local_amount' col, count(\"local_amount\") nn from je_raw union all select 'transaction_amount' col, count(\"transaction_amount\") nn from je_raw union all select 'cost_center' col, count(\"cost_center\") nn from je_raw union all select 'profit_center' col, count(\"profit_center\") nn from je_raw union all select 'business_unit' col, count(\"business_unit\") nn from je_raw union all select 'line_text' col, count(\"line_text\") nn from je_raw union all select 'auxiliary_account_number' col, count(\"auxiliary_account_number\") nn from je_raw union all select 'auxiliary_account_label' col, count(\"auxiliary_account_label\") nn from je_raw union all select 'lettrage' col, count(\"lettrage\") nn from je_raw union all select 'lettrage_date' col, count(\"lettrage_date\") nn from je_raw union all select 'is_manual' col, count(\"is_manual\") nn from je_raw union all select 'is_post_close' col, count(\"is_post_close\") nn from je_raw union all select 'source_system' col, count(\"source_system\") nn from je_raw union all select 'approver' col, count(\"approver\") nn from je_raw union all select 'account_description' col, count(\"account_description\") nn from je_raw union all select 'financial_statement_category' col, count(\"financial_statement_category\") nn from je_raw union all select 'assignment' col, count(\"assignment\") nn from je_raw union all select 'value_date' col, count(\"value_date\") nn from je_raw union all select 'tax_code' col, count(\"tax_code\") nn from je_raw union all select 'transaction_id' col, count(\"transaction_id\") nn from je_raw union all select 'account_class' col, count(\"account_class\") nn from je_raw union all select 'account_class_name' col, count(\"account_class_name\") nn from je_raw union all select 'account_sub_class' col, count(\"account_sub_class\") nn from je_raw union all select 'account_sub_class_name' col, count(\"account_sub_class_name\") nn from je_raw union all select 'predecessor_line_id' col, count(\"predecessor_line_id\") nn from je_raw union all select 'trading_partner' col, count(\"trading_partner\") nn from je_raw)",
-   "ms": 44.7
+   "ms": 37.8
   },
   {
    "id": "S1",
@@ -594,7 +2684,7 @@
    "status": "pass",
    "detail": "NONE FOUND. je_raw holds 45 columns, none of them is_fraud, is_anomaly, fraud_type, anomaly_type",
    "evidence": "DESCRIBE je_raw -> document_id, company_code, fiscal_year, fiscal_period, posting_date, document_date, document_type, currency, exchange_rate, reference, header_text, created_by, source, business_process, ledger, line_number, gl_account, debit_amount, credit_amount, local_amount, transaction_amount, cost_center, profit_center, business_unit, line_text, auxiliary_account_number, auxiliary_account_label, lettrage, lettrage_date, is_manual, is_post_close, source_system, approver, account_description, financial_statement_category, assignment, value_date, tax_code, transaction_id, account_class, account_class_name, account_sub_class, account_sub_class_name, predecessor_line_id, trading_partner",
-   "ms": 21.5
+   "ms": 15.5
   },
   {
    "id": "S2",
@@ -603,93 +2693,135 @@
    "status": "pass",
    "detail": "648,801 label rows sealed. SHA-256 16d8fa7c9026cc98... Plus 5 quarantined label files from the extract.",
    "evidence": "/Volumes/Callum_SSD/dev_projects/cfo_demo/data/sealed/labels.parquet sha256=16d8fa7c9026cc981cd77c9a10acf380bb55b15ad4169acaf786b1c94096919e | /Volumes/Callum_SSD/dev_projects/cfo_demo/data/sealed/labels_raw -> anomaly_labels.csv, anomaly_labels.json, anomaly_labels.jsonl, anomaly_labels_summary.json, fraud_red_flags.json",
-   "ms": 24.8
+   "ms": 35.3
   },
   {
    "id": "S3",
    "group": "The seal",
    "label": "Sealed file access log \u2014 has anything but validate.py opened it?",
    "status": "pass",
-   "detail": "Never opened. 99 run-log events, none of them a read of data/sealed/ by anything but fincon.validate.",
+   "detail": "Never opened. 103 run-log events, none of them a read of data/sealed/ by anything but fincon.validate.",
    "evidence": "grep seal.access out/logs/run.ndjson",
-   "ms": 1.5
+   "ms": 0.4
   },
   {
    "id": "B1",
    "group": "What's been built",
    "label": "Metrics registered",
-   "status": "empty",
-   "detail": "No metrics registered yet.",
-   "evidence": "fincon.registry.CATALOGUE.metrics",
-   "ms": 1.3
+   "status": "pass",
+   "detail": "5 figure blocks: balance_sheet, bridge, consolidation, headline, income_statement",
+   "evidence": "make cube",
+   "ms": 1.4
   },
   {
    "id": "B2",
    "group": "What's been built",
    "label": "Controls registered",
-   "status": "empty",
-   "detail": "No controls registered yet.",
-   "evidence": "fincon.registry.CATALOGUE.controls",
-   "ms": 0.0
+   "status": "pass",
+   "detail": "7 controls defined: suspense, duplicates, unbalanced, material_manual, post_close, period_end, round_numbers",
+   "evidence": "fincon.findings.CONTROLS",
+   "ms": 0.8
   },
   {
    "id": "B3",
    "group": "What's been built",
    "label": "Dashboard panels present",
-   "status": "empty",
-   "detail": "No dashboard panels written yet.",
-   "evidence": "ls app/src/panels",
-   "ms": 1.1
+   "status": "pass",
+   "detail": "5 panels: Consolidation, Findings, Masthead, ShowWorkings, VerificationBlock",
+   "evidence": "ls app/src/components",
+   "ms": 0.8
   },
   {
    "id": "B4",
    "group": "What's been built",
    "label": "Exceptions found",
-   "status": "empty",
-   "detail": "No exceptions found \u2014 nothing has been run.",
+   "status": "pass",
+   "detail": "1,689 exceptions across 7 controls.",
    "evidence": "ls out/exceptions",
-   "ms": 0.3
+   "ms": 1.6
   },
   {
    "id": "B5",
    "group": "What's been built",
    "label": "Frozen evidence commit",
    "status": "empty",
-   "detail": "Not yet frozen. HEAD is: 6a2f608 docs: add BUILD_SPEC.md, the single-pass build instruction",
+   "detail": "Not yet frozen. HEAD is: 76eb84b docs: STATUS.md \u2014 what is built, what is not, and how to test it",
    "evidence": "git log --oneline -1 --grep \"frozen prior to label reveal\"",
-   "ms": 63.5
+   "ms": 35.2
   }
  ],
  "receipts": {
-  "6b958187363c438da333e8e7cc29dc89": {
+  "c89a62905d3544ccafe18195204f5935": {
    "sql": "with per_period as ( select period, account_category, any_value(pre_elimination_total) as shipped, sum(entity_amount * case entity_code when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end) as corrected from cons_shipped group by period, account_category ) select (select count(*) from per_period) as line_items, (select count(distinct entity_code) from cons_shipped) as entities, (select count(distinct account_category) from cons_shipped) as categories, (select sum(abs(elimination_adjustments)) from cons_shipped) as eliminations, sum(abs(corrected)) - sum(abs(shipped)) as fx_error from per_period",
-   "duration_ms": 10.38,
+   "duration_ms": 14.54,
    "row_count": 1,
    "caller": "fincon.cube.headline"
   },
-  "7e43fe74c186433da162b0327fde99ba": {
+  "7f1241066d0e4c2290b2116da24d7606": {
    "sql": "with per_period as ( -- pre_elimination_total is stated once per period per category, so it is -- collapsed with any_value INSIDE the period grain and only then summed. select period, account_category, any_value(pre_elimination_total) as shipped, any_value(elimination_adjustments) as eliminations, sum(entity_amount * case entity_code when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end) as corrected from cons_shipped group by period, account_category ) select account_category, sum(shipped) as shipped, sum(corrected) as corrected, sum(corrected - shipped) as variance, sum(abs(eliminations)) as eliminations from per_period group by account_category order by abs(sum(corrected - shipped)) desc",
-   "duration_ms": 2.84,
+   "duration_ms": 4.49,
    "row_count": 18,
    "caller": "fincon.cube.consolidation"
   },
-  "dd3c485e8f464f2e943e406350200ec9": {
+  "2fe749bb728c44c9a2e91caed0f3526f": {
    "sql": "select entity_code, sum(entity_amount) as local_sum, sum(entity_amount * case entity_code when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end) as group_amount from cons_shipped group by entity_code order by entity_code",
-   "duration_ms": 0.43,
+   "duration_ms": 0.46,
    "row_count": 4,
    "caller": "fincon.cube.bridge"
   },
-  "6f3a143db50f45eba5481a36aca530fb": {
+  "9fa70bffb9e4469e989f8520257b7929": {
    "sql": "select line_code, any_value(label) as label, any_value(section) as section, any_value(sort_order) as sort_order, any_value(indent_level) as indent_level, any_value(is_total) as is_total, sum(case when entity_code = '1000' then amount end) as e1000, sum(case when entity_code = '2000' then amount end) as e2000, sum(case when entity_code = '2100' then amount end) as e2100, sum(case when entity_code = '3000' then amount end) as e3000 from stmt_line where statement_type = ? and fiscal_period = ? and fiscal_year = ? group by line_code order by any_value(sort_order)",
-   "duration_ms": 1.79,
+   "duration_ms": 2.69,
    "row_count": 16,
    "caller": "fincon.cube.statement"
   },
-  "1e2ea9c1b20e4a6098ecdbd946c22dfa": {
+  "1729e1cd79d4454991eab73c0861632d": {
    "sql": "select line_code, any_value(label) as label, any_value(section) as section, any_value(sort_order) as sort_order, any_value(indent_level) as indent_level, any_value(is_total) as is_total, sum(case when entity_code = '1000' then amount end) as e1000, sum(case when entity_code = '2000' then amount end) as e2000, sum(case when entity_code = '2100' then amount end) as e2100, sum(case when entity_code = '3000' then amount end) as e3000 from stmt_line where statement_type = ? and fiscal_period = ? and fiscal_year = ? group by line_code order by any_value(sort_order)",
-   "duration_ms": 0.65,
+   "duration_ms": 0.64,
    "row_count": 13,
    "caller": "fincon.cube.statement"
+  },
+  "acee27b978284759923bf85a370d2fd2": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, gl_account, any_value(account_description) as account, count(*) as lines, sum(signed_amount_group) as amount_group from fj where category = 'suspense' group by entity_code, gl_account order by abs(sum(signed_amount_group)) desc",
+   "duration_ms": 23.48,
+   "row_count": 20,
+   "caller": "fincon.findings.run"
+  },
+  "2449247655c4435eb921a21fffee6ec7": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, gl_account, posting_date, count(distinct document_id) as documents, string_agg(distinct document_id, ', ') as document_ids, any_value(abs(signed_amount_group)) as unit_amount, any_value(abs(signed_amount_group)) * (count(distinct document_id) - 1) as amount_group from fj where abs(signed_amount_group) >= 100000 group by entity_code, gl_account, posting_date, abs(signed_amount_group) having count(distinct document_id) > 1 order by any_value(abs(signed_amount_group)) * (count(distinct document_id) - 1) desc",
+   "duration_ms": 29.59,
+   "row_count": 539,
+   "caller": "fincon.findings.run"
+  },
+  "6055e43d4ae74596a13db3a4e61a1200": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, document_id, count(*) as lines, sum(debit_amount) as debits, sum(credit_amount) as credits, sum(signed_amount_group) as amount_group from fj group by entity_code, document_id having abs(sum(debit_amount) - sum(credit_amount)) >= 0.01 order by abs(sum(debit_amount) - sum(credit_amount)) desc",
+   "duration_ms": 11.87,
+   "row_count": 21,
+   "caller": "fincon.findings.run"
+  },
+  "1700b513b9894c018c4656d09895f44d": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, document_id, line_number, gl_account, any_value(account_description) as account, posting_date, created_by, sum(signed_amount_group) as amount_group from fj where is_manual group by entity_code, document_id, line_number, gl_account, posting_date, created_by having abs(sum(signed_amount_group)) >= 10000000 order by abs(sum(signed_amount_group)) desc",
+   "duration_ms": 14.99,
+   "row_count": 339,
+   "caller": "fincon.findings.run"
+  },
+  "4a60183d329f479b840d32c5829131c9": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, document_type, count(distinct document_id) as documents, count(*) as lines, sum(abs(signed_amount_group)) as amount_group from fj where is_post_close group by entity_code, document_type order by sum(abs(signed_amount_group)) desc",
+   "duration_ms": 3.76,
+   "row_count": 24,
+   "caller": "fincon.findings.run"
+  },
+  "e445b031f20248f8b5b0f785b462297d": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, sum(case when day(posting_date) >= day(last_day(posting_date)) - 2 then abs(signed_amount_group) else 0 end) / nullif(sum(abs(signed_amount_group)), 0) as tail_share, sum(case when day(posting_date) >= day(last_day(posting_date)) - 2 then abs(signed_amount_group) else 0 end) as amount_group from fj where is_manual group by entity_code having sum(case when day(posting_date) >= day(last_day(posting_date)) - 2 then abs(signed_amount_group) else 0 end) / nullif(sum(abs(signed_amount_group)), 0) >= 0.2 order by 2 desc",
+   "duration_ms": 4.52,
+   "row_count": 3,
+   "caller": "fincon.findings.run"
+  },
+  "873e30985e8145a395a589dfcd902cdd": {
+   "sql": "with fj as ( select company_code::varchar as entity_code, document_id, line_number, gl_account, account_description, financial_statement_category as category, posting_date, document_date, document_type, reference, created_by, is_manual, is_post_close, debit_amount, credit_amount, debit_amount - credit_amount as signed_amount, (debit_amount - credit_amount) * case company_code::varchar when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end as signed_amount_group from je_raw where fiscal_year = 2024 ) select entity_code, document_id, line_number, gl_account, any_value(account_description) as account, posting_date, is_manual, sum(signed_amount_group) as amount_group from fj where abs(signed_amount) > 0 and abs(signed_amount) % 100000 = 0 group by entity_code, document_id, line_number, gl_account, posting_date, is_manual order by abs(sum(signed_amount_group)) desc",
+   "duration_ms": 7.2,
+   "row_count": 743,
+   "caller": "fincon.findings.run"
   }
  }
 }

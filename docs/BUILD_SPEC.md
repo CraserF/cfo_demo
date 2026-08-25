@@ -24,7 +24,7 @@ consolidation, the corrected one, and the bridge between them — the work a BI 
 six weeks for.
 
 Then, as the supporting act: the same tool ran seven controls over 648,801 journal lines and
-found 192.4m sitting in suspense, 371.2m of duplicate postings, and 21 documents that do not
+found 319.7m sitting in suspense, 371.2m of duplicate postings, and 21 documents that do not
 balance (FINDINGS F3). Broken controls are a **feature of the story** — they are what the
 CFO can act on.
 

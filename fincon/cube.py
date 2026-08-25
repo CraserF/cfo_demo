@@ -14,6 +14,7 @@ import subprocess
 from typing import Any
 
 from fincon import config
+from fincon import findings as findings_mod
 from fincon.db import LoggedConnection, Result, connect
 
 CUBE_PATH = config.ROOT / "app" / "src" / "data" / "cube.json"
@@ -154,6 +155,24 @@ def verification() -> list[dict]:
     ]
 
 
+def _write_exception_sets(findings: list[dict]) -> list[dict]:
+    """Full exception sets land on disk; only the sample travels in the cube.
+
+    Check B4 reads this directory, so "exceptions found" reports what was actually
+    produced rather than what the cube happened to inline.
+    """
+    config.EXCEPTIONS_DIR.mkdir(parents=True, exist_ok=True)
+    for f in findings:
+        (config.EXCEPTIONS_DIR / f"{f['id']}.json").write_text(
+            json.dumps(
+                {k: v for k, v in f.items() if k != "sample"} | {"sample": f["sample"]},
+                indent=1,
+                default=str,
+            )
+        )
+    return findings
+
+
 def _label_keys(node: Any) -> set[str]:
     """Every label-column name used as a dict key anywhere in the cube."""
     found: set[str] = set()
@@ -227,6 +246,10 @@ def build() -> dict:
             "bridge": bridge(con),
             "balance_sheet": statement(con, "balance_sheet", 12),
             "income_statement": statement(con, "income_statement", 12),
+            "findings": _write_exception_sets(sorted(
+                (findings_mod.run(con, spec) for spec in findings_mod.CONTROLS),
+                key=lambda f: (f["severity"] != "high", -abs(f["value_at_risk"])),
+            )),
             "verification": verification(),
         }
     cube["receipts"] = receipts(cube)
@@ -238,7 +261,7 @@ def build() -> dict:
     if leaked:
         raise RuntimeError(f"SEAL BROKEN: {leaked} present as data in the cube")
 
-    blob = json.dumps(cube, indent=1, allow_nan=False)
+    blob = json.dumps(cube, indent=1, allow_nan=False, default=str)  # dates -> ISO
     if len(blob.encode()) > MAX_BYTES:
         raise RuntimeError(
             f"Cube is {len(blob.encode()):,} bytes, over the {MAX_BYTES:,} budget. "

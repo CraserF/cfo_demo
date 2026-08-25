@@ -57,6 +57,20 @@ export interface StatementRow {
   e3000: number | null;
 }
 
+export interface Finding {
+  id: string;
+  title: string;
+  severity: "high" | "medium" | "low";
+  explanation: string;
+  exception_count: number;
+  value_at_risk: number;
+  currency: string;
+  columns: string[];
+  sample: Record<string, unknown>[];
+  trace_id: string;
+  insufficient_data: boolean;
+}
+
 export type VerificationStatus = "pass" | "fail" | "empty" | "info";
 
 export interface VerificationRow {
@@ -83,6 +97,7 @@ interface Cube {
   bridge: Block<BridgeRow>;
   balance_sheet: Block<StatementRow>;
   income_statement: Block<StatementRow>;
+  findings: Finding[];
   verification: VerificationRow[];
   receipts: Record<string, Receipt>;
 }
@@ -95,6 +110,7 @@ export const getConsolidation = (): Block<ConsolidationRow> => cube.consolidatio
 export const getBridge = (): Block<BridgeRow> => cube.bridge;
 export const getStatement = (kind: "balance_sheet" | "income_statement"): Block<StatementRow> =>
   cube[kind];
+export const getFindings = (): Finding[] => cube.findings;
 export const getVerification = (): VerificationRow[] => cube.verification;
 export const getReceipt = (traceId: string): Receipt | undefined => cube.receipts[traceId];
 

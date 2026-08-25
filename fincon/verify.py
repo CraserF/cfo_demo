@@ -30,7 +30,6 @@ from typing import Any
 from fincon import config
 from fincon.db import connect
 from fincon.logging import log_event, read_ndjson
-from fincon.registry import load_all
 
 GROUP_DATA = "Data"
 GROUP_SEAL = "The seal"
@@ -61,8 +60,8 @@ PLAN: list[tuple[str, str, str]] = [
     ("S1", GROUP_SEAL, "Label columns in the warehouse — expect NONE FOUND"),
     ("S2", GROUP_SEAL, "Sealed file present — row count and SHA-256"),
     ("S3", GROUP_SEAL, "Sealed file access log — has anything but validate.py opened it?"),
-    ("B1", GROUP_BUILT, "Metrics registered"),
-    ("B2", GROUP_BUILT, "Controls registered"),
+    ("B1", GROUP_BUILT, "Figures on the page"),
+    ("B2", GROUP_BUILT, "Controls defined"),
     ("B3", GROUP_BUILT, "Dashboard panels present"),
     ("B4", GROUP_BUILT, "Exceptions found"),
     ("B5", GROUP_BUILT, "Frozen evidence commit"),
@@ -250,28 +249,34 @@ def check_s3() -> tuple[str, str, str]:
 
 
 def check_b1() -> tuple[str, str, str]:
-    cat = load_all()
-    n = len(cat.metrics)
-    if n == 0:
-        return ("empty", "No metrics registered yet.", "fincon.registry.CATALOGUE.metrics")
-    return ("pass", f"{n} metrics registered: " + ", ".join(cat.metrics), "cli catalogue --format json")
+    """Figures on the page. Read from the cube, which is what the browser actually renders."""
+    cube_path = config.ROOT / "app" / "src" / "data" / "cube.json"
+    if not cube_path.exists():
+        return ("empty", "No cube exported yet.", "make cube")
+    cube = json.loads(cube_path.read_text())
+    blocks = [k for k, v in cube.items() if isinstance(v, dict) and "rows" in v]
+    if not blocks:
+        return ("empty", "Cube has no figure blocks yet.", "make cube")
+    return ("pass", f"{len(blocks)} figure blocks: " + ", ".join(sorted(blocks)), "make cube")
 
 
 def check_b2() -> tuple[str, str, str]:
-    cat = load_all()
-    n = len(cat.controls)
-    if n == 0:
-        return ("empty", "No controls registered yet.", "fincon.registry.CATALOGUE.controls")
-    return ("pass", f"{n} controls registered: " + ", ".join(cat.controls), "cli catalogue --format json")
+    from fincon.findings import CONTROLS
+
+    if not CONTROLS:
+        return ("empty", "No controls defined yet.", "fincon.findings.CONTROLS")
+    ids = ", ".join(c["id"] for c in CONTROLS)
+    return ("pass", f"{len(CONTROLS)} controls defined: {ids}", "fincon.findings.CONTROLS")
 
 
 def check_b3() -> tuple[str, str, str]:
-    if not config.PANELS_DIR.exists():
-        return ("empty", "No panels directory yet.", str(config.PANELS_DIR))
-    panels = sorted(p.name for p in config.PANELS_DIR.glob("*.tsx"))
+    comp_dir = config.ROOT / "app" / "src" / "components"
+    if not comp_dir.exists():
+        return ("empty", "No components directory yet.", str(comp_dir))
+    panels = sorted(p.stem for p in comp_dir.glob("*.tsx"))
     if not panels:
-        return ("empty", "No dashboard panels written yet.", f"ls {_rel(config.PANELS_DIR)}")
-    return ("pass", f"{len(panels)} panels: " + ", ".join(panels), f"ls {_rel(config.PANELS_DIR)}")
+        return ("empty", "No dashboard panels written yet.", f"ls {_rel(comp_dir)}")
+    return ("pass", f"{len(panels)} panels: " + ", ".join(panels), f"ls {_rel(comp_dir)}")
 
 
 def check_b4() -> tuple[str, str, str]:

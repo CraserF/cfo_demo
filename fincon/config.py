@@ -119,3 +119,36 @@ DECIMALS_CUTOFF = 10_000
 
 # Minimum stagger between verification rows so a room can read them.
 VERIFY_STAGGER_MS = 400
+
+# --------------------------------------------------------------------------
+# Control thresholds
+#
+# Every number here was set by querying the distribution FIRST and looking at what
+# came back. The observed figures are recorded next to each one, because an executive
+# will ask who set it and on what basis. Evidence: docs/FINDINGS.md F3.
+# --------------------------------------------------------------------------
+
+# Manual entries above this are worth a controller's attention. Distribution of
+# |amount| over the 154,031 manual lines: >=1m returns 4,360, >=5m returns 807,
+# >=10m returns 339, >=25m returns 83. 10m is the knee — a list a human can read.
+CONTROL_MANUAL_MATERIALITY = 10_000_000
+
+# Duplicate match key. Same entity, account, posting_date and amount, but different
+# document_id. Floor at 100k so the population is material: this returns 539 groups
+# across 1,078 documents. Matching on `reference` instead gives 12,132 groups, which
+# is noise rather than a finding.
+CONTROL_DUPLICATE_FLOOR = 100_000
+
+# Round-number postings. Exact multiples of this. 100,000 returns 743 lines;
+# 10,000 returns 1,541. Real transactions rarely land on a round number.
+CONTROL_ROUND_MULTIPLE = 100_000
+
+# Period-end concentration. Share of an entity's manual value posted in the last
+# CONTROL_TAIL_DAYS days of a period. Three days of a ~30-day month is 10% expected;
+# observed is 1000 = 25.7%, 3000 = 23.2%, 2100 = 22.0%, 2000 = 15.5%. Flagging at
+# twice expected catches three of four entities.
+CONTROL_TAIL_DAYS = 3
+CONTROL_TAIL_SHARE = 0.20
+
+# How many exception rows travel in the cube. The full set stays in out/exceptions/.
+CONTROL_SAMPLE_ROWS = 50

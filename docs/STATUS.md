@@ -159,7 +159,7 @@ previous attempts both overran, so treat them as a budget rather than a forecast
 |---|---|---|---|
 | 1 | Statement table from `balance_sheet` / `income_statement` | 4 min | A printable statement — data already in the cube |
 | 2 | Bridge chart from `bridge` | 3 min | Entity contributions, FX as its own bar |
-| 3 | First control — suspense open at year end | 4 min | **192.4m**, entity 1000 at −113.3m. B2 and B4 leave EMPTY |
+| 3 | First control — suspense open at year end | 4 min | **319.7m** at account grain, entity 1000 at −113.3m. B2 and B4 leave EMPTY |
 | 4 | Findings list UI | 5 min | Act 2 exists |
 | 5 | Remaining six controls | 8 min | 371.2m duplicates, 21 unbalanced, 339 material manual, and the rest |
 | 6 | Live questions from the room | — | One query each |

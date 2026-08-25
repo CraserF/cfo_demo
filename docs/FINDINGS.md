@@ -76,7 +76,7 @@ querying the distribution first** — which is the step both previous builds ski
 
 | # | Finding | Population | Threshold, and what the data showed |
 |---|---|---|---|
-| 1 | **Suspense open at year end** | 15,684 lines, **192.4m gross**; entity 1000 alone **-113.3m** | No threshold. A suspense balance at year end is a finding by definition |
+| 1 | **Suspense open at year end** | 15,684 lines. Netted per entity: 1000 **-113.3m**, 2100 -47.9m, 2000 -30.4m, 3000 +20.9m = **212.4m** of absolute exposure. Netted per account, which is the grain the control reports, **319.7m** | No threshold. A suspense balance at year end is a finding by definition. **State the grain**: nets shrink as the grain widens, so 212.4m and 319.7m are the same population counted differently |
 | 2 | **Duplicate postings** | 539 groups / 1,078 documents / **371.2m excess** | Same entity + account + posting_date + amount, different `document_id`, >= 100k. A looser key (reference-based) gives 12,132 groups — noise, not a finding |
 | 3 | **Entries that do not balance** | **21 of 174,944** documents | 0.01, the smallest real difference at 2dp |
 | 4 | **Material manual entries** | 339 lines | >= 10m USD. Distribution: >=1m gives 4,360, >=5m gives 807, >=25m gives 83. 10m is the knee |

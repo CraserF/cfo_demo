@@ -1,0 +1,160 @@
+{
+ "id": "suspense",
+ "title": "Money parked in suspense at year end",
+ "severity": "high",
+ "explanation": "A suspense account is a holding pen for postings nobody has classified yet. Anything still sitting there at year end is a number that has not been explained, and it is in your balance sheet.",
+ "exception_count": 20,
+ "value_at_risk": 319674431.303896,
+ "currency": "USD",
+ "columns": [
+  "entity_code",
+  "gl_account",
+  "account",
+  "lines",
+  "amount_group"
+ ],
+ "trace_id": "acee27b978284759923bf85a370d2fd2",
+ "insufficient_data": false,
+ "sample": [
+  {
+   "entity_code": "1000",
+   "gl_account": 9100,
+   "account": "Payroll Clearing",
+   "lines": 1476,
+   "amount_group": -81834619.60611181
+  },
+  {
+   "entity_code": "2000",
+   "gl_account": 9100,
+   "account": "Payroll Clearing",
+   "lines": 1368,
+   "amount_group": -38925118.45274639
+  },
+  {
+   "entity_code": "2000",
+   "gl_account": 999999,
+   "account": "Fixed Assets 12",
+   "lines": 332,
+   "amount_group": -38827604.207123175
+  },
+  {
+   "entity_code": "2100",
+   "gl_account": 9000,
+   "account": "General Suspense",
+   "lines": 844,
+   "amount_group": -38538720.99487236
+  },
+  {
+   "entity_code": "2000",
+   "gl_account": 9200,
+   "account": "Bank Reconciliation Suspense",
+   "lines": 799,
+   "amount_group": 24243197.114134252
+  },
+  {
+   "entity_code": "1000",
+   "gl_account": 9300,
+   "account": "IC Elimination Suspense",
+   "lines": 997,
+   "amount_group": -23754454.507921807
+  },
+  {
+   "entity_code": "2000",
+   "gl_account": 9000,
+   "account": "General Suspense",
+   "lines": 660,
+   "amount_group": 18856968.498754926
+  },
+  {
+   "entity_code": "3000",
+   "gl_account": 999999,
+   "account": "Accounts Receivable 8",
+   "lines": 375,
+   "amount_group": 13275875.03250001
+  },
+  {
+   "entity_code": "2100",
+   "gl_account": 9300,
+   "account": "IC Elimination Suspense",
+   "lines": 844,
+   "amount_group": -9672277.08909606
+  },
+  {
+   "entity_code": "3000",
+   "gl_account": 9000,
+   "account": "General Suspense",
+   "lines": 708,
+   "amount_group": 5908425.055303334
+  },
+  {
+   "entity_code": "1000",
+   "gl_account": 9000,
+   "account": "General Suspense",
+   "lines": 775,
+   "amount_group": -5824900.95
+  },
+  {
+   "entity_code": "2100",
+   "gl_account": 999999,
+   "account": "Depreciation 1",
+   "lines": 576,
+   "amount_group": 5609187.0163
+  },
+  {
+   "entity_code": "2000",
+   "gl_account": 9300,
+   "account": "IC Elimination Suspense",
+   "lines": 751,
+   "amount_group": 4241130.737677414
+  },
+  {
+   "entity_code": "2100",
+   "gl_account": 9200,
+   "account": "Bank Reconciliation Suspense",
+   "lines": 666,
+   "amount_group": -3049565.8529258557
+  },
+  {
+   "entity_code": "2100",
+   "gl_account": 9100,
+   "account": "Payroll Clearing",
+   "lines": 1338,
+   "amount_group": -2200598.1101472983
+  },
+  {
+   "entity_code": "1000",
+   "gl_account": 999999,
+   "account": "Fixed Assets 12",
+   "lines": 317,
+   "amount_group": -2069521.469900038
+  },
+  {
+   "entity_code": "3000",
+   "gl_account": 9200,
+   "account": "Bank Reconciliation Suspense",
+   "lines": 632,
+   "amount_group": 1352125.0966021218
+  },
+  {
+   "entity_code": "3000",
+   "gl_account": 9300,
+   "account": "IC Elimination Suspense",
+   "lines": 755,
+   "amount_group": 797682.8947172773
+  },
+  {
+   "entity_code": "3000",
+   "gl_account": 9100,
+   "account": "Payroll Clearing",
+   "lines": 731,
+   "amount_group": -476577.06706187245
+  },
+  {
+   "entity_code": "1000",
+   "gl_account": 9200,
+   "account": "Bank Reconciliation Suspense",
+   "lines": 740,
+   "amount_group": 215881.55000000002
+  }
+ ]
+}

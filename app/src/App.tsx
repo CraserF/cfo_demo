@@ -1,10 +1,11 @@
 import { Masthead } from "./components/Masthead";
 import { Consolidation } from "./components/Consolidation";
+import { Findings } from "./components/Findings";
 import { VerificationBlock } from "./components/VerificationBlock";
 
 /**
- * One route, three acts. Act 2 — the control findings — is next; it is deliberately
- * absent rather than stubbed, per the no-placeholder rule in AGENTS.md.
+ * One route, three acts: the consolidation error, what else the tool found, and the
+ * proof that neither was arrived at by looking at an answer key.
  */
 export function App() {
   return (
@@ -13,6 +14,10 @@ export function App() {
       <main className="mx-auto w-full max-w-[1180px] px-8 grow">
         <div className="py-14">
           <Consolidation />
+        </div>
+        <hr className="rule" style={{ borderTopWidth: 1 }} />
+        <div className="py-14">
+          <Findings />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
         <div className="py-14">
