@@ -14,6 +14,7 @@ Rules for everything in `docs/`:
 | Document | Read it when | One-line summary |
 |---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Before writing any module, or when unsure what owns what | Layer diagram, data flow, the 'LLM never computes' rule and what each module must not do. |
+| [BUILD_SPEC.md](BUILD_SPEC.md) | Before building the dashboard — it is the single build instruction | Normative one-pass spec: preconditions, stack, cube contract, the one page, design system, definition of done. |
 | [CONTROLS.md](CONTROLS.md) | Before writing or explaining a control | One section per control: plain-English title, CFO explanation, accounting rationale, threshold, false positives. |
 | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Before using any column | Every column in je_raw: type, null rate, distinct count, usable yes/no, gotchas. |
 | [DECISIONS.md](DECISIONS.md) | Before revisiting a choice, and after making a non-obvious one | Append-only decision log. Never edit an entry — supersede it. |

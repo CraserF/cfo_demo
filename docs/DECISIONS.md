@@ -176,3 +176,65 @@ source does not contain. With both lines shown, every period foots to 0.00 and t
 between 2.9% and 14.0% of assets — a plausible translation residual.
 
 **What would make us revisit.** Nothing in this dataset.
+
+---
+
+## D010 | 2026-08-25 | One build spec, one page, three acts
+
+**Decision.** `docs/BUILD_SPEC.md` is the single normative build instruction, modelled on the
+structure of `openai/symphony`'s SPEC.md: RFC 2119 language, a preconditions table, an
+explicit data contract, and a definition of done. It builds **one page** — Attention,
+Position, Proof — with no router, no tabs and no global filters. It supersedes PROMPT 2 in
+the prompt pack.
+
+**Alternatives considered.** Two pages (dashboard + verification), which was the previous
+shape; three pages (overview / exceptions / verification).
+
+**Rationale.** The pyramid principle wants one continuous descent from conclusion to
+evidence, and the proof is only persuasive standing next to the claims it supports — a tab
+makes it optional. For the agent, one route removes navigation state, deep-linking and the
+class of bug where a panel renders on the wrong screen. For the operator, a demo that never
+navigates cannot land on the wrong screen.
+
+**What would make us revisit.** A rendered page that scrolls past roughly three viewport
+heights, at which point Act 3 stops being visible as part of the same argument.
+
+---
+
+## D011 | 2026-08-25 | Vite stays; the single HTML file becomes the export, not the target
+
+**Decision.** The dev server is the on-stage surface. `vite-plugin-singlefile` produces
+`out/static/dashboard.html` as a break-glass artefact. The `/api` bridge is deleted and
+replaced by one static `cube.json` capped at 2 MB.
+
+**Alternatives considered.** HANDOFF §4's recommendation — drop the SPA entirely and render
+from Jinja2. Also a full Node rewrite reading `warehouse.duckdb` via `@duckdb/node-api`.
+
+**Rationale.** Hot reload while the room watches panels appear is worth more than the
+toolchain it costs, and the operator asked for it explicitly. The Jinja path removes the
+toolchain but also removes visual iteration speed, which is the constraint that actually
+decides this build. A Node rewrite would discard the seal enforcement, the trace_id spine and
+the CLI — the three things HANDOFF §3 says are the demo. Deleting the API bridge captures
+most of the simplification HANDOFF was after: the browser now reads one file and computes
+nothing.
+
+**What would make us revisit.** `cube.json` approaching its 2 MB cap, which would mean the
+page is trying to hold detail that belongs behind a drill.
+
+---
+
+## D012 | 2026-08-25 | Flint Chart is a design-time generator, never a runtime dependency
+
+**Decision.** `flint-chart@0.5.1` may be used to generate an ECharts option object while
+designing a chart. The emitted option is themed per BUILD_SPEC §10.1 and committed. It is not
+installed as a runtime dependency of the built page.
+
+**Alternatives considered.** Adopting it as the chart layer outright; ignoring it.
+
+**Rationale.** It is real, MIT, zero-dependency and built for exactly this problem — agents
+producing charts that are not ugly. But it is at 0.5.x with twelve releases in as many weeks,
+so an artefact that must render on demo day should not carry its API-churn risk. It also
+derives its own colour schemes, formatting and layout, which is settled territory in
+`docs/DESIGN.md`. Taking its output as an input keeps the help and drops the risk.
+
+**What would make us revisit.** A 1.x release with a documented theming escape hatch.

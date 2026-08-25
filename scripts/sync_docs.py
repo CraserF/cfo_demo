@@ -14,6 +14,10 @@ DOCS = ROOT / "docs"
 
 # doc -> (read it when, one-line summary)
 SUMMARIES: dict[str, tuple[str, str]] = {
+    "BUILD_SPEC.md": (
+        "Before building the dashboard — it is the single build instruction",
+        "Normative one-pass spec: preconditions, stack, cube contract, the one page, design system, definition of done.",
+    ),
     "ARCHITECTURE.md": (
         "Before writing any module, or when unsure what owns what",
         "Layer diagram, data flow, the 'LLM never computes' rule and what each module must not do.",

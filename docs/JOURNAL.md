@@ -65,3 +65,24 @@ us, what is still unknown.
 - Wrote `docs/REVIEW.md`: what to change before demo day, what to leave alone, and why.
 - **Still owed:** nobody has looked at the rendered page. That is item 6 in REVIEW.md and it
   needs a human with a browser.
+
+## 2026-08-25 — the build spec
+
+- Wrote `docs/BUILD_SPEC.md`, 965 lines: one normative file that builds the dashboard in a
+  single pass. Structure follows `openai/symphony`'s SPEC.md — RFC 2119 MUST/SHOULD language,
+  a preconditions table with a verify command per row, an explicit cube schema, a definition
+  of done with the command to check each box. Supersedes PROMPT 2 in the prompt pack.
+- **Ran every precondition before shipping the file.** P1-P12 all pass on `750f4dc`. Two
+  claims in the draft were wrong and were corrected against reality: the baseline commit
+  (HANDOFF says `8d20dc4`; HEAD is `750f4dc`) and the `vite-plugin-singlefile` pin (drafted
+  `^2.1.0`; npm latest is `2.3.3`). This is HANDOFF lesson 6 applied before it could cost
+  anything.
+- Scope cut, recorded in Appendix B with a reason each: 9 metrics -> 6, 14 controls -> 7,
+  Sankey / cash flow / constant-currency toggle / trial balance panel / account drilldown /
+  all global filters removed. C10 (GR/IR) is the one documented add-back, if Act 1 ends up
+  with fewer than five populated rows.
+- Checked `flint-chart` on npm rather than assuming: 0.5.1, MIT, zero deps, 42.9 MB unpacked,
+  published seven days ago. Specced as a design-time generator only (D012).
+- **Still owed, unchanged:** nobody has looked at the rendered page. §14 of the build spec
+  now makes that a checkbox with a screenshot attached, including the deliberately-broken
+  red-check proof.
