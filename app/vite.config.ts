@@ -52,6 +52,9 @@ function fincon(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), fincon()],
-  server: { port: 5173, strictPort: true, host: "127.0.0.1" },
+  // No strictPort and no fixed port. A stale server from an earlier run must never be
+  // able to stop the demo starting — Vite picks the next free port and prints the URL.
+  server: { host: "127.0.0.1", open: false },
+  preview: { host: "127.0.0.1" },
   build: { outDir: "../out/static/app", emptyOutDir: true },
 });

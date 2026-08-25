@@ -1,0 +1,695 @@
+{
+ "meta": {
+  "commit": "c3c55a6",
+  "fiscal_scope": "FY2024 P1-P12",
+  "group_currency": "USD",
+  "rate_basis": "closing rate, period 2025-01, held constant across FY2024",
+  "decimals_cutoff": 10000,
+  "verify_stagger_ms": 400,
+  "source_rows": 648801
+ },
+ "headline": {
+  "rows": [
+   {
+    "line_items": 216,
+    "entities": 4,
+    "categories": 18,
+    "eliminations": 0.0,
+    "fx_error": 609304767.8091621
+   }
+  ],
+  "trace_id": "6b958187363c438da333e8e7cc29dc89",
+  "currency": "USD"
+ },
+ "consolidation": {
+  "rows": [
+   {
+    "account_category": "OpExOther",
+    "shipped": -282503728.7359341,
+    "corrected": -484458399.9000541,
+    "variance": -201954671.16411996,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "Cash",
+    "shipped": 2317233646.5938487,
+    "corrected": 2505555747.927776,
+    "variance": 188322101.33392715,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "Equity",
+    "shipped": -2167398512.616713,
+    "corrected": -2007879063.3055916,
+    "variance": 159519449.31112102,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "AccruedLiabilities",
+    "shipped": -2358528124.2127295,
+    "corrected": -2516068427.6104255,
+    "variance": -157540303.39769554,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "CostOfSales",
+    "shipped": -193343248.09169334,
+    "corrected": -40505545.67168807,
+    "variance": 152837702.4200053,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "Payables",
+    "shipped": -4299648253.7311945,
+    "corrected": -4442436259.002048,
+    "variance": -142788005.27085316,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "LongTermDebt",
+    "shipped": 1035351652.1882818,
+    "corrected": 1165659330.0799131,
+    "variance": 130307677.89163145,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "Receivables",
+    "shipped": -670350694.9122756,
+    "corrected": -752692645.6547202,
+    "variance": -82341950.74244472,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "Revenue",
+    "shipped": 375378940.756032,
+    "corrected": 295616285.08793724,
+    "variance": -79762655.66809466,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "FixedAssets",
+    "shipped": 1530555299.4015741,
+    "corrected": 1453461032.6186583,
+    "variance": -77094266.78291595,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "Inventory",
+    "shipped": -816328796.7636843,
+    "corrected": -842238556.6252067,
+    "variance": -25909759.861522414,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OpExSalaries",
+    "shipped": 13699525.416650735,
+    "corrected": 3467649.9379489264,
+    "variance": -10231875.478701808,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OtherExpenses",
+    "shipped": -66295165.622689284,
+    "corrected": -73029532.72152087,
+    "variance": -6734367.098831571,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OpExDepreciation",
+    "shipped": 13519467.81882578,
+    "corrected": 9246440.869820312,
+    "variance": -4273026.949005472,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OpExMarketing",
+    "shipped": 17160199.81295434,
+    "corrected": 13493296.389046628,
+    "variance": -3666903.4239077102,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OpExRent",
+    "shipped": 23862355.89472659,
+    "corrected": 26612064.103325605,
+    "variance": 2749708.208599017,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OpExUtilities",
+    "shipped": 38551899.718783654,
+    "corrected": 41082251.254354045,
+    "variance": 2530351.5355703877,
+    "eliminations": 0.0
+   },
+   {
+    "account_category": "OtherIncome",
+    "shipped": 54248624.69567201,
+    "corrected": 52039391.571768284,
+    "variance": -2209233.123903726,
+    "eliminations": 0.0
+   }
+  ],
+  "trace_id": "7e43fe74c186433da162b0327fde99ba",
+  "currency": "USD",
+  "caveats": [
+   "Translated at closing rate, period 2025-01, held constant across FY2024.",
+   "Shipped figures are the extract's own pre-elimination totals: four functional currencies summed without translation.",
+   "Eliminations are zero on all 216 shipped line items, while 158 of 158 intercompany pairs match on reference where document_type = 'IC'."
+  ]
+ },
+ "bridge": {
+  "rows": [
+   {
+    "entity_code": "1000",
+    "local_sum": 663231854.0519223,
+    "group_amount": 663231854.0519223
+   },
+   {
+    "entity_code": "2000",
+    "local_sum": -3658544815.348125,
+    "group_amount": -4024399296.8829384
+   },
+   {
+    "entity_code": "2100",
+    "local_sum": -773588527.88398,
+    "group_amount": -982457430.4126546
+   },
+   {
+    "entity_code": "3000",
+    "local_sum": -1665933423.209382,
+    "group_amount": -1249450067.4070363
+   }
+  ],
+  "trace_id": "dd3c485e8f464f2e943e406350200ec9",
+  "currency": "USD"
+ },
+ "balance_sheet": {
+  "rows": [
+   {
+    "line_code": "BS-CASH",
+    "label": "Cash and Cash Equivalents",
+    "section": "Current Assets",
+    "sort_order": 1,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 77931964.98746003,
+    "e2000": 268160817.3255534,
+    "e2100": -96812458.7018988,
+    "e3000": -74550906.6824194
+   },
+   {
+    "line_code": "BS-AR",
+    "label": "Accounts Receivable",
+    "section": "Current Assets",
+    "sort_order": 2,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": -45271198.87942433,
+    "e2000": -36045031.15887549,
+    "e2100": -40097716.70065527,
+    "e3000": 6824503.031709739
+   },
+   {
+    "line_code": "BS-INV",
+    "label": "Inventory",
+    "section": "Current Assets",
+    "sort_order": 3,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": -13714707.453968454,
+    "e2000": -68347523.01159024,
+    "e2100": -30839000.021161295,
+    "e3000": -30984854.541940007
+   },
+   {
+    "line_code": "BS-CA",
+    "label": "Total Current Assets",
+    "section": "Current Assets",
+    "sort_order": 4,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": 18946058.654067248,
+    "e2000": 163768263.15508768,
+    "e2100": -167749175.42371535,
+    "e3000": -98711258.19264968
+   },
+   {
+    "line_code": "BS-FA",
+    "label": "Property, Plant & Equipment, net",
+    "section": "Non-Current Assets",
+    "sort_order": 5,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 311386793.7176638,
+    "e2000": 10179067.77331076,
+    "e2100": -16212416.597666608,
+    "e3000": 87221203.87465139
+   },
+   {
+    "line_code": "BS-TA",
+    "label": "Total Assets",
+    "section": "Total Assets",
+    "sort_order": 6,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": 330332852.37173104,
+    "e2000": 173947330.92839843,
+    "e2100": -183961592.02138197,
+    "e3000": -11490054.317998279
+   },
+   {
+    "line_code": "BS-AP",
+    "label": "Accounts Payable",
+    "section": "Current Liabilities",
+    "sort_order": 7,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 76607912.31646991,
+    "e2000": -572598686.6687875,
+    "e2100": 178631075.68250483,
+    "e3000": -72191243.94314311
+   },
+   {
+    "line_code": "BS-ACR",
+    "label": "Accrued Liabilities",
+    "section": "Current Liabilities",
+    "sort_order": 8,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": -167626234.6603042,
+    "e2000": -66340090.67432533,
+    "e2100": -76114226.5703259,
+    "e3000": 2965660.5084831445
+   },
+   {
+    "line_code": "BS-CL",
+    "label": "Total Current Liabilities",
+    "section": "Current Liabilities",
+    "sort_order": 9,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": -91018322.3438343,
+    "e2000": -638938777.3431128,
+    "e2100": 102516849.11217894,
+    "e3000": -69225583.43465997
+   },
+   {
+    "line_code": "BS-LTD",
+    "label": "Long-Term Debt",
+    "section": "Non-Current Liabilities",
+    "sort_order": 10,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 86079066.71534906,
+    "e2000": 42718964.6830792,
+    "e2100": 60845186.147671685,
+    "e3000": 31073344.3653429
+   },
+   {
+    "line_code": "BS-TL",
+    "label": "Total Liabilities",
+    "section": "Total Liabilities",
+    "sort_order": 11,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": -4939255.628485238,
+    "e2000": -596219812.6600336,
+    "e2100": 163362035.25985062,
+    "e3000": -38152239.06931707
+   },
+   {
+    "line_code": "BS-SC",
+    "label": "Share Capital",
+    "section": "Equity",
+    "sort_order": 12,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 33527210.8,
+    "e2000": 77016714.36,
+    "e2100": -34732362.73,
+    "e3000": 2666218.48
+   },
+   {
+    "line_code": "BS-APIC",
+    "label": "Additional Paid-In Capital",
+    "section": "Equity",
+    "sort_order": 13,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 100581632.4,
+    "e2000": 231050143.08,
+    "e2100": -104197088.18,
+    "e3000": 7998655.43
+   },
+   {
+    "line_code": "BS-RE",
+    "label": "Retained Earnings",
+    "section": "Equity",
+    "sort_order": 14,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 201163264.8002163,
+    "e2000": 462100286.148432,
+    "e2100": -208394176.3712326,
+    "e3000": 15997310.841318794
+   },
+   {
+    "line_code": "BS-TE",
+    "label": "Total Equity",
+    "section": "Equity",
+    "sort_order": 15,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": 335272108.0002163,
+    "e2000": 770167143.5884321,
+    "e2100": -347323627.2812326,
+    "e3000": 26662184.751318794
+   },
+   {
+    "line_code": "BS-TLE",
+    "label": "Total Liabilities & Equity",
+    "section": "Total",
+    "sort_order": 16,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": 330332852.37173104,
+    "e2000": 173947330.92839843,
+    "e2100": -183961592.02138197,
+    "e3000": -11490054.317998279
+   }
+  ],
+  "trace_id": "6f3a143db50f45eba5481a36aca530fb",
+  "caveats": [
+   "Each column is in that entity's own functional currency: 1000 USD, 2000 EUR, 2100 GBP, 3000 SGD. Not translated, and deliberately not totalled.",
+   "Line items, sections and subtotals are as the entity reported them."
+  ]
+ },
+ "income_statement": {
+  "rows": [
+   {
+    "line_code": "IS-REV",
+    "label": "Revenue",
+    "section": "Revenue",
+    "sort_order": 1,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": -49368092.85392283,
+    "e2000": 50564914.959650874,
+    "e2100": 31701908.051006295,
+    "e3000": -23940529.498175003
+   },
+   {
+    "line_code": "IS-COGS",
+    "label": "Cost of Goods Sold",
+    "section": "Cost of Sales",
+    "sort_order": 2,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 22127347.311974578,
+    "e2000": 88967733.9748649,
+    "e2100": 16765143.18699652,
+    "e3000": 566936.7243018072
+   },
+   {
+    "line_code": "IS-GP",
+    "label": "Gross Profit",
+    "section": "Gross Profit",
+    "sort_order": 3,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": -71495440.16589741,
+    "e2000": -38402819.015214026,
+    "e2100": 14936764.864009775,
+    "e3000": -24507466.22247681
+   },
+   {
+    "line_code": "IS-OPEX-SAL",
+    "label": "Salaries & Benefits",
+    "section": "Operating Expenses",
+    "sort_order": 4,
+    "indent_level": 1,
+    "is_total": false,
+    "e1000": 1416701.39,
+    "e2000": -1759114.020754801,
+    "e2100": -181212.547098908,
+    "e3000": -796676.1773412288
+   },
+   {
+    "line_code": "IS-OPEX-RENT",
+    "label": "Rent & Facilities",
+    "section": "Operating Expenses",
+    "sort_order": 5,
+    "indent_level": 1,
+    "is_total": false,
+    "e1000": 2823124.79,
+    "e2000": 17879.68,
+    "e2100": 676859.9097642724,
+    "e3000": 553113.316893153
+   },
+   {
+    "line_code": "IS-OPEX-UTIL",
+    "label": "Utilities",
+    "section": "Operating Expenses",
+    "sort_order": 6,
+    "indent_level": 1,
+    "is_total": false,
+    "e1000": -3057988.678528711,
+    "e2000": -4993281.241118278,
+    "e2100": -1631995.3133135724,
+    "e3000": -1131594.37
+   },
+   {
+    "line_code": "IS-OPEX-DEPR",
+    "label": "Depreciation & Amortization",
+    "section": "Operating Expenses",
+    "sort_order": 7,
+    "indent_level": 1,
+    "is_total": false,
+    "e1000": 459983.04943,
+    "e2000": 1331082.14,
+    "e2100": 822373.9308837354,
+    "e3000": 171446.11221624256
+   },
+   {
+    "line_code": "IS-OPEX-MKT",
+    "label": "Marketing & Advertising",
+    "section": "Operating Expenses",
+    "sort_order": 8,
+    "indent_level": 1,
+    "is_total": false,
+    "e1000": 2100685.95,
+    "e2000": -218042.0332800785,
+    "e2100": -176256.2472524361,
+    "e3000": 2703259.8921791706
+   },
+   {
+    "line_code": "IS-OPEX-OTH",
+    "label": "Other Operating Expenses",
+    "section": "Operating Expenses",
+    "sort_order": 9,
+    "indent_level": 1,
+    "is_total": false,
+    "e1000": -108048286.91077313,
+    "e2000": -29638056.737467133,
+    "e2100": -40699170.23375177,
+    "e3000": 6398113.625421603
+   },
+   {
+    "line_code": "IS-OPEX",
+    "label": "Total Operating Expenses",
+    "section": "Operating Expenses",
+    "sort_order": 10,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": -104305780.40987185,
+    "e2000": -35259532.21262029,
+    "e2100": -41189400.50076868,
+    "e3000": 7897662.399368941
+   },
+   {
+    "line_code": "IS-OI",
+    "label": "Operating Income",
+    "section": "Operating Income",
+    "sort_order": 11,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": 32810340.243974436,
+    "e2000": -3143286.8025937355,
+    "e2100": 56126165.36477845,
+    "e3000": -32405128.62184575
+   },
+   {
+    "line_code": "IS-TAX",
+    "label": "Income Tax Expense",
+    "section": "Tax",
+    "sort_order": 12,
+    "indent_level": 0,
+    "is_total": false,
+    "e1000": 6890171.451234631,
+    "e2000": -660090.2285446845,
+    "e2100": 11786494.726603474,
+    "e3000": -6805077.0105876075
+   },
+   {
+    "line_code": "IS-NI",
+    "label": "Net Income",
+    "section": "Net Income",
+    "sort_order": 13,
+    "indent_level": 0,
+    "is_total": true,
+    "e1000": 25920168.792739805,
+    "e2000": -2483196.574049051,
+    "e2100": 44339670.63817497,
+    "e3000": -25600051.61125814
+   }
+  ],
+  "trace_id": "1e2ea9c1b20e4a6098ecdbd946c22dfa",
+  "caveats": [
+   "Each column is in that entity's own functional currency: 1000 USD, 2000 EUR, 2100 GBP, 3000 SGD. Not translated, and deliberately not totalled.",
+   "Line items, sections and subtotals are as the entity reported them."
+  ]
+ },
+ "verification": [
+  {
+   "id": "D1",
+   "group": "Data",
+   "label": "Warehouse exists \u2014 rows, documents, entities, periods",
+   "status": "pass",
+   "detail": "648,801 lines, 174,944 documents, 4 entities, 14 fiscal periods",
+   "evidence": "select count(*) lines, count(distinct document_id) docs, count(distinct company_code) entities, count(distinct fiscal_year || '-' || lpad(fiscal_period::varchar, 2, '0')) periods from je_raw",
+   "ms": 24.4
+  },
+  {
+   "id": "D2",
+   "group": "Data",
+   "label": "Debit/credit integrity \u2014 documents where debits equal credits",
+   "status": "pass",
+   "detail": "174,923 of 174,944 documents balance (99.988%). 21 do not.",
+   "evidence": "select count(*) documents, sum((abs(d - c) < 0.01)::int) balanced from (select document_id, sum(debit_amount) d, sum(credit_amount) c from je_raw group by 1)",
+   "ms": 42.8
+  },
+  {
+   "id": "D3",
+   "group": "Data",
+   "label": "FX relationship \u2014 which hypothesis holds, and at what match rate",
+   "status": "info",
+   "detail": "local_amount = debit - credit on 79.67% of lines, its sign-flipped form on 8.68%, x exchange_rate on 77.09%. 11.65% fit no form \u2014 metrics are built on debit/credit (D001).",
+   "evidence": "select avg((abs(local_amount - (debit_amount - credit_amount)) < 0.01)::int) h_net, avg((abs(local_amount + (debit_amount - credit_amount)) < 0.01)::int) h_flip, avg((abs(local_amount - (debit_amount - credit_amount) * exchange_rate) < 0.01)::int) h_times from je_raw",
+   "ms": 30.6
+  },
+  {
+   "id": "D4",
+   "group": "Data",
+   "label": "Column census \u2014 usable columns vs columns too null to use",
+   "status": "info",
+   "detail": "34 of 45 columns usable. 11 above 90% null: approver, assignment, auxiliary_account_label, auxiliary_account_number, lettrage, lettrage_date, predecessor_line_id, tax_code, trading_partner, transaction_amount, value_date",
+   "evidence": "select col, nn from (select 'document_id' col, count(\"document_id\") nn from je_raw union all select 'company_code' col, count(\"company_code\") nn from je_raw union all select 'fiscal_year' col, count(\"fiscal_year\") nn from je_raw union all select 'fiscal_period' col, count(\"fiscal_period\") nn from je_raw union all select 'posting_date' col, count(\"posting_date\") nn from je_raw union all select 'document_date' col, count(\"document_date\") nn from je_raw union all select 'document_type' col, count(\"document_type\") nn from je_raw union all select 'currency' col, count(\"currency\") nn from je_raw union all select 'exchange_rate' col, count(\"exchange_rate\") nn from je_raw union all select 'reference' col, count(\"reference\") nn from je_raw union all select 'header_text' col, count(\"header_text\") nn from je_raw union all select 'created_by' col, count(\"created_by\") nn from je_raw union all select 'source' col, count(\"source\") nn from je_raw union all select 'business_process' col, count(\"business_process\") nn from je_raw union all select 'ledger' col, count(\"ledger\") nn from je_raw union all select 'line_number' col, count(\"line_number\") nn from je_raw union all select 'gl_account' col, count(\"gl_account\") nn from je_raw union all select 'debit_amount' col, count(\"debit_amount\") nn from je_raw union all select 'credit_amount' col, count(\"credit_amount\") nn from je_raw union all select 'local_amount' col, count(\"local_amount\") nn from je_raw union all select 'transaction_amount' col, count(\"transaction_amount\") nn from je_raw union all select 'cost_center' col, count(\"cost_center\") nn from je_raw union all select 'profit_center' col, count(\"profit_center\") nn from je_raw union all select 'business_unit' col, count(\"business_unit\") nn from je_raw union all select 'line_text' col, count(\"line_text\") nn from je_raw union all select 'auxiliary_account_number' col, count(\"auxiliary_account_number\") nn from je_raw union all select 'auxiliary_account_label' col, count(\"auxiliary_account_label\") nn from je_raw union all select 'lettrage' col, count(\"lettrage\") nn from je_raw union all select 'lettrage_date' col, count(\"lettrage_date\") nn from je_raw union all select 'is_manual' col, count(\"is_manual\") nn from je_raw union all select 'is_post_close' col, count(\"is_post_close\") nn from je_raw union all select 'source_system' col, count(\"source_system\") nn from je_raw union all select 'approver' col, count(\"approver\") nn from je_raw union all select 'account_description' col, count(\"account_description\") nn from je_raw union all select 'financial_statement_category' col, count(\"financial_statement_category\") nn from je_raw union all select 'assignment' col, count(\"assignment\") nn from je_raw union all select 'value_date' col, count(\"value_date\") nn from je_raw union all select 'tax_code' col, count(\"tax_code\") nn from je_raw union all select 'transaction_id' col, count(\"transaction_id\") nn from je_raw union all select 'account_class' col, count(\"account_class\") nn from je_raw union all select 'account_class_name' col, count(\"account_class_name\") nn from je_raw union all select 'account_sub_class' col, count(\"account_sub_class\") nn from je_raw union all select 'account_sub_class_name' col, count(\"account_sub_class_name\") nn from je_raw union all select 'predecessor_line_id' col, count(\"predecessor_line_id\") nn from je_raw union all select 'trading_partner' col, count(\"trading_partner\") nn from je_raw)",
+   "ms": 44.7
+  },
+  {
+   "id": "S1",
+   "group": "The seal",
+   "label": "Label columns in the warehouse \u2014 expect NONE FOUND",
+   "status": "pass",
+   "detail": "NONE FOUND. je_raw holds 45 columns, none of them is_fraud, is_anomaly, fraud_type, anomaly_type",
+   "evidence": "DESCRIBE je_raw -> document_id, company_code, fiscal_year, fiscal_period, posting_date, document_date, document_type, currency, exchange_rate, reference, header_text, created_by, source, business_process, ledger, line_number, gl_account, debit_amount, credit_amount, local_amount, transaction_amount, cost_center, profit_center, business_unit, line_text, auxiliary_account_number, auxiliary_account_label, lettrage, lettrage_date, is_manual, is_post_close, source_system, approver, account_description, financial_statement_category, assignment, value_date, tax_code, transaction_id, account_class, account_class_name, account_sub_class, account_sub_class_name, predecessor_line_id, trading_partner",
+   "ms": 21.5
+  },
+  {
+   "id": "S2",
+   "group": "The seal",
+   "label": "Sealed file present \u2014 row count and SHA-256",
+   "status": "pass",
+   "detail": "648,801 label rows sealed. SHA-256 16d8fa7c9026cc98... Plus 5 quarantined label files from the extract.",
+   "evidence": "/Volumes/Callum_SSD/dev_projects/cfo_demo/data/sealed/labels.parquet sha256=16d8fa7c9026cc981cd77c9a10acf380bb55b15ad4169acaf786b1c94096919e | /Volumes/Callum_SSD/dev_projects/cfo_demo/data/sealed/labels_raw -> anomaly_labels.csv, anomaly_labels.json, anomaly_labels.jsonl, anomaly_labels_summary.json, fraud_red_flags.json",
+   "ms": 24.8
+  },
+  {
+   "id": "S3",
+   "group": "The seal",
+   "label": "Sealed file access log \u2014 has anything but validate.py opened it?",
+   "status": "pass",
+   "detail": "Never opened. 99 run-log events, none of them a read of data/sealed/ by anything but fincon.validate.",
+   "evidence": "grep seal.access out/logs/run.ndjson",
+   "ms": 1.5
+  },
+  {
+   "id": "B1",
+   "group": "What's been built",
+   "label": "Metrics registered",
+   "status": "empty",
+   "detail": "No metrics registered yet.",
+   "evidence": "fincon.registry.CATALOGUE.metrics",
+   "ms": 1.3
+  },
+  {
+   "id": "B2",
+   "group": "What's been built",
+   "label": "Controls registered",
+   "status": "empty",
+   "detail": "No controls registered yet.",
+   "evidence": "fincon.registry.CATALOGUE.controls",
+   "ms": 0.0
+  },
+  {
+   "id": "B3",
+   "group": "What's been built",
+   "label": "Dashboard panels present",
+   "status": "empty",
+   "detail": "No dashboard panels written yet.",
+   "evidence": "ls app/src/panels",
+   "ms": 1.1
+  },
+  {
+   "id": "B4",
+   "group": "What's been built",
+   "label": "Exceptions found",
+   "status": "empty",
+   "detail": "No exceptions found \u2014 nothing has been run.",
+   "evidence": "ls out/exceptions",
+   "ms": 0.3
+  },
+  {
+   "id": "B5",
+   "group": "What's been built",
+   "label": "Frozen evidence commit",
+   "status": "empty",
+   "detail": "Not yet frozen. HEAD is: 6a2f608 docs: add BUILD_SPEC.md, the single-pass build instruction",
+   "evidence": "git log --oneline -1 --grep \"frozen prior to label reveal\"",
+   "ms": 63.5
+  }
+ ],
+ "receipts": {
+  "6b958187363c438da333e8e7cc29dc89": {
+   "sql": "with per_period as ( select period, account_category, any_value(pre_elimination_total) as shipped, sum(entity_amount * case entity_code when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end) as corrected from cons_shipped group by period, account_category ) select (select count(*) from per_period) as line_items, (select count(distinct entity_code) from cons_shipped) as entities, (select count(distinct account_category) from cons_shipped) as categories, (select sum(abs(elimination_adjustments)) from cons_shipped) as eliminations, sum(abs(corrected)) - sum(abs(shipped)) as fx_error from per_period",
+   "duration_ms": 10.38,
+   "row_count": 1,
+   "caller": "fincon.cube.headline"
+  },
+  "7e43fe74c186433da162b0327fde99ba": {
+   "sql": "with per_period as ( -- pre_elimination_total is stated once per period per category, so it is -- collapsed with any_value INSIDE the period grain and only then summed. select period, account_category, any_value(pre_elimination_total) as shipped, any_value(elimination_adjustments) as eliminations, sum(entity_amount * case entity_code when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end) as corrected from cons_shipped group by period, account_category ) select account_category, sum(shipped) as shipped, sum(corrected) as corrected, sum(corrected - shipped) as variance, sum(abs(eliminations)) as eliminations from per_period group by account_category order by abs(sum(corrected - shipped)) desc",
+   "duration_ms": 2.84,
+   "row_count": 18,
+   "caller": "fincon.cube.consolidation"
+  },
+  "dd3c485e8f464f2e943e406350200ec9": {
+   "sql": "select entity_code, sum(entity_amount) as local_sum, sum(entity_amount * case entity_code when '1000' then 1.0 when '2000' then 1.1 when '2100' then 1.27 when '3000' then 0.75 end) as group_amount from cons_shipped group by entity_code order by entity_code",
+   "duration_ms": 0.43,
+   "row_count": 4,
+   "caller": "fincon.cube.bridge"
+  },
+  "6f3a143db50f45eba5481a36aca530fb": {
+   "sql": "select line_code, any_value(label) as label, any_value(section) as section, any_value(sort_order) as sort_order, any_value(indent_level) as indent_level, any_value(is_total) as is_total, sum(case when entity_code = '1000' then amount end) as e1000, sum(case when entity_code = '2000' then amount end) as e2000, sum(case when entity_code = '2100' then amount end) as e2100, sum(case when entity_code = '3000' then amount end) as e3000 from stmt_line where statement_type = ? and fiscal_period = ? and fiscal_year = ? group by line_code order by any_value(sort_order)",
+   "duration_ms": 1.79,
+   "row_count": 16,
+   "caller": "fincon.cube.statement"
+  },
+  "1e2ea9c1b20e4a6098ecdbd946c22dfa": {
+   "sql": "select line_code, any_value(label) as label, any_value(section) as section, any_value(sort_order) as sort_order, any_value(indent_level) as indent_level, any_value(is_total) as is_total, sum(case when entity_code = '1000' then amount end) as e1000, sum(case when entity_code = '2000' then amount end) as e2000, sum(case when entity_code = '2100' then amount end) as e2100, sum(case when entity_code = '3000' then amount end) as e3000 from stmt_line where statement_type = ? and fiscal_period = ? and fiscal_year = ? group by line_code order by any_value(sort_order)",
+   "duration_ms": 0.65,
+   "row_count": 13,
+   "caller": "fincon.cube.statement"
+  }
+ }
+}

@@ -43,8 +43,10 @@
 The last two builds failed by writing too much, not too little. These are hard limits.
 
 - **Ask before adding any dependency.** npm or pip. The stack is react, react-dom, vite,
-  echarts, and nothing else. Base UI, Tailwind, TanStack Table and motion were all removed
-  on purpose; a `<dialog>` element and 40 lines of CSS replaced them.
+  echarts and tailwindcss, and nothing else. Tailwind stays because `@theme` in
+  `theme.css` IS the token mechanism — removing it means rewriting the design system, which
+  is not a simplification. Base UI, TanStack Table and motion were removed on purpose: a
+  `<dialog>` element and a CSS keyframe replaced all three.
 - **No abstraction until the third use.** Two similar things stay two similar things.
 - **A new panel should be a new query, not a new component.** If you are writing a
   component, first check whether an existing block type renders it. If you must add one,

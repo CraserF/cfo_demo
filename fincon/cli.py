@@ -418,6 +418,15 @@ def freeze() -> None:
     )
 
 
+@app.command("export-cube")
+def export_cube() -> None:
+    """Write app/src/data/cube.json — everything the browser renders."""
+    from fincon import cube as cube_mod
+
+    r = cube_mod.build()
+    console.print(f"Wrote {r['path']} — {r['bytes']:,} bytes, {r['blocks']} blocks.")
+
+
 @app.command("export-static")
 def export_static() -> None:
     """Break-glass: one self-contained HTML with the data cube inlined."""

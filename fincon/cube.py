@@ -1,0 +1,250 @@
+"""Export cube.json — the only interface between Python and the browser.
+
+There is no API. The browser reads one static file and computes nothing: every figure it
+displays is already here, alongside the trace_id of the query that produced it.
+
+Nothing in this module does arithmetic. Where a number needs deriving, the deriving happens
+in SQL and this module carries the result across.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from typing import Any
+
+from fincon import config
+from fincon.db import LoggedConnection, Result, connect
+
+CUBE_PATH = config.ROOT / "app" / "src" / "data" / "cube.json"
+MAX_BYTES = 2 * 1024 * 1024
+
+# entity_code -> group rate, as a SQL case expression so the multiply happens in DuckDB.
+RATE_CASE = "case entity_code " + " ".join(
+    f"when '{k}' then {v}" for k, v in config.ENTITY_TO_GROUP_RATE.items()
+) + " end"
+
+
+def _block(res: Result, **extra: Any) -> dict:
+    """A renderable block: its rows, and the receipt for them."""
+    return {"rows": res.df().to_dict(orient="records"), "trace_id": res.trace_id, **extra}
+
+
+def consolidation(con: LoggedConnection) -> dict:
+    """The hero. What the group reported, what it should have reported, and the gap.
+
+    `shipped` is the extract's own pre_elimination_total — four functional currencies added
+    together untranslated. `corrected` applies the published entity->group rates. The
+    difference is FX alone; eliminations are a separate line because the shipped
+    consolidation's elimination column is zero on all 216 line items (FINDINGS F2).
+    """
+    return _block(
+        con.query(
+            f"""
+            with per_period as (
+                -- pre_elimination_total is stated once per period per category, so it is
+                -- collapsed with any_value INSIDE the period grain and only then summed.
+                select period, account_category,
+                       any_value(pre_elimination_total)   as shipped,
+                       any_value(elimination_adjustments) as eliminations,
+                       sum(entity_amount * {RATE_CASE})   as corrected
+                from cons_shipped
+                group by period, account_category
+            )
+            select account_category,
+                   sum(shipped)                as shipped,
+                   sum(corrected)              as corrected,
+                   sum(corrected - shipped)    as variance,
+                   sum(abs(eliminations))      as eliminations
+            from per_period
+            group by account_category
+            order by abs(sum(corrected - shipped)) desc
+            """
+        ),
+        currency=config.GROUP_CURRENCY,
+        caveats=[
+            f"Translated at {config.ENTITY_TO_GROUP_RATE_BASIS}.",
+            "Shipped figures are the extract's own pre-elimination totals: four functional "
+            "currencies summed without translation.",
+            "Eliminations are zero on all 216 shipped line items, while 158 of 158 "
+            "intercompany pairs match on reference where document_type = 'IC'.",
+        ],
+    )
+
+
+def bridge(con: LoggedConnection) -> dict:
+    """Entity by entity, then the FX effect, as bars for the consolidation waterfall."""
+    return _block(
+        con.query(
+            f"""
+            select entity_code,
+                   sum(entity_amount)                as local_sum,
+                   sum(entity_amount * {RATE_CASE})  as group_amount
+            from cons_shipped
+            group by entity_code
+            order by entity_code
+            """
+        ),
+        currency=config.GROUP_CURRENCY,
+    )
+
+
+def headline(con: LoggedConnection) -> dict:
+    """One row: the numbers the opening sentence is built from."""
+    return _block(
+        con.query(
+            f"""
+            with per_period as (
+                select period, account_category,
+                       any_value(pre_elimination_total) as shipped,
+                       sum(entity_amount * {RATE_CASE}) as corrected
+                from cons_shipped group by period, account_category
+            )
+            select
+              (select count(*) from per_period)                            as line_items,
+              (select count(distinct entity_code) from cons_shipped)       as entities,
+              (select count(distinct account_category) from cons_shipped)  as categories,
+              (select sum(abs(elimination_adjustments)) from cons_shipped) as eliminations,
+              sum(abs(corrected)) - sum(abs(shipped))                      as fx_error
+            from per_period
+            """
+        ),
+        currency=config.GROUP_CURRENCY,
+    )
+
+
+def statement(con: LoggedConnection, kind: str, period: int) -> dict:
+    """A printable statement: the extract's own line items, entities across the columns.
+
+    Sections, ordering, indents and subtotal flags come from the source (FINDINGS F1) —
+    this is presentation metadata, not something we invent.
+    """
+    return _block(
+        con.query(
+            """
+            select line_code, any_value(label) as label, any_value(section) as section,
+                   any_value(sort_order) as sort_order, any_value(indent_level) as indent_level,
+                   any_value(is_total) as is_total,
+                   sum(case when entity_code = '1000' then amount end) as e1000,
+                   sum(case when entity_code = '2000' then amount end) as e2000,
+                   sum(case when entity_code = '2100' then amount end) as e2100,
+                   sum(case when entity_code = '3000' then amount end) as e3000
+            from stmt_line
+            where statement_type = ? and fiscal_period = ? and fiscal_year = ?
+            group by line_code
+            order by any_value(sort_order)
+            """,
+            [kind, period, config.DEMO_FISCAL_YEAR],
+        ),
+        caveats=[
+            "Each column is in that entity's own functional currency: 1000 USD, 2000 EUR, "
+            "2100 GBP, 3000 SGD. Not translated, and deliberately not totalled.",
+            "Line items, sections and subtotals are as the entity reported them.",
+        ],
+    )
+
+
+def verification() -> list[dict]:
+    if not config.VERIFICATION_LOG.exists():
+        return []
+    return [
+        json.loads(line)
+        for line in config.VERIFICATION_LOG.read_text().splitlines()
+        if line.strip()
+    ]
+
+
+def _label_keys(node: Any) -> set[str]:
+    """Every label-column name used as a dict key anywhere in the cube."""
+    found: set[str] = set()
+    if isinstance(node, dict):
+        found |= {k for k in node if k in config.LABEL_COLUMNS}
+        for v in node.values():
+            found |= _label_keys(v)
+    elif isinstance(node, list):
+        for v in node:
+            found |= _label_keys(v)
+    return found
+
+
+def receipts(cube: dict) -> dict:
+    """trace_id -> the logged query behind it.
+
+    Resolved out of out/logs/queries.ndjson rather than captured in-process, so "show
+    workings" is the same lookup `cli logs by-trace` performs. If the log and the screen
+    could ever disagree, the receipt would be worthless.
+    """
+    wanted = _trace_ids(cube)
+    found: dict[str, dict] = {}
+    if not config.QUERY_LOG.exists():
+        return found
+    for line in config.QUERY_LOG.read_text().splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        tid = rec.get("trace_id")
+        if tid in wanted:
+            found[tid] = {
+                "sql": rec.get("sql", ""),
+                "duration_ms": rec.get("duration_ms"),
+                "row_count": rec.get("row_count"),
+                "caller": rec.get("caller"),
+            }
+    return found
+
+
+def _trace_ids(node: Any) -> set[str]:
+    found: set[str] = set()
+    if isinstance(node, dict):
+        if isinstance(node.get("trace_id"), str):
+            found.add(node["trace_id"])
+        for v in node.values():
+            found |= _trace_ids(v)
+    elif isinstance(node, list):
+        for v in node:
+            found |= _trace_ids(v)
+    return found
+
+
+def build() -> dict:
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=config.ROOT
+    ).stdout.strip()
+
+    with connect(why="export-cube") as con:
+        cube = {
+            "meta": {
+                "commit": commit,
+                "fiscal_scope": f"FY{config.DEMO_FISCAL_YEAR} P1-P12",
+                "group_currency": config.GROUP_CURRENCY,
+                "rate_basis": config.ENTITY_TO_GROUP_RATE_BASIS,
+                "decimals_cutoff": config.DECIMALS_CUTOFF,
+                "verify_stagger_ms": config.VERIFY_STAGGER_MS,
+                "source_rows": con.scalar("select count(*) from je_raw"),
+            },
+            "headline": headline(con),
+            "consolidation": consolidation(con),
+            "bridge": bridge(con),
+            "balance_sheet": statement(con, "balance_sheet", 12),
+            "income_statement": statement(con, "income_statement", 12),
+            "verification": verification(),
+        }
+    cube["receipts"] = receipts(cube)
+
+    # A leak would be a label column appearing as a KEY — an actual column of data. The
+    # names also appear as prose inside verification check S1, which exists to state that
+    # they are absent; grepping the serialised blob would flag that as a breach.
+    leaked = sorted(_label_keys(cube))
+    if leaked:
+        raise RuntimeError(f"SEAL BROKEN: {leaked} present as data in the cube")
+
+    blob = json.dumps(cube, indent=1, allow_nan=False)
+    if len(blob.encode()) > MAX_BYTES:
+        raise RuntimeError(
+            f"Cube is {len(blob.encode()):,} bytes, over the {MAX_BYTES:,} budget. "
+            "Something is inlining detail that belongs behind a drill."
+        )
+
+    CUBE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CUBE_PATH.write_text(blob)
+    return {"path": str(CUBE_PATH), "bytes": len(blob.encode()), "blocks": len(cube)}
