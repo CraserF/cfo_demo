@@ -94,6 +94,9 @@ export function VerificationBlock() {
                         className="w-full text-left px-4 py-3 flex gap-4 items-baseline"
                         style={{ cursor: "pointer" }}
                       >
+                        <span className="caret" aria-hidden style={{ color: "var(--color-ink-subtle)", flexShrink: 0 }}>
+                          ›
+                        </span>
                         <span
                           className="label"
                           style={{

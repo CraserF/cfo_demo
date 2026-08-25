@@ -29,7 +29,7 @@ running it. Regenerate the evidence with the commands in section 5.
 - Diverging bar chart, ten largest translation variances.
 - The 18-category table: as filed, translated, variance. `Show workings` → the SQL.
 
-**Act 2 — what else it found.** Seven controls, high severity first, then by value at risk:
+**Act 2 — what else it found.** Eight controls, high severity first, then by value at risk:
 
 | Severity | Finding | Rows | Value at risk (USD) |
 |---|---|---:|---:|
@@ -39,6 +39,7 @@ running it. Regenerate the evidence with the commands in section 5.
 | high | Journal entries that do not balance | 21 | 467,305 |
 | medium | Value concentrated in the last days of the period | 3 | 4,848,641,541 |
 | medium | Entries booked after the period was closed | 24 | 399,182,488 |
+| medium | Accounts used as dumping grounds | 16 | 1,082,333,664 |
 | medium | Suspiciously round amounts | 743 | 296,966,000 |
 
 Each row expands to its records and its SQL.
@@ -67,9 +68,9 @@ EMPTY B5           not frozen — correct, freezing happens on the day
 | `ingest.py` | working | Full ingest 8.5s |
 | `verify.py` | working | 12 checks. B1–B4 pass, B5 correctly empty |
 | `cube.py` | working | 9 blocks, 92 KB, receipts resolved from the query log |
-| `findings.py` | working | Seven controls, one SQL each |
+| `findings.py` | working | Eight controls, one SQL each |
 | `config.py` | working | Every threshold with the distribution that set it |
-| `findings.py` | working | Seven controls, one SQL each, plus a keys query so all seven can be scored |
+| `findings.py` | working | Eight controls, one SQL each, plus a keys query so all seven can be scored |
 | `validate.py` | working | Scores the frozen set against the sealed labels. Tested on a synthetic fixture only |
 
 ### Cube — 9 blocks
@@ -155,7 +156,6 @@ Nothing the demo requires.
 
 | Item | Est. | Why |
 |---|---|---|
-| An eighth control on inconsistent account descriptions | 15 min | Seven GL accounts carry more than one description; `199999` has at least six. A real finding, not built |
 | Run `cli freeze` on the day | 1 min | Populates B5 and timestamps the exception set before the labels open |
 
 ---
@@ -165,7 +165,7 @@ Nothing the demo requires.
 1. **`cli validate` has never run against the real labels.** Deliberate — running it would
    make the seal a story rather than a fact. `tests/test_validate.py` proves the scorer works
    using a synthetic fixture. The real scores are unknown until someone opens the envelope.
-2. **Four of the seven controls aggregate**, so their line-level keys come from a second
+2. **Five of the eight controls aggregate**, so their line-level keys come from a second
    query rather than the displayed rows. That is stated in the scorecard, not hidden.
 3. **Bundle is 736 KB**, essentially all ECharts core. Only matters for the emailed file,
    which is 1.1 MB total.

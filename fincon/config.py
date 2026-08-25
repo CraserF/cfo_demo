@@ -152,3 +152,10 @@ CONTROL_TAIL_SHARE = 0.20
 
 # How many exception rows travel in the cube. The full set stays in out/exceptions/.
 CONTROL_SAMPLE_ROWS = 50
+
+# A GL account should mean one thing. Above this many distinct descriptions on a single
+# account, it is being used as a dumping ground rather than an account. The distribution
+# is bimodal and the gap is unmissable: three accounts carry exactly 2 descriptions
+# (Operating Cash vs Cash and Cash Equivalents — harmless naming variants), and four
+# carry 138, 150, 155 and 159. Ten separates them with room to spare.
+CONTROL_ACCOUNT_NAMES_MAX = 10

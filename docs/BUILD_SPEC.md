@@ -66,7 +66,7 @@ Directly in two modules. This is the whole architecture.
 | File | Holds |
 |---|---|
 | `fincon/cube.py` | The consolidation, bridge, statement and headline queries, plus the cube writer |
-| `fincon/findings.py` | `CONTROLS`, a list of seven dicts — id, title, severity, plain-English explanation, and one SQL statement each |
+| `fincon/findings.py` | `CONTROLS`, a list of eight dicts — id, title, severity, plain-English explanation, and one SQL statement each |
 | `fincon/config.py` | Every threshold, with the distribution that set it in a comment beside it |
 | `fincon/validate.py` | The only module allowed to read `data/sealed/`. Scores the frozen set. Nothing else may import it |
 
@@ -96,7 +96,7 @@ Anchors, not routes. Max width 1180px. Tokens from `theme.css`, unchanged.
 of the ten largest translation variances, and the 18-category as-filed / translated /
 variance table.
 
-**Act 2 — what else it found.** Seven findings, high severity first then by value at risk.
+**Act 2 — what else it found.** Eight findings, high severity first then by value at risk.
 Plain-English titles, never an id. Each expands to a sample table and its SQL. A control that
 finds nothing **MUST** say so explicitly — never a zero, never a blank panel.
 

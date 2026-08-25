@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { getConsolidation, getHeadline, getMeta } from "../lib/cube";
 import { formatCount, formatMoney } from "../lib/format";
-import { baseOption, cssVar, useChart } from "../lib/chart";
+import { barLabel, baseOption, cssVar, useChart } from "../lib/chart";
 import { ShowWorkings } from "./ShowWorkings";
 
 /**
@@ -90,41 +90,40 @@ export function Consolidation() {
 function VarianceChart() {
   const ref = useRef<HTMLDivElement>(null);
   const rows = getConsolidation().rows.slice(0, 10).reverse();
-  const red = cssVar("--color-red", "#A32A28");
   const accent = cssVar("--color-accent", "#1B4D7A");
 
   useChart(ref, {
     ...baseOption(),
-    grid: { left: 150, right: 90, top: 8, bottom: 24, containLabel: false },
+    grid: { left: 158, right: 96, top: 6, bottom: 6, containLabel: false },
     xAxis: { type: "value", axisLabel: { show: false }, splitLine: { show: false } },
     yAxis: {
       type: "category",
       data: rows.map((r) => spaced(r.account_category)),
       axisTick: { show: false },
       axisLine: { show: false },
+      axisLabel: { fontSize: 12, color: cssVar("--color-ink", "#16161A") },
     },
     series: [
       {
         type: "bar",
-        data: rows.map((r) => ({
-          value: r.variance,
-          itemStyle: { color: r.variance < 0 ? red : accent },
-        })),
-        barWidth: 14,
-        label: {
-          show: true,
+        // One accent. Direction carries the sign; colour would be decoration, and
+        // DESIGN.md reserves colour for status.
+        data: rows.map((r) => ({ value: r.variance, itemStyle: { color: accent } })),
+        barWidth: 15,
+        label: barLabel({
           position: "right",
           formatter: (p: { value: number }) => formatMoney(p.value),
-        },
+        }),
       },
     ],
   });
 
   return (
     <figure className="mt-10">
-      <div ref={ref} style={{ height: `${rows.length * 30 + 40}px` }} />
+      <div ref={ref} style={{ height: `${rows.length * 34 + 24}px` }} />
       <figcaption className="label mt-2" style={{ textTransform: "none", letterSpacing: 0 }}>
-        Ten largest translation variances. Blue overstates the group position, red understates it.
+        The ten categories where translating the four currencies moves the number most.
+        Bars right of the axis were understated as filed; bars left were overstated.
       </figcaption>
     </figure>
   );

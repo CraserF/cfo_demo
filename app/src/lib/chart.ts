@@ -85,6 +85,19 @@ export function baseOption(): BaseChartOption {
   };
 }
 
+/** Bar value labels. Tabular figures at the micro size, so a chart's numbers match the
+ * tables around it rather than defaulting to ECharts' own sans at 12px. */
+export function barLabel(overrides: Record<string, unknown> = {}) {
+  return {
+    show: true,
+    fontFamily: cssVar("--font-sans", "IBM Plex Sans, sans-serif"),
+    fontSize: 11,
+    color: cssVar("--color-ink-muted", "#6B6B73"),
+    fontFeatureSettings: '"tnum"',
+    ...overrides,
+  };
+}
+
 /** Lifecycle only: create on mount, update on option change, resize with the container,
  * dispose on unmount. No chart-specific logic belongs in this hook. */
 export function useChart(

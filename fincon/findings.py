@@ -206,6 +206,38 @@ CONTROLS: list[dict] = [
         """,
     },
     {
+        "id": "account_names",
+        "title": "Accounts used as dumping grounds",
+        "severity": SEVERITY_MEDIUM,
+        "explanation": (
+            "A general ledger account should mean one thing. These carry hundreds of "
+            "different descriptions on the same account number, which means nobody can say "
+            "what is actually in them — and they are in your balance sheet."
+        ),
+        "keys_sql": FJ + f"""
+            select document_id, line_number from fj
+            where gl_account in (
+                select gl_account from fj group by 1
+                having count(distinct account_description) > {config.CONTROL_ACCOUNT_NAMES_MAX})
+            order by document_id, line_number
+        """,
+        "sql": FJ + f"""
+            select entity_code, gl_account,
+                   count(distinct account_description) as distinct_names,
+                   count(*) as lines,
+                   min(account_description) as example_name,
+                   round(sum(abs(signed_amount_group)), 2) as amount_group
+            from fj
+            where gl_account in (
+                select gl_account from fj group by 1
+                having count(distinct account_description) > {config.CONTROL_ACCOUNT_NAMES_MAX})
+            group by entity_code, gl_account
+            order by count(distinct account_description) desc,
+                     sum(abs(signed_amount_group)) desc,
+                     entity_code, gl_account
+        """,
+    },
+    {
         "id": "round_numbers",
         "title": "Suspiciously round amounts",
         "severity": SEVERITY_MEDIUM,

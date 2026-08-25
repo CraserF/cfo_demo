@@ -39,9 +39,11 @@ export interface ConsolidationRow {
 }
 
 export interface BridgeRow {
+  account_category: string;
   entity_code: string;
-  local_sum: number;
-  group_amount: number;
+  as_filed: number;
+  fx_effect: number;
+  translated: number;
 }
 
 export interface StatementRow {

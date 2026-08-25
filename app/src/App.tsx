@@ -16,9 +16,10 @@ export function App() {
       <main className="mx-auto w-full max-w-[1180px] px-8 grow">
         <div className="py-14">
           <Consolidation />
-          <div className="mt-14">
-            <Bridge />
-          </div>
+        </div>
+        <hr className="rule" style={{ borderTopWidth: 1 }} />
+        <div className="py-14">
+          <Bridge />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
         <div className="py-14">

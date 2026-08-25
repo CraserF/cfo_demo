@@ -83,6 +83,7 @@ querying the distribution first** — which is the step both previous builds ski
 | 5 | **Post-close postings** | 1,245 documents / 5,028 lines | `is_post_close` flag, no threshold needed |
 | 6 | **Period-end concentration** | 3 of 4 entities | Manual value in the last 3 days: 1000 = 25.7%, 3000 = 23.2%, 2100 = 22.0%, 2000 = 15.5%. Expected for 3 of ~30 days is 10%, so flag above 2x expected |
 | 7 | **Round-number postings** | 743 lines | Exact multiples of 100,000. Multiples of 10,000 gives 1,541 |
+| 8 | **Accounts used as dumping grounds** | 16 entity/account pairs, 12,456 lines, **1.08bn** | More than 10 distinct `account_description` values on one `gl_account`. The distribution is bimodal with an unmissable gap: three accounts carry exactly 2 names (Operating Cash vs Cash and Cash Equivalents — harmless variants), and four carry **138, 150, 155 and 159**. Accounts 199999, 299999, 399999 and 999999 |
 
 **CUT — person concentration (was C14).** Top poster share of manual value peaks at **12.1%**
 (USER0005, entity 2000). Any defensible 20-25% threshold returns **zero rows**. It would have

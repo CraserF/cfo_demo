@@ -74,19 +74,48 @@ def consolidation(con: LoggedConnection) -> dict:
 
 
 def bridge(con: LoggedConnection) -> dict:
-    """Entity by entity, then the FX effect, as bars for the consolidation waterfall."""
+    """A per-category FX bridge that reconciles exactly.
+
+    as-filed + the sum of each entity's translation effect = translated. The effect for an
+    entity is entity_amount * (rate - 1), which is zero for the USD parent — so the chart
+    shows, correctly, that none of the error originates in the parent.
+
+    The previous version summed all eighteen categories together, which added balance sheet
+    to income statement and produced a total that reconciled to nothing.
+    """
+    rate_minus_one = "case entity_code " + " ".join(
+        f"when '{k}' then {v - 1}" for k, v in config.ENTITY_TO_GROUP_RATE.items()
+    ) + " end"
     return _block(
         con.query(
             f"""
-            select entity_code,
-                   round(sum(entity_amount), 2)                as local_sum,
-                   round(sum(entity_amount * {RATE_CASE}), 2)  as group_amount
-            from cons_shipped
-            group by entity_code
-            order by entity_code
+            with per_cat as (
+                select account_category,
+                       round(sum(abs(sum_fx)), 2) as rank_by
+                from (
+                    select period, account_category,
+                           sum(entity_amount * ({rate_minus_one})) as sum_fx
+                    from cons_shipped group by 1, 2)
+                group by 1
+            )
+            select c.account_category,
+                   c.entity_code,
+                   round(sum(c.entity_amount), 2)                        as as_filed,
+                   round(sum(c.entity_amount * ({rate_minus_one})), 2)   as fx_effect,
+                   round(sum(c.entity_amount * {RATE_CASE}), 2)          as translated
+            from cons_shipped c
+            join per_cat p on p.account_category = c.account_category
+            group by c.account_category, c.entity_code
+            order by max(p.rank_by) desc, c.account_category, c.entity_code
             """
         ),
         currency=config.GROUP_CURRENCY,
+        caveats=[
+            f"Translated at {config.ENTITY_TO_GROUP_RATE_BASIS}.",
+            "As filed is the entity's own figure in its functional currency, which is what "
+            "the shipped consolidation added up.",
+            "Entity 1000 reports in USD, so its translation effect is nil by definition.",
+        ],
     )
 
 

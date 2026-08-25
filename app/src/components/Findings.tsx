@@ -37,10 +37,13 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
     <details className={first ? "" : "border-t rule"}>
       <summary
         className="px-5 py-4 grid items-baseline gap-4 cursor-pointer list-none"
-        style={{ gridTemplateColumns: "1fr 8rem 12rem" }}
+        style={{ gridTemplateColumns: "1fr 7rem 13rem" }}
       >
         <div>
           <div className="flex items-baseline gap-2">
+            <span className="caret" aria-hidden style={{ color: "var(--color-ink-subtle)" }}>
+              ›
+            </span>
             <Dot rag={rag} />
             <span style={{ fontSize: "var(--text-lede)" }}>{f.title}</span>
             <span className="label" style={{ color: `var(--color-${rag}, var(--color-ink-subtle))` }}>
