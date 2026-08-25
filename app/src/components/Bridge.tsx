@@ -78,51 +78,26 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
 
   const filed = rows.reduce((a, r) => a + r.as_filed, 0);
   const translated = rows.reduce((a, r) => a + r.translated, 0);
+  const net = translated - filed;
 
-  // Four of these categories are credit balances, so their figures are negative and the
-  // bars would hang below the axis — a waterfall reading downwards is a waterfall nobody
-  // reads. Everything is normalised to magnitude so every category rises from the same
-  // base. The arithmetic is linear, so the bridge still reconciles exactly; the caption
-  // says which way round it is.
-  const sign = filed < 0 ? -1 : 1;
-  const isCredit = sign === -1;
-
-  const ink = cssVar("--color-ink", "#16161A");
-  const muted = cssVar("--color-ink-subtle", "#9C9CA4");
   const accent = cssVar("--color-accent", "#1B4D7A");
+  const muted = cssVar("--color-ink-subtle", "#9C9CA4");
 
-  // Floating steps: a transparent base bar carries each step up to where it starts.
-  const labels = ["As filed", ...rows.map((r) => `${r.entity_code} · ${ENTITY_CCY[r.entity_code]}`), "Translated"];
-  const base: number[] = [0];
-  const span: (number | null)[] = [filed];
-  const colors: string[] = [ink];
-
-  let running = filed;
-  for (const r of rows) {
-    const lo = Math.min(running, running + r.fx_effect);
-    base.push(lo);
-    span.push(Math.abs(r.fx_effect));
-    // Accent for every real step. The bar's own direction shows which way it moved;
-    // colouring by sign would be decoration, which DESIGN.md does not allow.
-    colors.push(r.fx_effect === 0 ? muted : accent);
-    running += r.fx_effect;
-  }
-  base.push(0);
-  span.push(translated);
-  colors.push(ink);
-
-  const stepValues = [filed, ...rows.map((r) => r.fx_effect), translated];
+  // Not a waterfall. The translation effects are 11-19% of the totals, so floating them on
+  // top of a full-height total bar rendered them as slivers hanging near the top of the
+  // chart with nothing under them. They are now drawn on their own scale, every bar
+  // grounded on the base line, and the two totals are stated as figures above instead.
+  const effects = rows.map((r) => r.fx_effect);
 
   useChart(ref, {
     ...baseOption(),
-    grid: { left: 8, right: 8, top: 36, bottom: 34, containLabel: true },
+    grid: { left: 8, right: 8, top: 34, bottom: 34, containLabel: true },
     xAxis: {
       type: "category",
-      data: labels,
+      data: rows.map((r) => `${r.entity_code} · ${ENTITY_CCY[r.entity_code]}`),
       axisTick: { show: false },
-      // The base line. Every bar starts here, which is the whole point of the chart.
       axisLine: { show: true, lineStyle: { color: cssVar("--color-ink", "#16161A"), width: 1 } },
-      axisLabel: { color: cssVar("--color-ink-muted", "#6B6B73"), fontSize: 11 },  // --text-micro
+      axisLabel: { color: cssVar("--color-ink-muted", "#6B6B73"), fontSize: 11 },
     },
     yAxis: {
       type: "value",
@@ -131,16 +106,22 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
       splitLine: { lineStyle: { color: cssVar("--color-rule", "#E6E3DE") } },
     },
     series: [
-      { type: "bar", stack: "w", itemStyle: { color: "transparent" }, data: base, silent: true },
       {
         type: "bar",
-        stack: "w",
         barWidth: 52,
-        data: span.map((v, i) => ({ value: v, itemStyle: { color: colors[i] } })),
+        // Height is magnitude so every bar rises from the base; the label carries the sign.
+        data: effects.map((v) => ({
+          value: Math.abs(v),
+          itemStyle: { color: v === 0 ? muted : accent },
+        })),
         label: barLabel({
           position: "top",
-          formatter: (p: { dataIndex: number }) => formatMoney(stepValues[p.dataIndex]),
           color: cssVar("--color-ink", "#16161A"),
+          formatter: (p: { dataIndex: number }) => {
+            const v = effects[p.dataIndex];
+            if (v === 0) return "nil";
+            return `${v > 0 ? "▲" : "▼"} ${formatMoney(Math.abs(v))}`;
+          },
         }),
       },
     ],
@@ -148,18 +129,45 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
 
   return (
     <figure className="mt-8">
-      <div ref={ref} style={{ height: "300px" }} />
-      <figcaption
-        className="note mt-2"
-      >
-        As filed {formatMoney(filed)} {currency}, plus each entity's translation effect,
-        gives {formatMoney(translated)} {currency}. The parent reports in USD, so its effect
-        is nil — every bar in between is an entity whose currency was never converted.
-        {isCredit
-          ? " This is a credit balance: bar heights show magnitude, and the figures beneath them keep their real sign."
-          : ""}
+      <div className="flex flex-wrap items-baseline gap-x-10 gap-y-3">
+        <Total label="As filed" value={filed} currency={currency} />
+        <span aria-hidden style={{ color: "var(--color-ink-subtle)" }}>→</span>
+        <Total label="Translated" value={translated} currency={currency} />
+        <div>
+          <p className="label">Net effect of translating</p>
+          <p
+            className="font-[family-name:var(--font-serif)] tabular mt-1"
+            style={{ fontSize: "var(--text-title)", color: "var(--color-accent)" }}
+          >
+            {net > 0 ? "▲" : "▼"} {formatMoney(Math.abs(net))}
+          </p>
+        </div>
+      </div>
+
+      <div ref={ref} style={{ height: "260px" }} className="mt-6" />
+
+      <figcaption className="note mt-2">
+        One bar per entity: how much that company's figures move when its own currency is
+        actually converted. Bar height is the size of the move and the label shows its
+        direction; the parent reports in {currency}, so its effect is nil. The four together
+        are the difference between the two figures above.
       </figcaption>
     </figure>
+  );
+}
+
+function Total({ label, value, currency }: { label: string; value: number; currency: string }) {
+  return (
+    <div>
+      <p className="label">{label}</p>
+      <p
+        className="font-[family-name:var(--font-serif)] tabular mt-1"
+        style={{ fontSize: "var(--text-title)" }}
+      >
+        {formatMoney(value)}{" "}
+        <span className="label" style={{ fontSize: "var(--text-micro)" }}>{currency}</span>
+      </p>
+    </div>
   );
 }
 

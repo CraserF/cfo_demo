@@ -79,6 +79,18 @@ with tabular figures.
 
 ---
 
+### 18. The waterfall left its middle bars hanging (severity: medium)
+
+Grounding the axis at zero fixed the two end bars and did nothing for the steps. The
+translation effects are 11-19% of the category totals, so floating them on top of a
+full-height total rendered them as slivers near the top of the chart with empty space
+underneath — Cash and Revenue especially.
+
+It is no longer a waterfall. The two totals are stated as figures, and the effects are drawn
+on their own scale with every bar rising from the base line. Height is magnitude so nothing
+hangs; the label carries the direction with an arrow rather than colour, since direction is
+information here and DESIGN.md keeps colour for status.
+
 ### 12. "Value at risk" stacked incomparable quantities (severity: high)
 
 The ranked list put 9.3bn (large manual entries) beside 467k (unbalanced documents) in one
