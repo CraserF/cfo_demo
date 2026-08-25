@@ -16,3 +16,4 @@ app/node_modules/
 app/tsconfig.tsbuildinfo
 out/exceptions/
 app/src/data/cube.json
+out/fincon-dashboard.html
