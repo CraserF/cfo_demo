@@ -14,6 +14,10 @@ DOCS = ROOT / "docs"
 
 # doc -> (read it when, one-line summary)
 SUMMARIES: dict[str, tuple[str, str]] = {
+    "STATUS.md": (
+        "First — when you want to know what is built and what is not",
+        "Before/after: what a viewer sees today, every piece and its exact state, how to test each one, and what the live build still has to do.",
+    ),
     "FINDINGS.md": (
         "Before computing anything — every verified number lives here",
         "The consolidation error, the seven control findings with their thresholds, ledger shape, and the cannot-answer list. Never re-derive these.",

@@ -11,6 +11,8 @@ Rules for everything in `docs/`:
 - No aspirational content. Document what IS, not what is planned.
 
 
+**Start with [STATUS.md](STATUS.md)** — what is built, what is not, and how to test it.
+
 | Document | Read it when | One-line summary |
 |---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Before writing any module, or when unsure what owns what | Layer diagram, data flow, the 'LLM never computes' rule and what each module must not do. |
@@ -25,6 +27,7 @@ Rules for everything in `docs/`:
 | [JOURNAL.md](JOURNAL.md) | At the start of a session, to recover context | Append-only log of what was done, learned, and what remains unknown. |
 | [REVIEW.md](REVIEW.md) | Before changing tooling or structure, and when planning the demo run | What to change before demo day and what to leave alone, with the reasoning. |
 | [RUNBOOK.md](RUNBOOK.md) | Before running anything, and when something breaks | Every make target and CLI command, with an example and the expected output. |
+| [STATUS.md](STATUS.md) | First — when you want to know what is built and what is not | Before/after: what a viewer sees today, every piece and its exact state, how to test each one, and what the live build still has to do. |
 | [cfo-demo-prompt-pack.md](cfo-demo-prompt-pack.md) | When you need the demo run sheet | The operator's prompt pack: architecture, prompts 0A-4, data reality check, Appendix A of verified numbers. |
 
 ## Outside docs/
