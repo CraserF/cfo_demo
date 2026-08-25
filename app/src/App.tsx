@@ -37,7 +37,7 @@ export function App() {
       </main>
       <footer className="border-t rule">
         <div className="mx-auto max-w-[1180px] px-8 py-4 label">
-          Every figure carries the trace_id of the query that produced it.
+          Every figure on this page was read from the ledger by a query you can see.
         </div>
       </footer>
     </div>

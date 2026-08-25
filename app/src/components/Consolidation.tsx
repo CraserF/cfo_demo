@@ -22,8 +22,8 @@ export function Consolidation() {
         className="font-[family-name:var(--font-serif)] mt-3 max-w-[46ch]"
         style={{ fontSize: "var(--text-figure)", lineHeight: 1.25 }}
       >
-        {formatCount(h.line_items)} line items were consolidated by adding {h.entities}{" "}
-        currencies together untranslated, and eliminating nothing.
+        {formatCount(h.line_items)} lines were consolidated by adding {h.entities}{" "}
+        currencies together without converting them, and removing no intercompany trading.
       </h2>
 
       <div className="mt-8 flex flex-wrap items-end gap-x-12 gap-y-6">
@@ -31,19 +31,19 @@ export function Consolidation() {
           label={`Overstatement from FX alone (${ccy})`}
           value={formatMoney(h.fx_error)}
           rag="red"
-          note="Before any elimination is applied"
+          note="Before any trading between the companies is removed"
         />
         <Figure
-          label="Intercompany eliminated"
+          label="Trading between the companies removed"
           value={formatMoney(h.eliminations)}
           rag="red"
-          note={`Zero across all ${formatCount(h.line_items)} line items`}
+          note={`Nothing removed, on any of the ${formatCount(h.line_items)} lines`}
         />
         <Figure
-          label="Matched intercompany pairs"
+          label="Intercompany pairs sitting in the ledger"
           value="158 of 158"
           rag="amber"
-          note="Present in the ledger, absent from the consolidation"
+          note="Every one of them matched, and none of them removed"
         />
       </div>
 
@@ -58,8 +58,8 @@ export function Consolidation() {
             <tr className="border-b rule">
               <Th align="left">Category</Th>
               <Th>As filed</Th>
-              <Th>Translated</Th>
-              <Th>Variance</Th>
+              <Th>Converted first</Th>
+              <Th>Difference</Th>
             </tr>
           </thead>
           <tbody>
@@ -122,8 +122,9 @@ function VarianceChart() {
     <figure className="mt-10">
       <div ref={ref} style={{ height: `${rows.length * 34 + 24}px` }} />
       <figcaption className="note mt-2">
-        The ten categories where translating the four currencies moves the number most.
-        Bars right of the axis were understated as filed; bars left were overstated.
+        The ten places where converting the four currencies changes the reported number
+        most. Bars to the right were understated in the accounts as filed; bars to the left
+        were overstated.
       </figcaption>
     </figure>
   );

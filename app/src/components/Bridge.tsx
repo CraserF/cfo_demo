@@ -31,12 +31,12 @@ export function Bridge() {
     <section id="bridge" className="scroll-mt-20">
       <div className="flex items-baseline justify-between gap-6 flex-wrap">
         <div>
-          <p className="label">Where the error comes from</p>
+          <p className="label">Which company the error comes from</p>
           <h2
             className="font-[family-name:var(--font-serif)] mt-3 max-w-[46ch]"
             style={{ fontSize: "var(--text-figure)", lineHeight: 1.25 }}
           >
-            {spaced(category)}, entity by entity.
+            {spaced(category)}, company by company.
           </h2>
         </div>
         <div className="flex flex-wrap gap-1 shrink-0">
@@ -81,7 +81,7 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
   const net = translated - filed;
 
   const accent = cssVar("--color-accent", "#1B4D7A");
-  const muted = cssVar("--color-ink-subtle", "#9C9CA4");
+  const muted = cssVar("--color-ink-subtle", "#8B8B93");
 
   // Not a waterfall. The translation effects are 11-19% of the totals, so floating them on
   // top of a full-height total bar rendered them as slivers hanging near the top of the
@@ -134,7 +134,7 @@ function Waterfall({ rows, currency }: { rows: ReturnType<typeof getBridge>["row
         <span aria-hidden style={{ color: "var(--color-ink-subtle)" }}>→</span>
         <Total label="Translated" value={translated} currency={currency} />
         <div>
-          <p className="label">Net effect of translating</p>
+          <p className="label">Difference converting makes</p>
           <p
             className="font-[family-name:var(--font-serif)] tabular mt-1"
             style={{ fontSize: "var(--text-title)", color: "var(--color-accent)" }}

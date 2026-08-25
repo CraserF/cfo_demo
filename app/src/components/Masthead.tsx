@@ -26,7 +26,7 @@ export function Masthead() {
           >
             Group consolidation · {meta.fiscal_scope}
           </h1>
-          <p className="label">Four entities · USD, EUR, GBP, SGD · {meta.rate_basis}</p>
+          <p className="label">Four companies · US, Europe, UK, Singapore · converted at the {meta.rate_basis}</p>
         </div>
         <nav className="flex items-center gap-5 shrink-0" aria-label="Sections">
           {SECTIONS.map((s) => (
@@ -77,15 +77,16 @@ function TraceIndex() {
           className="font-[family-name:var(--font-serif)]"
           style={{ fontSize: "var(--text-title)" }}
         >
-          Every trace_id on this page
+          Every query behind this page
         </h2>
         <p className="mt-1" style={{ color: "var(--color-ink-muted)" }}>
-          {ids.length} quer{ids.length === 1 ? "y" : "ies"} behind the figures on screen.
-          Each figure also carries its own Show workings link with the SQL — this is the index.
+          Every figure on this page came from one of these {ids.length} queries against the
+          ledger. Each figure has its own "Show workings" link with the query behind it —
+          this is the full list.
         </p>
         {ids.length === 0 ? (
-          <p className="mt-4" style={{ color: "var(--color-ink-subtle)" }}>
-            Nothing is wired into the cube yet, so there is nothing to index. This is the
+          <p className="mt-4" style={{ color: "var(--color-ink-muted)" }}>
+            Nothing has been calculated yet, so there is nothing to list. That is the
             honest state, not an error.
           </p>
         ) : (
@@ -96,7 +97,7 @@ function TraceIndex() {
                 className="py-2 mono border-b rule"
                 style={{ fontSize: "var(--text-micro)" }}
               >
-                {id} — {cube.receipts[id].caller ?? "unknown caller"}
+                {id.slice(0, 8)} — {(cube.receipts[id].caller ?? "").replace("fincon.", "").replace(/_/g, " ") || "unknown"}
               </li>
             ))}
           </ul>

@@ -28,12 +28,12 @@ export function Statements() {
     <section id="statements" className="scroll-mt-20">
       <div className="flex items-baseline justify-between gap-6 flex-wrap">
         <div>
-          <p className="label">As each entity reported it</p>
+          <p className="label">As each company reported it</p>
           <h2
             className="font-[family-name:var(--font-serif)] mt-3 max-w-[46ch]"
             style={{ fontSize: "var(--text-figure)", lineHeight: 1.25 }}
           >
-            Four sets of books, four currencies, period 12.
+            Four sets of books, four currencies, at the end of the year.
           </h2>
         </div>
         <div className="flex gap-1 shrink-0 flex-wrap">
@@ -92,7 +92,7 @@ export function Statements() {
               {shown.map((e) => (
                 <th key={e} className="label px-5 py-2 text-right" style={{ fontWeight: 500 }}>
                   {e.slice(1)}
-                  <span className="block" style={{ color: "var(--color-ink-subtle)" }}>
+                  <span className="block" style={{ color: "var(--color-ink-muted)" }}>
                     {ENTITY_CURRENCY[e]}
                   </span>
                 </th>

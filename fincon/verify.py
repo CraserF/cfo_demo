@@ -31,9 +31,9 @@ from fincon import config
 from fincon.db import connect
 from fincon.logging import log_event, read_ndjson
 
-GROUP_DATA = "Data"
+GROUP_DATA = "What the ledger actually contains"
 GROUP_SEAL = "The seal"
-GROUP_BUILT = "What's been built"
+GROUP_BUILT = "What this tool has produced"
 
 
 @dataclass
@@ -53,18 +53,18 @@ class Check:
 # The full list, in order, with no results. The UI renders this greyed out before the
 # run so the room can read what is about to be checked.
 PLAN: list[tuple[str, str, str]] = [
-    ("D1", GROUP_DATA, "Warehouse exists — rows, documents, entities, periods"),
-    ("D2", GROUP_DATA, "Debit/credit integrity — documents where debits equal credits"),
-    ("D3", GROUP_DATA, "FX relationship — which hypothesis holds, and at what match rate"),
-    ("D4", GROUP_DATA, "Column census — usable columns vs columns too null to use"),
-    ("S1", GROUP_SEAL, "Label columns in the warehouse — expect NONE FOUND"),
-    ("S2", GROUP_SEAL, "Sealed file present — row count and SHA-256"),
-    ("S3", GROUP_SEAL, "Sealed file access log — has anything but validate.py opened it?"),
-    ("B1", GROUP_BUILT, "Figures on the page"),
-    ("B2", GROUP_BUILT, "Controls defined"),
-    ("B3", GROUP_BUILT, "Dashboard panels present"),
-    ("B4", GROUP_BUILT, "Exceptions found"),
-    ("B5", GROUP_BUILT, "Frozen evidence commit"),
+    ("D1", GROUP_DATA, "The ledger loaded — how many lines, documents, companies and periods"),
+    ("D2", GROUP_DATA, "Do the books balance — documents where debits equal credits"),
+    ("D3", GROUP_DATA, "Which amount column can be trusted, and how often it agrees"),
+    ("D4", GROUP_DATA, "Which fields are actually filled in, and which are empty"),
+    ("S1", GROUP_SEAL, "The answer key is not in the ledger — expect NONE FOUND"),
+    ("S2", GROUP_SEAL, "The answer key is sealed, and this is its fingerprint"),
+    ("S3", GROUP_SEAL, "Has anything opened the sealed answer key? Every attempt is logged"),
+    ("B1", GROUP_BUILT, "Figures calculated for this page"),
+    ("B2", GROUP_BUILT, "Checks written to run across the ledger"),
+    ("B3", GROUP_BUILT, "Sections built on this page"),
+    ("B4", GROUP_BUILT, "Findings produced and written down"),
+    ("B5", GROUP_BUILT, "Findings locked and timestamped, before the answer key opens"),
 ]
 
 

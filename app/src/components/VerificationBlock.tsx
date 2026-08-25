@@ -61,8 +61,14 @@ export function VerificationBlock() {
         className="font-[family-name:var(--font-serif)] mt-3 max-w-[48ch]"
         style={{ fontSize: "var(--text-figure)", lineHeight: 1.25 }}
       >
-        Twelve checks. Three of them prove nothing here has seen an answer key.
+        Twelve checks, run against the ledger every time this page is built.
       </h2>
+
+      <p className="note mt-4">
+        Nothing on this page is asserted. Each line below is a question put to the ledger and
+        the answer it gave, and each one opens to show exactly what was asked. Three of them
+        exist to prove the tool was never shown which entries were the suspicious ones.
+      </p>
 
       <div className="card mt-8">
       {groups.map(({ group, rows: groupRows }) => {
@@ -78,8 +84,10 @@ export function VerificationBlock() {
               </h3>
               {isSeal && (
                 <p className="mt-1" style={{ color: "var(--color-ink-muted)", maxWidth: "62ch" }}>
-                  The four label columns were removed before this warehouse existed. S3 reads
-                  back every attempt to open the quarantine — including any this session made.
+                  This dataset came with an answer key — a list of which entries were planted
+                  as suspicious. It was removed before the ledger was ever loaded and locked
+                  away. Every attempt to open it is recorded, and the last line here reads
+                  that record back.
                 </p>
               )}
             </div>
@@ -144,7 +152,7 @@ export function VerificationBlock() {
                             whiteSpace: "pre-wrap",
                           }}
                         >
-                          {row.evidence || "No evidence recorded."}
+                          {row.evidence || "Nothing recorded for this check — that is a fault, not a result."}
                         </pre>
                       
                     </details>
@@ -160,10 +168,10 @@ export function VerificationBlock() {
           {failures > 0 ? (
             <span style={{ color: "var(--color-red)" }}>{failures} check(s) failed</span>
           ) : (
-            "All checks pass"
+            "Every check passed"
           )}
         </span>
-        <span className="tabular">{rows.length} checks</span>
+        <span className="tabular">{rows.length} checks, re-run on every build</span>
       </div>
       </div>
     </section>

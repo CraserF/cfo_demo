@@ -65,6 +65,7 @@ export interface Finding {
   severity: "high" | "medium" | "low";
   explanation: string;
   measure: string;
+  rule: string;
   exception_count: number;
   value_at_risk: number;
   currency: string;

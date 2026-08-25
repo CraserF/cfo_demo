@@ -79,6 +79,36 @@ with tabular figures.
 
 ---
 
+### 19. Text that failed contrast, in the place it mattered most (severity: high)
+
+`--color-ink-subtle` measured **2.61:1** against the canvas — below the 4.5 small text needs
+and below the 3.0 anything needs. It was carrying the line under every finding's figure, the
+currency labels on the statement columns, and the empty-state message, so that text was
+effectively invisible.
+
+Two changes. The token moved to `#8B8B93` (3.24:1) and is now reserved for non-essential
+marks — em dashes, nil markers, disclosure carets. Every piece of text a reader actually has
+to read moved to `--color-ink-muted`, which measures 5.06:1. Contrast was checked against all
+three surfaces, not just the white one.
+
+### 20. The page was written for whoever built it (severity: high)
+
+`trace_id`, "Called by: fincon.cube.headline", "Column census — usable columns vs columns too
+null to use", "eliminations are zero on all 216 line items while 158 of 158 intercompany
+pairs match on reference where document_type = 'IC'". All of it on screen, in front of a CFO.
+
+Rewritten throughout, from the reader's side of the table: the twelve check names, the group
+headings, every caveat, the Show workings dialog, the masthead, the footer. "Entity" became
+"company"; "translated" is now explained as converting a currency; the dialog is headed *How
+this number was worked out* and says the query can be re-run by anyone.
+
+### 21. Nothing said why an entry had been flagged (severity: high)
+
+The first question in the room is "why did it pick those?" and the page had no answer — the
+thresholds lived in a config file. Each control now carries a `rule` in plain words, shown
+inside the finding: *"Entries typed in by hand worth 10,000,000 USD or more. Below that there
+are thousands of them, and a list nobody can read is not a control."*
+
 ### 18. The waterfall left its middle bars hanging (severity: medium)
 
 Grounding the axis at zero fixed the two end bars and did nothing for the steps. The

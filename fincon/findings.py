@@ -9,6 +9,10 @@ Every threshold comes from fincon.config, where the distribution that set it is 
 Nothing here has ever seen a label: detection is accounting logic and statistical
 properties only, which is what makes the sealed-envelope comparison meaningful.
 
+Each control carries a `rule`: the reason it picked what it picked, in words a CFO can
+challenge, shown on screen next to the finding. "Who set that threshold" is the first
+question in the room and it should not need a config file to answer.
+
 Each control also carries a `measure`: one line saying what its own number counts. They are
 not the same quantity — an out-of-balance amount and the value of entries under review are
 different things, and stacking them in one column invites a reader to rank them against each
@@ -49,6 +53,7 @@ SEVERITY_HIGH, SEVERITY_MEDIUM = "high", "medium"
 CONTROLS: list[dict] = [
     {
         "id": "suspense",
+        "rule": "Every line posted to a suspense account and still sitting there at year end. There is no threshold — money in suspense at year end is a finding on its own.",
         "measure": "Unexplained balance sitting in suspense",
         "keys_sql": FJ + """
             select document_id, line_number from fj
@@ -72,6 +77,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "duplicates",
+        "rule": f"Same company, same account, same day, same amount — but two different document numbers, and worth at least {config.CONTROL_DUPLICATE_FLOOR:,.0f} {config.GROUP_CURRENCY}.",
         "observed_max_sql": FJ + """
             select max(n) as v from (
                 select count(distinct document_id) as n from fj
@@ -115,6 +121,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "unbalanced",
+        "rule": "Any document where the debits and the credits do not agree, to the nearest cent.",
         "measure": "Amount by which the entries fail to balance",
         "title": "Journal entries that do not balance",
         "severity": SEVERITY_HIGH,
@@ -136,6 +143,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "material_manual",
+        "rule": f"Entries typed in by hand worth {config.CONTROL_MANUAL_MATERIALITY:,.0f} {config.GROUP_CURRENCY} or more. Below that there are thousands of them, and a list nobody can read is not a control.",
         "observed_max_sql": FJ + """
             select round(max(abs(signed_amount_group)), 2) as v from fj where is_manual
         """,
@@ -161,6 +169,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "post_close",
+        "rule": "Every entry the accounting system itself marked as posted after the period had been closed.",
         "measure": "Value posted after the period closed",
         "keys_sql": FJ + """
             select document_id, line_number from fj
@@ -183,6 +192,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "period_end",
+        "rule": f"Companies where more than {config.CONTROL_TAIL_SHARE:.0%} of the month's hand-typed value lands in the last {config.CONTROL_TAIL_DAYS} days. In a normal month those days would carry about a tenth.",
         "observed_max_sql": FJ + f"""
             select round(max(sh), 4) as v from (
               select entity_code,
@@ -235,6 +245,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "account_names",
+        "rule": f"Accounts carrying more than {config.CONTROL_ACCOUNT_NAMES_MAX} different descriptions. Three accounts here use two names, which is ordinary. Four use over a hundred.",
         "observed_max_sql": FJ + """
             select max(n) as v from (
                 select count(distinct account_description) as n from fj group by gl_account)
@@ -273,6 +284,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "round_numbers",
+        "rule": f"Amounts that are an exact multiple of {config.CONTROL_ROUND_MULTIPLE:,.0f}. Genuine transactions rarely land on a round number.",
         "measure": "Value of the round-number entries",
         "title": "Suspiciously round amounts",
         "severity": SEVERITY_MEDIUM,
@@ -340,6 +352,7 @@ def run(con: LoggedConnection, spec: dict) -> dict:
         "value_at_risk": value_at_risk,
         "currency": config.GROUP_CURRENCY,
         "measure": spec["measure"],
+        "rule": spec["rule"],
         "columns": list(df.columns),
         "sample": rows[: config.CONTROL_SAMPLE_ROWS],
         "trace_id": res.trace_id,

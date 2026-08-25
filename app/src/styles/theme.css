@@ -13,7 +13,12 @@
   /* Ink */
   --color-ink:         #16161A;
   --color-ink-muted:   #6B6B73;
-  --color-ink-subtle:  #9C9CA4;
+  /* Was #9C9CA4, which measured 2.61:1 against the canvas — below the 4.5 small text
+     needs and below the 3.0 anything needs. It was being used for the line under every
+     finding's figure, so that text was effectively invisible. Now 3.24:1, and reserved
+     for non-essential marks: em dashes, nil markers, disclosure carets. Any text a
+     reader must actually read uses --color-ink-muted, which measures 5.06:1. */
+  --color-ink-subtle:  #8B8B93;
   --color-rule:        #E6E3DE;   /* hairline borders do the work shadows would */
 
   /* ONE accent. Interaction only, never decoration. */

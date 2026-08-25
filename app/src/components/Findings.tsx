@@ -15,7 +15,7 @@ export function Findings() {
         className="font-[family-name:var(--font-serif)] mt-3 max-w-[48ch]"
         style={{ fontSize: "var(--text-figure)", lineHeight: 1.25 }}
       >
-        Seven controls over 648,801 journal lines. None of them has seen a label.
+Eight checks across 648,801 journal lines. Nothing here was told what to look for.
       </h2>
 
       <div className="mt-8 card">
@@ -71,7 +71,7 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
           <span className="label block">{f.currency}</span>
           <span
             className="block mt-0.5"
-            style={{ fontSize: "var(--text-micro)", color: "var(--color-ink-subtle)" }}
+            style={{ fontSize: "var(--text-micro)", color: "var(--color-ink-muted)" }}
           >
             {f.measure}
           </span>
@@ -79,6 +79,10 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
       </summary>
 
       <div className="px-5 pb-5">
+        <p className="note mb-3">
+          <span style={{ color: "var(--color-ink)" }}>Why these were picked: </span>
+          {f.rule}
+        </p>
         {f.sample.length === 0 ? (
           <p className="note">
             {f.insufficient_data ? (
@@ -130,7 +134,8 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
             </div>
             <div className="mt-3 flex items-center justify-between gap-6">
               <span className="note">
-                Showing {formatCount(f.sample.length)} of {formatCount(f.exception_count)}.
+                Showing the {formatCount(f.sample.length)} largest of{" "}
+                {formatCount(f.exception_count)}.
               </span>
               <ShowWorkings traceId={f.trace_id} trigger="Show workings" />
             </div>

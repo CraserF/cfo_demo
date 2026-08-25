@@ -64,11 +64,15 @@ def consolidation(con: LoggedConnection) -> dict:
         ),
         currency=config.GROUP_CURRENCY,
         caveats=[
-            f"Translated at {config.ENTITY_TO_GROUP_RATE_BASIS}.",
-            "Shipped figures are the extract's own pre-elimination totals: four functional "
-            "currencies summed without translation.",
-            "Eliminations are zero on all 216 shipped line items, while 158 of 158 "
-            "intercompany pairs match on reference where document_type = 'IC'.",
+            "As filed is the group's own reported figure. It is the four companies' numbers "
+            "added together in their original currencies — dollars, euros, pounds and "
+            "Singapore dollars — with no conversion applied.",
+            "Translated converts each company's figure into "
+            f"{config.GROUP_CURRENCY} first, at the {config.ENTITY_TO_GROUP_RATE_BASIS}. "
+            "That is the only rate set this data publishes, and every figure here says so.",
+            "Neither column removes trading between the four companies. The group's own "
+            "consolidation removed none of it — nil on all 216 lines — even though all 158 "
+            "matching intercompany pairs are sitting in the ledger.",
         ],
     )
 
@@ -111,10 +115,12 @@ def bridge(con: LoggedConnection) -> dict:
         ),
         currency=config.GROUP_CURRENCY,
         caveats=[
-            f"Translated at {config.ENTITY_TO_GROUP_RATE_BASIS}.",
-            "As filed is the entity's own figure in its functional currency, which is what "
-            "the shipped consolidation added up.",
-            "Entity 1000 reports in USD, so its translation effect is nil by definition.",
+            "Each bar is one company: how far its contribution moves once its own currency "
+            "is actually converted.",
+            f"Converted at the {config.ENTITY_TO_GROUP_RATE_BASIS} — the only rate set this "
+            "data publishes.",
+            f"Company 1000 already reports in {config.GROUP_CURRENCY}, so converting it "
+            "changes nothing. Every other bar is a currency that was never converted.",
         ],
     )
 
@@ -167,9 +173,11 @@ def statement(con: LoggedConnection, kind: str, period: int) -> dict:
             [kind, period, config.DEMO_FISCAL_YEAR],
         ),
         caveats=[
-            "Each column is in that entity's own functional currency: 1000 USD, 2000 EUR, "
-            "2100 GBP, 3000 SGD. Not translated, and deliberately not totalled.",
-            "Line items, sections and subtotals are as the entity reported them.",
+            "Each column is in that company's own currency — 1000 in US dollars, 2000 in "
+            "euros, 2100 in pounds, 3000 in Singapore dollars. There is deliberately no "
+            "total column: adding these four together is precisely the mistake shown above.",
+            "The lines, headings and subtotals are exactly as each company reported them. "
+            "Nothing here has been re-ordered or re-labelled.",
         ],
     )
 

@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { getReceipt } from "../lib/cube";
 
 /**
- * The point of the demo: every figure on the page reaches its SQL in one click.
+ * Every figure on the page reaches the query that produced it in one click. Written for
+ * the person being shown the number, not the person who wrote the query.
  *
  * Native <dialog>. showModal() gives the focus trap, the backdrop, Escape-to-close and
  * inertness of the rest of the page for free — which is all we were importing a
@@ -53,7 +54,7 @@ export function ShowWorkings({
             className="font-[family-name:var(--font-serif)]"
             style={{ fontSize: "var(--text-title)" }}
           >
-            Show workings
+            How this number was worked out
           </h2>
           <button
             onClick={() => ref.current?.close()}
@@ -66,8 +67,8 @@ export function ShowWorkings({
 
         {!receipt ? (
           <p className="mt-4" style={{ color: "var(--color-ink-muted)" }}>
-            No receipt recorded for trace <span className="mono">{traceId}</span>. The query
-            log doesn't carry this trace_id — that is a defect, not a missing feature.
+            We cannot show the working for this figure — the record of the query that
+            produced it is missing. That is a fault worth reporting, not a number to trust.
           </p>
         ) : (
           <>
@@ -83,12 +84,20 @@ export function ShowWorkings({
             >
               {receipt.sql}
             </pre>
-            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 label">
-              <span>Duration: {receipt.duration_ms?.toFixed(1) ?? "—"} ms</span>
-              <span>Rows: {receipt.row_count ?? "—"}</span>
-              <span>Called by: {receipt.caller ?? "—"}</span>
+            <div className="mt-3 flex flex-wrap gap-x-8 gap-y-1 note">
+              <span>
+                Read <strong className="tabular">{receipt.row_count ?? "—"}</strong> rows
+                straight from the ledger
+              </span>
+              <span>
+                Took <strong className="tabular">{receipt.duration_ms?.toFixed(1) ?? "—"}</strong> ms
+              </span>
+              <span className="tabular">Reference {traceId.slice(0, 8)}</span>
             </div>
-            <div className="mt-2 label tabular">trace_id {traceId}</div>
+            <p className="note mt-3">
+              This is the query itself, not a description of it. Anyone can re-run it against
+              the same ledger and get the same answer.
+            </p>
             <button
               onClick={copySql}
               className="mt-3 px-3 py-1.5 border rule"
@@ -99,7 +108,7 @@ export function ShowWorkings({
                 cursor: "pointer",
               }}
             >
-              {copied ? "Copied" : "Copy SQL"}
+              {copied ? "Copied" : "Copy the query"}
             </button>
           </>
         )}
