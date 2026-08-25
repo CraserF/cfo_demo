@@ -131,3 +131,21 @@ summary:focus-visible { outline-offset: -2px; }
 
 /* Rows are the click target for a disclosure; make that legible on hover. */
 details > summary:hover { background: var(--color-sunken); }
+
+/* Print. A CFO's instinct with a page like this is to print it or send a PDF, and without
+   this the browser improvises: sunken panels waste toner and charts break across pages. */
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; font-size: 10pt; }
+  header { position: static !important; }
+  nav, button, .no-print { display: none !important; }
+  .card { break-inside: avoid; border-color: #ccc; }
+  section { break-inside: avoid-page; }
+  figure { break-inside: avoid; }
+  details { break-inside: avoid; }
+  details > summary { background: none !important; }
+  /* Evidence is the point of the page — print it open rather than collapsed. */
+  details > div, details > pre { display: block !important; }
+  a[href^="#"]::after { content: ""; }
+  h2 { break-after: avoid; }
+}

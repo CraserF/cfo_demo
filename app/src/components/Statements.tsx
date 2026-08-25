@@ -3,7 +3,8 @@ import { ENTITY_CURRENCY, getStatement, type StatementRow } from "../lib/cube";
 import { formatMoney } from "../lib/format";
 import { ShowWorkings } from "./ShowWorkings";
 
-const ENTITIES = ["e1000", "e2000", "e2100", "e3000"] as const;
+const ALL_ENTITIES = ["e1000", "e2000", "e2100", "e3000"] as const;
+type EntityKey = (typeof ALL_ENTITIES)[number];
 const KINDS = [
   { id: "balance_sheet", label: "Balance sheet" },
   { id: "income_statement", label: "Income statement" },
@@ -18,6 +19,9 @@ const KINDS = [
  */
 export function Statements() {
   const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>("balance_sheet");
+  // On a projector four entity columns force a horizontal scrollbar, which is a fumble
+  // waiting to happen. The reader can drop to the pair they care about.
+  const [shown, setShown] = useState<readonly EntityKey[]>(ALL_ENTITIES);
   const block = getStatement(kind);
 
   return (
@@ -32,7 +36,33 @@ export function Statements() {
             Four sets of books, four currencies, period 12.
           </h2>
         </div>
-        <div className="flex gap-1 shrink-0">
+        <div className="flex gap-1 shrink-0 flex-wrap">
+          {ALL_ENTITIES.map((e) => {
+            const on = shown.includes(e);
+            return (
+              <button
+                key={e}
+                aria-pressed={on}
+                onClick={() =>
+                  setShown((cur) =>
+                    cur.includes(e)
+                      ? cur.length > 1 ? cur.filter((x) => x !== e) : cur
+                      : ALL_ENTITIES.filter((x) => cur.includes(x) || x === e),
+                  )
+                }
+                className="label px-2.5 py-1.5 border rule"
+                style={{
+                  borderRadius: "var(--radius-card)",
+                  background: on ? "var(--color-sunken)" : "var(--color-surface)",
+                  color: on ? "var(--color-ink)" : "var(--color-ink-subtle)",
+                  cursor: "pointer",
+                }}
+              >
+                {e.slice(1)}
+              </button>
+            );
+          })}
+          <span aria-hidden style={{ width: "0.75rem" }} />
           {KINDS.map((k) => (
             <button
               key={k.id}
@@ -59,7 +89,7 @@ export function Statements() {
               <th className="label px-5 py-2 text-left" style={{ fontWeight: 500 }}>
                 {KINDS.find((k) => k.id === kind)?.label}
               </th>
-              {ENTITIES.map((e) => (
+              {shown.map((e) => (
                 <th key={e} className="label px-5 py-2 text-right" style={{ fontWeight: 500 }}>
                   {e.slice(1)}
                   <span className="block" style={{ color: "var(--color-ink-subtle)" }}>
@@ -69,7 +99,7 @@ export function Statements() {
               ))}
             </tr>
           </thead>
-          <tbody>{rowsWithSections(block.rows)}</tbody>
+          <tbody>{rowsWithSections(block.rows, shown)}</tbody>
         </table>
         <div className="px-5 py-4 flex items-start justify-between gap-6">
           <ul className="note">
@@ -85,7 +115,7 @@ export function Statements() {
 }
 
 /** Emits a section heading whenever the source's section changes. */
-function rowsWithSections(rows: StatementRow[]) {
+function rowsWithSections(rows: StatementRow[], shown: readonly EntityKey[]) {
   const out: React.ReactNode[] = [];
   let section: string | null = null;
   for (const r of rows) {
@@ -93,7 +123,7 @@ function rowsWithSections(rows: StatementRow[]) {
       section = r.section;
       out.push(
         <tr key={`s-${section}`}>
-          <td colSpan={5} className="label px-5 pt-5 pb-1" style={{ color: "var(--color-ink)" }}>
+          <td colSpan={shown.length + 1} className="label px-5 pt-5 pb-1" style={{ color: "var(--color-ink)" }}>
             {section}
           </td>
         </tr>,
@@ -110,7 +140,7 @@ function rowsWithSections(rows: StatementRow[]) {
         >
           {r.label}
         </td>
-        {ENTITIES.map((e) => (
+        {shown.map((e) => (
           <td
             key={e}
             className="tabular px-5 py-1.5 text-right"

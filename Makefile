@@ -36,6 +36,8 @@ test:  ## Run every test module in tests/ (seal, plus whatever Prompt 1 adds)
 		echo "--- tests.$$m ---"; \
 		$(PY) -m tests.$$m || exit 1; \
 	done
+	@echo "--- app/tests/format.test.ts ---"
+	@node --experimental-strip-types app/tests/format.test.ts 2>/dev/null
 
 dev:  ## Start the Vite dev server on :5173 (stays up for the whole session)
 	$(NPM) run dev

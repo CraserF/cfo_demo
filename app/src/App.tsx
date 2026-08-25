@@ -14,23 +14,24 @@ export function App() {
     <div className="min-h-full flex flex-col">
       <Masthead />
       <main className="mx-auto w-full max-w-[1180px] px-8 grow">
-        <div className="py-14">
+        {/* Act 1 carries the argument, so it gets more air than what supports it. */}
+        <div className="pt-16 pb-20">
           <Consolidation />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
-        <div className="py-14">
+        <div className="py-12">
           <Bridge />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
-        <div className="py-14">
+        <div className="py-12">
           <Statements />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
-        <div className="py-14">
+        <div className="py-12">
           <Findings />
         </div>
         <hr className="rule" style={{ borderTopWidth: 1 }} />
-        <div className="py-14">
+        <div className="py-12">
           <VerificationBlock />
         </div>
       </main>

@@ -48,7 +48,7 @@ SUMMARIES: dict[str, tuple[str, str]] = {
     ),
     "DESIGN_REVIEW.md": (
         "After changing the UI, or before showing the page to anyone",
-        "Audit of the rendered page against DESIGN.md: eleven defects found and fixed, eight improvements ranked by value.",
+        "Audit of the rendered page against DESIGN.md: seventeen defects found and fixed, three checks left that need a human by value.",
     ),
     "DESIGN.md": (
         "Before writing any UI",

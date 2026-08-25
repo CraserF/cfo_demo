@@ -79,46 +79,71 @@ with tabular figures.
 
 ---
 
+### 12. "Value at risk" stacked incomparable quantities (severity: high)
+
+The ranked list put 9.3bn (large manual entries) beside 467k (unbalanced documents) in one
+column headed "at risk". A reader going top-down would conclude manual entries matter twenty
+thousand times more than broken double-entry, which is not what those numbers mean. Each
+control now carries a `measure` stating what its own figure counts — "Excess paid if every
+duplicate is real", "Amount by which the entries fail to balance" — printed under the number,
+and the note says the column does not rank across rows.
+
+### 13. Finding nothing was reported as a failure (severity: high)
+
+`insufficient_data` was set to `exception_count == 0`, which collapsed two different states:
+a control that ran against 634,990 lines and found nothing, and a control that could not run
+at all. DESIGN.md requires those be distinct, and the second is the one that matters.
+
+Now three states. `insufficient_data` means the tested population was empty. A control that
+ran and found nothing reports its **observed maximum** against the threshold — forcing the
+manual-materiality control to return nothing produces:
+
+> Ran against 634,990 lines and found nothing above the threshold. The largest manual entry
+> was 441,008,359, below where the threshold is set. That is a result, not a zero.
+
+This was found by doing what item C asked for: raising a threshold until a control went
+empty and looking at what came out. Both previous builds shipped this bug unseen.
+
+### 14. The formatter could not be tested (severity: medium)
+
+`format.ts` imported the cube at module load, so every number-formatting rule in DESIGN.md
+was unverified. The cutoff is now injected once from `cube.meta` by `main.tsx` instead, which
+makes the module pure. `app/tests/format.test.ts` asserts sixteen cases at the boundary —
+including that 10,000 loses its decimals, 9,999.50 keeps them, and negatives are
+parenthesised rather than signed. Wired into `make test`.
+
+### 15. No print stylesheet (severity: medium)
+
+A CFO's instinct with a page like this is to print it or send a PDF. Added `@media print`:
+white ground, static header, controls hidden, `break-inside: avoid` on cards, figures and
+sections, and **evidence expanded rather than collapsed** — a printed page of closed
+disclosures proves nothing.
+
+### 16. Four entity columns forced a scrollbar (severity: medium)
+
+The statement table scrolled horizontally, which is correct behaviour and a fumble waiting to
+happen on stage. The reader can now drop to the entities they care about; at least one stays
+selected.
+
+### 17. Uniform section rhythm flattened the argument (severity: low)
+
+Every section had identical padding, giving Act 1 the same weight as the statements that
+support it. Act 1 now has more air above and below.
+
+---
+
 ## Still worth doing, in order of value
 
 ### A. Nobody has tested this at a projector's aspect and distance
 The density target in DESIGN.md is "an executive gets the top of the page in 30 seconds".
-That has never been checked on anything but a laptop. **Test at 1280×800 from three metres
-back** before the day — it is the only environment that matters and the cheapest thing on
-this list.
+That has never been checked on anything but a laptop. **Test at 1280x800 from three metres
+back** before the day. Content is 1180px plus 64px of gutter, so it fits 1280 without a
+horizontal scrollbar — but fitting and being readable at distance are different questions,
+and only one of them has been answered.
 
-### B. Value at risk mixes incomparable magnitudes
-The ranked list puts 9.3bn (large manual entries) next to 467k (unbalanced documents). Both
-are "value at risk" but they mean different things — one is the value of entries reviewed,
-the other the size of an error. A CFO reading top-down concludes manual entries are 20,000×
-more important than broken double-entry. Consider splitting the column, or ranking within
-severity only and dropping the cross-control comparison.
+### B. `prefers-reduced-motion` is honoured but has never been switched on
+The rule is in the built CSS, verified. Nobody has run the page with the setting enabled.
 
-### C. No empty state has ever been seen
-DESIGN.md requires a distinct style for "this does not exist yet", and `Findings.tsx` has the
-branch, but every control currently returns rows. **Force one to return nothing and look at
-it** — this is exactly the class of bug that made B4 and B5 wrong for an entire build.
-
-### D. The statement table is wide and will scroll on a projector
-Four entity columns plus labels. It scrolls horizontally inside its container, which is
-correct, but a horizontal scrollbar on stage is a fumble waiting to happen. Consider
-dropping to two entities at narrow widths, or letting the reader pick.
-
-### E. Number formatting is not verified against the rule
-DESIGN.md says thousands with no decimals above `DECIMALS_CUTOFF` (10,000), whole units
-below. `formatMoney` implements it, but no test asserts it and no one has checked the
-boundary on screen.
-
-### F. Section rhythm is uniform where it should not be
-Every section is `py-14` with a rule between. That is even, but it gives Act 1 — the point
-of the page — the same weight as the statements. Consider more air above and below the
-consolidation, less between the supporting sections.
-
-### G. `prefers-reduced-motion` is honoured but untested
-`theme.css` disables the row animation and the caret transition. Nobody has run the page with
-the setting on.
-
-### H. No print stylesheet
-A CFO's instinct with a page like this is to print it or PDF it. Today that would produce
-whatever the browser improvises: the dark sunken panels would waste toner and the charts
-would break across pages.
+### C. The print stylesheet has never been printed
+Same shape of gap as B: the CSS is correct and survives minification, but no one has opened
+a print preview.

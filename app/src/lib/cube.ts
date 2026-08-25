@@ -64,10 +64,14 @@ export interface Finding {
   title: string;
   severity: "high" | "medium" | "low";
   explanation: string;
+  measure: string;
   exception_count: number;
   value_at_risk: number;
   currency: string;
   columns: string[];
+  population: number;
+  observed_max: number | null;
+  observed_max_label: string | null;
   sample: Record<string, unknown>[];
   trace_id: string;
   insufficient_data: boolean;

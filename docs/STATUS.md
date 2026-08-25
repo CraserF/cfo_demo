@@ -142,6 +142,7 @@ Act 1 and 2 are both built, so the room cannot watch them appear. Two options:
 | Can the seal go red? | Name a label column in a query in `fincon/verify.py`, re-run | `SealViolation`, logged to `out/logs/run.ndjson` |
 | Does a number trace to SQL? | `.venv/bin/python -m fincon.cli logs by-trace <id>` | Query, duration, rows, caller |
 | Does the page render? | `make dev` | Masthead, Act 1, Act 2, Act 3 |
+| Do the numbers format right? | `make test` | 16 boundary assertions in app/tests |
 | Does it work offline? | `make single`, open `out/fincon-dashboard.html`, wifi off | Identical page |
 | Is it really self-contained? | `make single` | Fails loudly if any external reference survives |
 | Is the cube honest? | `make cube` | Under 2 MB; fails loudly if a label column appears as a key |

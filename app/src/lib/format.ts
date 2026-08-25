@@ -4,12 +4,19 @@
  * displayed. `cutoff` always comes from cube.meta.decimals_cutoff (config.DECIMALS_CUTOFF
  * on the Python side) rather than being retyped here.
  */
-import { getMeta } from "./cube";
-
 const EM_DASH = "—";
 
+// The cutoff still comes from fincon.config via cube.meta — main.tsx sets it once at
+// startup. It is injected rather than imported so this module has no dependencies and can
+// be tested on its own; importing the cube here made the formatter untestable.
+let cutoff = 10_000;
+
+export function setDecimalsCutoff(value: number): void {
+  cutoff = value;
+}
+
 function defaultCutoff(): number {
-  return getMeta().decimals_cutoff;
+  return cutoff;
 }
 
 /** Thousands separators always; parentheses for negatives, not a minus sign — this is

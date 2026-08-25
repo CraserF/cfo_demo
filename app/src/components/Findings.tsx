@@ -24,20 +24,28 @@ export function Findings() {
         ))}
       </div>
       <p className="note mt-3">
-        Value at risk is the total value the flagged entries touch. It is not an estimate of
-        loss.
+        Each row states what its own figure counts, because they are not the same quantity —
+        an out-of-balance amount and the value of entries under review measure different
+        things, so the column does not rank across rows. None of them is an estimate of loss.
       </p>
     </section>
   );
 }
 
 function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
-  const rag = f.insufficient_data ? "subtle" : f.severity === "high" ? "red" : "amber";
+  // Three states, not two. Found something / ran and found nothing / could not run.
+  const clean = !f.insufficient_data && f.exception_count === 0;
+  const rag = f.insufficient_data ? "ink-subtle" : clean ? "green" : f.severity === "high" ? "red" : "amber";
+  const statusLabel = f.insufficient_data
+    ? "Insufficient data"
+    : clean
+      ? "No exceptions"
+      : f.severity;
   return (
     <details className={first ? "" : "border-t rule"}>
       <summary
         className="px-5 py-4 grid items-baseline gap-4 cursor-pointer list-none"
-        style={{ gridTemplateColumns: "1fr 7rem 13rem" }}
+        style={{ gridTemplateColumns: "1fr 6rem 15rem" }}
       >
         <div>
           <div className="flex items-baseline gap-2">
@@ -46,8 +54,8 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
             </span>
             <Dot rag={rag} />
             <span style={{ fontSize: "var(--text-lede)" }}>{f.title}</span>
-            <span className="label" style={{ color: `var(--color-${rag}, var(--color-ink-subtle))` }}>
-              {f.insufficient_data ? "Insufficient data" : f.severity}
+            <span className="label" style={{ color: `var(--color-${rag})` }}>
+              {statusLabel}
             </span>
           </div>
           <p className="note mt-1">
@@ -56,18 +64,45 @@ function Row({ finding: f, first }: { finding: Finding; first: boolean }) {
         </div>
         <div className="tabular text-right" style={{ color: "var(--color-ink-muted)" }}>
           {formatCount(f.exception_count)}
-          <span className="label block">rows</span>
+          <span className="label block">of {formatCount(f.population)}</span>
         </div>
-        <div className="tabular text-right">
-          {formatMoney(f.value_at_risk)}
-          <span className="label block">{f.currency} at risk</span>
+        <div className="text-right">
+          <div className="tabular">{formatMoney(f.value_at_risk)}</div>
+          <span className="label block">{f.currency}</span>
+          <span
+            className="block mt-0.5"
+            style={{ fontSize: "var(--text-micro)", color: "var(--color-ink-subtle)" }}
+          >
+            {f.measure}
+          </span>
         </div>
       </summary>
 
       <div className="px-5 pb-5">
         {f.sample.length === 0 ? (
           <p className="note">
-            Nothing above the threshold. This control ran and found nothing — it is not a zero.
+            {f.insufficient_data ? (
+              <>
+                This control could not run: there was nothing in the tested population. That is
+                a gap in the data, not a clean result.
+              </>
+            ) : (
+              <>
+                Ran against {formatCount(f.population)} lines and found nothing above the
+                threshold.
+                {f.observed_max !== null && f.observed_max_label ? (
+                  <>
+                    {" "}
+                    The {f.observed_max_label} was{" "}
+                    <strong>
+                      {f.observed_max < 1 ? `${(f.observed_max * 100).toFixed(1)}%` : formatCount(f.observed_max)}
+                    </strong>
+                    , below where the threshold is set.
+                  </>
+                ) : null}{" "}
+                That is a result, not a zero.
+              </>
+            )}
           </p>
         ) : (
           <>

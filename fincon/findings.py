@@ -9,8 +9,10 @@ Every threshold comes from fincon.config, where the distribution that set it is 
 Nothing here has ever seen a label: detection is accounting logic and statistical
 properties only, which is what makes the sealed-envelope comparison meaningful.
 
-`value_at_risk` is the money the flagged population touches. It is NOT a loss estimate and
-must never be described as one on screen.
+Each control also carries a `measure`: one line saying what its own number counts. They are
+not the same quantity — an out-of-balance amount and the value of entries under review are
+different things, and stacking them in one column invites a reader to rank them against each
+other. None of them is a loss estimate, and none may be described as one on screen.
 """
 
 from __future__ import annotations
@@ -47,6 +49,7 @@ SEVERITY_HIGH, SEVERITY_MEDIUM = "high", "medium"
 CONTROLS: list[dict] = [
     {
         "id": "suspense",
+        "measure": "Unexplained balance sitting in suspense",
         "keys_sql": FJ + """
             select document_id, line_number from fj
             where category = 'suspense' order by document_id, line_number
@@ -69,6 +72,13 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "duplicates",
+        "observed_max_sql": FJ + """
+            select max(n) as v from (
+                select count(distinct document_id) as n from fj
+                group by entity_code, gl_account, posting_date, abs(signed_amount_group))
+        """,
+        "observed_max_label": "most documents sharing one amount, account and day",
+        "measure": "Excess paid if every duplicate is real",
         "keys_sql": FJ + f"""
             select document_id, line_number from fj
             where abs(signed_amount_group) >= {config.CONTROL_DUPLICATE_FLOOR}
@@ -105,6 +115,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "unbalanced",
+        "measure": "Amount by which the entries fail to balance",
         "title": "Journal entries that do not balance",
         "severity": SEVERITY_HIGH,
         "explanation": (
@@ -125,6 +136,11 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "material_manual",
+        "observed_max_sql": FJ + """
+            select round(max(abs(signed_amount_group)), 2) as v from fj where is_manual
+        """,
+        "observed_max_label": "largest manual entry",
+        "measure": "Value of the manual entries flagged",
         "title": "Large entries typed in by hand",
         "severity": SEVERITY_HIGH,
         "explanation": (
@@ -145,6 +161,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "post_close",
+        "measure": "Value posted after the period closed",
         "keys_sql": FJ + """
             select document_id, line_number from fj
             where is_post_close order by document_id, line_number
@@ -166,6 +183,17 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "period_end",
+        "observed_max_sql": FJ + f"""
+            select round(max(sh), 4) as v from (
+              select entity_code,
+                     sum(case when day(posting_date)
+                                >= day(last_day(posting_date)) - {config.CONTROL_TAIL_DAYS - 1}
+                              then abs(signed_amount_group) else 0 end)
+                       / nullif(sum(abs(signed_amount_group)), 0) as sh
+              from fj where is_manual group by 1)
+        """,
+        "observed_max_label": "highest entity tail share",
+        "measure": "Manual value landing in the final days",
         "keys_sql": FJ + f"""
             select document_id, line_number from fj
             where is_manual
@@ -207,6 +235,12 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "account_names",
+        "observed_max_sql": FJ + """
+            select max(n) as v from (
+                select count(distinct account_description) as n from fj group by gl_account)
+        """,
+        "observed_max_label": "most descriptions on one account",
+        "measure": "Value posted to accounts nobody can define",
         "title": "Accounts used as dumping grounds",
         "severity": SEVERITY_MEDIUM,
         "explanation": (
@@ -239,6 +273,7 @@ CONTROLS: list[dict] = [
     },
     {
         "id": "round_numbers",
+        "measure": "Value of the round-number entries",
         "title": "Suspiciously round amounts",
         "severity": SEVERITY_MEDIUM,
         "explanation": (
@@ -275,6 +310,16 @@ def run(con: LoggedConnection, spec: dict) -> dict:
         f"select round(sum(abs(amount_group)), 2) as v, count(*) as n from ({spec['sql']})"
     )
     value_at_risk, count = (total.rows[0][0] or 0.0), total.rows[0][1]
+
+    # The population actually tested. A control that returns nothing against a real
+    # population found nothing; a control with no population could not run. Those are
+    # different states and the UI renders them differently.
+    population = con.scalar(FJ + "select count(*) from fj")
+
+    observed_max, observed_label = None, None
+    if count == 0 and spec.get("observed_max_sql"):
+        observed_max = con.query(spec["observed_max_sql"]).rows[0][0]
+        observed_label = spec.get("observed_max_label")
     if spec.get("keys_sql"):
         # The display grain is an aggregate, so the keys come from a second query naming
         # the underlying lines. Without it this control could never be scored.
@@ -294,8 +339,14 @@ def run(con: LoggedConnection, spec: dict) -> dict:
         "exception_count": count,
         "value_at_risk": value_at_risk,
         "currency": config.GROUP_CURRENCY,
+        "measure": spec["measure"],
         "columns": list(df.columns),
         "sample": rows[: config.CONTROL_SAMPLE_ROWS],
         "trace_id": res.trace_id,
-        "insufficient_data": count == 0,
+        "population": population,
+        "observed_max": observed_max,
+        "observed_max_label": observed_label,
+        # Could not run at all — nothing to test. NOT the same as running and finding
+        # nothing, which is a result and reports its observed maximum instead.
+        "insufficient_data": population == 0,
     }

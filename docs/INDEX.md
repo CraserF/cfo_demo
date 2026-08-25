@@ -19,7 +19,7 @@ Rules for everything in `docs/`:
 | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Before using any column | Every column in je_raw: type, null rate, distinct count, usable yes/no, gotchas. |
 | [DECISIONS.md](DECISIONS.md) | Before revisiting a choice, and after making a non-obvious one | Append-only decision log. Never edit an entry — supersede it. |
 | [DESIGN.md](DESIGN.md) | Before writing any UI | Visual rules: tokens, typography scale, RAG usage, what is banned. |
-| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | After changing the UI, or before showing the page to anyone | Audit of the rendered page against DESIGN.md: eleven defects found and fixed, eight improvements ranked by value. |
+| [DESIGN_REVIEW.md](DESIGN_REVIEW.md) | After changing the UI, or before showing the page to anyone | Audit of the rendered page against DESIGN.md: seventeen defects found and fixed, three checks left that need a human by value. |
 | [FINDINGS.md](FINDINGS.md) | Before computing anything — every verified number lives here | The consolidation error, the seven control findings with their thresholds, ledger shape, and the cannot-answer list. Never re-derive these. |
 | [GLOSSARY.md](GLOSSARY.md) | When a SAP or accounting term appears and you are not certain | GR/IR, ACDOCA, company code, CTA, lettrage, functional vs presentation currency, in plain English. |
 | [HANDOFF.md](HANDOFF.md) | First, in any new session | State of play, what is over-built, what to keep, and the data facts not to rediscover. |
