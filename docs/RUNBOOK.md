@@ -55,6 +55,7 @@ Exit code is 1 if any check fails.
 
 ```bash
 make dev      # prints its own URL — Vite picks a free port. Leave it running
+make single   # one emailable HTML file: out/fincon-dashboard.html
 make build    # type-check and build into out/static/app, ~400 ms
 make preview  # http://127.0.0.1:4173 — serves the built bundle, same API endpoints
 ```

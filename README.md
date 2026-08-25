@@ -34,7 +34,8 @@ Already set up? `make cube && make dev` is the whole loop.
 | `make cube` | Re-export the data the dashboard reads. Run after changing any SQL |
 | `make verify` | The 12 checks, including the three that prove the seal |
 | `make test` | Every test module |
-| `make dashboard` | One self-contained HTML file that opens with wifi off |
+| `make dashboard` | Static bundle in `out/static/app/`, opens from `file://` |
+| `make single` | **One HTML file you can email** — `out/fincon-dashboard.html`, 1.2 MB |
 
 `make help` lists all of them.
 
@@ -75,6 +76,9 @@ Three tags. Any of them can be checked out if something breaks.
 ```bash
 git checkout act2-complete -- app/src fincon && make cube   # 5-second recovery
 ```
+
+If no server will start at all, `make single` produces
+`out/fincon-dashboard.html` — one file, fonts and all, no network. Open it or send it.
 
 ## Where things are
 

@@ -108,10 +108,14 @@ git checkout act2-complete -- app/src fincon && make cube
 server:
 
 ```bash
-make dashboard          # then open out/static/app/index.html
+make dashboard          # folder bundle — open out/static/app/index.html
+make single             # ONE file — out/fincon-dashboard.html, 1.2 MB, emailable
 ```
 
-That bundle uses relative paths and vendored fonts, so it opens from `file://` with wifi off.
+`make single` inlines the script, the stylesheet and all six fonts as data: URIs. The
+markup ends up with zero external references — verified on every build, which fails loudly
+if one survives. It opens from a Downloads folder or an email attachment, offline, on a
+machine with no Python.
 
 ### The before/after decision
 
@@ -135,7 +139,8 @@ Act 1 and 2 are both built, so the room cannot watch them appear. Two options:
 | Can the seal go red? | Name a label column in a query in `fincon/verify.py`, re-run | `SealViolation`, logged to `out/logs/run.ndjson` |
 | Does a number trace to SQL? | `.venv/bin/python -m fincon.cli logs by-trace <id>` | Query, duration, rows, caller |
 | Does the page render? | `make dev` | Masthead, Act 1, Act 2, Act 3 |
-| Does it work offline? | `make dashboard`, open the file, wifi off | Identical page |
+| Does it work offline? | `make single`, open `out/fincon-dashboard.html`, wifi off | Identical page |
+| Is it really self-contained? | `make single` | Fails loudly if any external reference survives |
 | Is the cube honest? | `make cube` | Under 2 MB; fails loudly if a label column appears as a key |
 
 **The one test nobody has run: open the page and look at it.** Everything else is a proxy.

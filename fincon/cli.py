@@ -427,6 +427,19 @@ def export_cube() -> None:
     console.print(f"Wrote {r['path']} — {r['bytes']:,} bytes, {r['blocks']} blocks.")
 
 
+@app.command("single-file")
+def single_file() -> None:
+    """Fold the built bundle into one emailable HTML file."""
+    from fincon import singlefile
+
+    r = singlefile.build()
+    console.print(
+        f"Wrote {r['path']} — {r['bytes'] / 1_000_000:.1f} MB, "
+        f"{r['js_inlined']} script(s) and {r['css_inlined']} stylesheet(s) inlined."
+    )
+    console.print(Text("Self-contained: no external references. Safe to email.", style="green"))
+
+
 @app.command("export-static")
 def export_static() -> None:
     """Break-glass: one self-contained HTML with the data cube inlined."""
